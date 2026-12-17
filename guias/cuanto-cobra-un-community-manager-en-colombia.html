@@ -377,8 +377,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 }
 </script>
 
-<script>document.documentElement.classList.add('js');</script>
-<link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('kairos-anuncio')==='cerrado')document.documentElement.classList.add('sin-anuncio')}catch(e){}</script>
 <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" type="image/webp" fetchpriority="high" imagesrcset="/assets/images/fotos/creacion-de-contenido-redes-800.webp 800w, /assets/images/fotos/creacion-de-contenido-redes-1200.webp 1200w" imagesizes="(min-width: 1024px) 760px, calc(100vw - 32px)">
 <link rel="stylesheet" href="/assets/css/style.css">
@@ -397,6 +396,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
 
+<div class="anuncio" id="anuncio">
+  <div class="contenedor anuncio__fila">
+    <p class="anuncio__texto"><a href="/asesoria-gratuita">Diagnóstico gratis de tu sistema comercial<span class="anuncio__extra"> · Escríbenos por WhatsApp</span></a></p>
+    <button type="button" class="anuncio__cerrar" aria-label="Cerrar el anuncio"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+</div>
 <header class="cabecera">
   <div class="contenedor cabecera__barra">
     <a href="/" class="marca"><img src="/assets/images/kairos-logo-80.webp" srcset="/assets/images/kairos-logo-80.webp 179w, /assets/images/kairos-logo-120.webp 269w" sizes="94px" width="94" height="42" alt="Kairos"></a>
@@ -420,6 +425,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <main id="contenido" tabindex="-1">
 
+  <div class="banda-oscura">
   <nav class="migas contenedor" aria-label="Ruta de navegación">
     <ol>
       <li><a href="/">Inicio</a></li>
@@ -427,12 +433,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <li aria-current="page">Cuánto cobra un community manager</li>
     </ol>
   </nav>
+  </div>
 
   <article class="articulo" aria-labelledby="titulo-principal">
+    <div class="articulo__banda hero-oscuro">
+    <span class="hero-oscuro__palabra capa" data-capa="0.18" aria-hidden="true">GUÍA</span>
     <div class="contenedor">
       <header class="articulo__cabeza">
         <p class="etiqueta">Guía · Precios 2026</p>
-        <h1 class="titulo-xl" id="titulo-principal">¿Cuánto cobra un community manager <em>en Colombia</em>?</h1>
+        <h1 class="titulo-xl" id="titulo-principal">¿Cuánto cobra un community manager <em>en <span class="resaltado">Colombia<svg class="resaltado__trazo" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" vector-effect="non-scaling-stroke" d="M4 16c38-8 92-11 150-9s100 6 142 1"/></svg></span></em>?</h1>
         <p class="entradilla">Salario en nómina, tarifas de freelance y de agencia, y qué opción le conviene a un emprendimiento.</p>
         <p class="articulo__meta">
           <span>Por <a href="/nosotros">Marlon Herrera</a>, director de Kairos</span>
@@ -441,6 +450,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span>7 min de lectura</span>
         </p>
       </header>
+    </div>
+    </div>
+    <div class="contenedor">
 
       <div class="articulo__cuerpo">
         <nav class="articulo__lateral" aria-label="Contenido de la guía">
@@ -542,12 +554,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </article>
 
   <section class="cta-final" id="contacto" aria-labelledby="titulo-contacto">
+    <span class="cta-final__palabra" aria-hidden="true">HABLEMOS</span>
     <div class="contenedor">
       <p class="etiqueta">Kairos · Marketing, ventas y números</p>
       <h2 class="titulo-l" id="titulo-contacto">¿Quieres tus redes <em>activas sin un sueldo fijo</em>?</h2>
       <p>El manejo de redes de Kairos cuesta desde $249.000 al mes, sin permanencia. Cuéntanos de tu negocio y te decimos qué plan te conviene.</p>
       <div class="botones">
-        <a href="https://wa.me/573213457681?text=Hola%20Kairos%2C%20le%C3%AD%20la%20gu%C3%ADa%20del%20community%20manager%20y%20quiero%20cotizar%20el%20manejo%20de%20mis%20redes." target="_blank" rel="noopener" class="btn btn--claro">Escribir por WhatsApp</a>
+        <a href="https://wa.me/573213457681?text=Hola%20Kairos%2C%20le%C3%AD%20la%20gu%C3%ADa%20del%20community%20manager%20y%20quiero%20cotizar%20el%20manejo%20de%20mis%20redes." target="_blank" rel="noopener" class="btn btn--primario">Escribir por WhatsApp</a>
         <a href="/precios" class="btn btn--contorno-claro">Ver planes y precios</a>
       </div>
       <div class="enlaces-seccion"><a class="enlace-flecha" href="/revops">Cómo conectamos tu marketing con tus ventas</a><a class="enlace-flecha" href="/implementacion-crm">Implementación de CRM</a></div>

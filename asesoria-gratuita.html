@@ -334,8 +334,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 }
 </script>
 
-<script>document.documentElement.classList.add('js');</script>
-<link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('kairos-anuncio')==='cerrado')document.documentElement.classList.add('sin-anuncio')}catch(e){}</script>
 <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" type="image/webp" fetchpriority="high" imagesrcset="/assets/images/fotos/emprendedor-celular-ventas-800.webp 800w, /assets/images/fotos/emprendedor-celular-ventas-1200.webp 1200w" imagesizes="(min-width: 1024px) 560px, calc(100vw - 32px)">
 <link rel="stylesheet" href="/assets/css/style.css">
@@ -377,18 +376,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <main id="contenido" tabindex="-1">
 
+  <div class="banda-oscura">
   <nav class="migas contenedor" aria-label="Ruta de navegación">
     <ol>
       <li><a href="/">Inicio</a></li>
       <li aria-current="page">Diagnóstico gratis</li>
     </ol>
   </nav>
+  </div>
 
-  <section class="hero-split" id="inicio" aria-labelledby="titulo-principal">
+  <section class="hero-split hero-oscuro" id="inicio" aria-labelledby="titulo-principal">
+    <span class="hero-oscuro__palabra capa" data-capa="0.18" aria-hidden="true">GRATIS</span>
     <div class="contenedor hero-split__grid">
       <div>
         <p class="etiqueta">Gratis · Sin compromiso</p>
-        <h1 id="titulo-principal">Diagnóstico gratis de <em>marketing y ventas</em></h1>
+        <h1 id="titulo-principal">Diagnóstico gratis de <em>marketing y <span class="resaltado">ventas<svg class="resaltado__trazo" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" vector-effect="non-scaling-stroke" d="M4 16c38-8 92-11 150-9s100 6 142 1"/></svg></span></em></h1>
         <p class="entradilla">Cuéntanos de tu negocio y te respondemos por correo qué ordenar primero y con qué presupuesto.</p>
         <div class="botones">
           <a href="#formulario" class="btn btn--primario">Ir al formulario</a>

@@ -353,8 +353,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 }
 </script>
 
-<script>document.documentElement.classList.add('js');</script>
-<link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('kairos-anuncio')==='cerrado')document.documentElement.classList.add('sin-anuncio')}catch(e){}</script>
 <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css">
 <script type="text/javascript">
@@ -372,6 +371,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
 
+<div class="anuncio" id="anuncio">
+  <div class="contenedor anuncio__fila">
+    <p class="anuncio__texto"><a href="/asesoria-gratuita">Diagnóstico gratis de tu sistema comercial<span class="anuncio__extra"> · Escríbenos por WhatsApp</span></a></p>
+    <button type="button" class="anuncio__cerrar" aria-label="Cerrar el anuncio"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+</div>
 <header class="cabecera">
   <div class="contenedor cabecera__barra">
     <a href="/" class="marca"><img src="/assets/images/kairos-logo-80.webp" srcset="/assets/images/kairos-logo-80.webp 179w, /assets/images/kairos-logo-120.webp 269w" sizes="94px" width="94" height="42" alt="Kairos"></a>
@@ -395,36 +400,74 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <main id="contenido" tabindex="-1">
 
+  <div class="banda-oscura">
   <nav class="migas contenedor" aria-label="Ruta de navegación">
     <ol>
       <li><a href="/">Inicio</a></li>
       <li aria-current="page">Cómo funciona</li>
     </ol>
   </nav>
+  </div>
 
-  <section class="hero-split" id="inicio" aria-labelledby="titulo-principal">
+  <section class="hero-split hero-oscuro" id="inicio" aria-labelledby="titulo-principal">
+    <span class="hero-oscuro__palabra capa" data-capa="0.18" aria-hidden="true">REVOPS</span>
     <div class="contenedor hero-split__grid">
       <div>
         <p class="etiqueta">RevOps · Operaciones de ingresos para pymes</p>
-        <h1 id="titulo-principal">RevOps: tu marketing, ventas y números <em>en un solo sistema</em></h1>
+        <h1 id="titulo-principal">Qué es RevOps y cómo <em>ordena <span class="resaltado">tus ventas<svg class="resaltado__trazo" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" vector-effect="non-scaling-stroke" d="M4 16c38-8 92-11 150-9s100 6 142 1"/></svg></span></em></h1>
         <p class="entradilla">Así diseñamos el sistema comercial de tu negocio, con la relación con tu cliente en el centro.</p>
         <div class="botones">
           <a href="/asesoria-gratuita" class="btn btn--primario">Pedir diagnóstico gratis</a>
         </div>
         <p class="hero-split__enlace"><a class="enlace-flecha" href="#metricas">Qué medimos</a></p>
       </div>
-      <figure class="hero-split__foto hero-split__foto--visual">
-        <svg class="sistema" viewBox="0 0 420 420" role="img" aria-labelledby="sistema-titulo sistema-desc">
-          <title id="sistema-titulo">El sistema comercial que diseñamos con Kairos</title>
-          <desc id="sistema-desc">Cinco etapas en círculo alrededor de tu cliente: atraer, convertir, hacer seguimiento, fidelizar y medir. Cada etapa lleva a la siguiente.</desc>
-          <defs><marker id="sistema-flecha" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs>
-          <path class="sistema__arco" d="M258.8 68.2 A150 150 0 0 1 326.6 115.6" marker-end="url(#sistema-flecha)"/><path class="sistema__arco" d="M360 212.6 A150 150 0 0 1 335.8 291.7" marker-end="url(#sistema-flecha)"/><path class="sistema__arco" d="M253.9 353.4 A150 150 0 0 1 171.2 354.9" marker-end="url(#sistema-flecha)"/><path class="sistema__arco" d="M87.1 296 A150 150 0 0 1 60.2 217.9" marker-end="url(#sistema-flecha)"/><path class="sistema__arco" d="M90.2 119.7 A150 150 0 0 1 156.2 70" marker-end="url(#sistema-flecha)"/>
-          <circle class="sistema__centro" cx="210" cy="210" r="74"/>
-          <text class="sistema__centro-texto" x="210" y="204">Tu</text>
-          <text class="sistema__centro-texto" x="210" y="232">cliente</text>
-          <g class="sistema__nodo"><circle cx="210" cy="60" r="46"/><text x="210" y="52" class="sistema__num">01</text><text x="210" y="73">Atraer</text></g><g class="sistema__nodo"><circle cx="352.7" cy="163.6" r="46"/><text x="352.7" y="155.6" class="sistema__num">02</text><text x="352.7" y="176.6">Convertir</text></g><g class="sistema__nodo"><circle cx="298.2" cy="331.4" r="46"/><text x="298.2" y="323.4" class="sistema__num">03</text><text x="298.2" y="344.4">Seguimiento</text></g><g class="sistema__nodo"><circle cx="121.8" cy="331.4" r="46"/><text x="121.8" y="323.4" class="sistema__num">04</text><text x="121.8" y="344.4">Fidelizar</text></g><g class="sistema__nodo"><circle cx="67.3" cy="163.6" r="46"/><text x="67.3" y="155.6" class="sistema__num">05</text><text x="67.3" y="176.6">Medir</text></g>
-        </svg>
-      </figure>
+      <div class="hero-split__visual">
+        <div class="mockup" role="img" aria-label="Ejemplo de la interfaz del sistema: un embudo de ventas con clientes por etapa, un recordatorio de WhatsApp y una métrica de clientes que volvieron">
+          <div class="mockup__ventana" aria-hidden="true">
+            <div class="mockup__barra"><i></i><i></i><i></i><span>Embudo de ventas</span></div>
+            <div class="mockup__kanban">
+              <div class="mockup__col">
+                <p class="mockup__col-titulo">Nuevo<b>4</b></p>
+                <div class="mockup__tarjeta">
+                  <span class="mockup__cliente"><span class="mockup__avatar mockup__avatar--marino">AP</span>Andrés P.</span>
+                  <span class="mockup__producto">Torta de cumpleaños</span>
+                  <span class="mockup__etiqueta mockup__etiqueta--neutra">Instagram</span>
+                </div>
+                <span class="mockup__vacia"></span>
+              </div><div class="mockup__col">
+                <p class="mockup__col-titulo">En seguimiento<b>3</b></p>
+                <div class="mockup__tarjeta">
+                  <span class="mockup__cliente"><span class="mockup__avatar mockup__avatar--rojo">MR</span>Marta R.</span>
+                  <span class="mockup__producto">20 cupcakes</span>
+                  <span class="mockup__etiqueta mockup__etiqueta--roja">Escribir hoy</span>
+                </div><div class="mockup__tarjeta">
+                  <span class="mockup__cliente"><span class="mockup__avatar mockup__avatar--gris">JC</span>Julián C.</span>
+                  <span class="mockup__producto">Ancheta</span>
+                  <span class="mockup__etiqueta mockup__etiqueta--neutra">Cotización</span>
+                </div>
+                <span class="mockup__vacia"></span>
+              </div><div class="mockup__col">
+                <p class="mockup__col-titulo">Cliente<b>6</b></p>
+                <div class="mockup__tarjeta">
+                  <span class="mockup__cliente"><span class="mockup__avatar mockup__avatar--verde">LG</span>Laura G.</span>
+                  <span class="mockup__producto">Kit de regalo</span>
+                  <span class="mockup__etiqueta mockup__etiqueta--verde">Volvió a comprar</span>
+                </div>
+                <span class="mockup__vacia"></span>
+              </div>
+            </div>
+          </div>
+          <div class="mockup__aviso" aria-hidden="true">
+            <span class="mockup__aviso-icono"><svg viewBox="0 0 32 32" fill="currentColor"><path d="M16.02 3C9.4 3 4.02 8.38 4.02 15c0 2.22.6 4.3 1.65 6.09L3 29l8.1-2.6a11.9 11.9 0 0 0 4.92 1.06h.01c6.62 0 12-5.38 12-12S22.65 3 16.02 3Zm0 21.8h-.01a9.8 9.8 0 0 1-4.99-1.37l-.36-.21-4.8 1.54 1.57-4.68-.24-.38A9.8 9.8 0 0 1 5.62 15c0-5.46 4.45-9.9 10.4-9.9 5.46 0 9.9 4.44 9.9 9.9s-4.44 9.8-9.9 9.8Zm5.42-7.34c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.24-.46-2.36-1.46-.87-.78-1.46-1.74-1.63-2.04-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.08 3.18 5.05 4.46.7.3 1.25.48 1.68.62.7.22 1.34.19 1.84.12.56-.08 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/></svg></span>
+            <span><b>Recordatorio</b>Escribirle a Marta hoy</span>
+          </div>
+          <div class="mockup__metrica" aria-hidden="true">
+            <span class="mockup__metrica-titulo">Clientes que volvieron este mes</span>
+            <span class="mockup__metrica-fila"><b>12</b><svg viewBox="0 0 84 32" class="mockup__barras"><rect x="0" y="22" width="9" height="10" rx="2"/><rect x="14" y="18" width="9" height="14" rx="2"/><rect x="28" y="20" width="9" height="12" rx="2"/><rect x="42" y="13" width="9" height="19" rx="2"/><rect x="56" y="15" width="9" height="17" rx="2"/><rect x="70" y="6" width="9" height="26" rx="2" class="actual"/></svg></span>
+          </div>
+        </div>
+        <p class="mockup__nota">Interfaz de ejemplo: nombres y cifras ilustrativos.</p>
+      </div>
     </div>
   </section>
 
@@ -447,31 +490,36 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="etiqueta"><span class="etiqueta__num">02</span> El sistema</p>
         <h2 class="titulo-l" id="titulo-etapas">Cinco etapas, <em>un solo cliente</em></h2>
       </div>
-      <ol class="ecosistema revelar" aria-label="Las cinco etapas del sistema">
-        <li class="ecosistema__paso">
-          <span class="ecosistema__icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span>
+      <ol class="pasos-sistema" aria-label="Las cinco etapas del sistema">
+        <li class="pasos-sistema__paso revelar" data-retraso="0">
+          <span class="pasos-sistema__icono"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10.5v3a1 1 0 0 0 1 1h2.5L12 19V5L6.5 9.5H4a1 1 0 0 0-1 1z"/><path d="M15.5 9a3.5 3.5 0 0 1 0 6"/><path d="M18.5 6a7.5 7.5 0 0 1 0 12"/></svg></span>
+          <span class="pasos-sistema__num">01</span>
           <h3><a href="/servicios">Atraer</a></h3>
-          <p>Redes, página web, Google y la IA traen clientes nuevos.</p>
+          <p>Redes, web, Google y la IA traen clientes.</p>
         </li>
-        <li class="ecosistema__paso">
-          <span class="ecosistema__icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.5z"/></svg></span>
+        <li class="pasos-sistema__paso revelar" data-retraso="1">
+          <span class="pasos-sistema__icono"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16l-6.2 7.2V18l-3.6 2v-7.8z"/></svg></span>
+          <span class="pasos-sistema__num">02</span>
           <h3><a href="/implementacion-crm">Convertir</a></h3>
-          <p>Cada mensaje entra al CRM y avanza por tu embudo de ventas.</p>
+          <p>Cada mensaje entra al CRM y avanza.</p>
         </li>
-        <li class="ecosistema__paso">
-          <span class="ecosistema__icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+        <li class="pasos-sistema__paso revelar" data-retraso="2">
+          <span class="pasos-sistema__icono"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9a6 6 0 1 1 12 0c0 6.5 2.5 8 2.5 8h-17S6 15.5 6 9"/><path d="M10.2 20.5a2 2 0 0 0 3.6 0"/></svg></span>
+          <span class="pasos-sistema__num">03</span>
           <h3><a href="/implementacion-crm">Seguimiento</a></h3>
-          <p>El CRM te recuerda a quién escribir y cuándo.</p>
+          <p>El CRM te recuerda a quién escribir.</p>
         </li>
-        <li class="ecosistema__paso">
-          <span class="ecosistema__icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>
+        <li class="pasos-sistema__paso revelar" data-retraso="3">
+          <span class="pasos-sistema__icono"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17 3l3 3-3 3"/><path d="M4 12v-1.5A4.5 4.5 0 0 1 8.5 6H20"/><path d="M7 21l-3-3 3-3"/><path d="M20 12v1.5a4.5 4.5 0 0 1-4.5 4.5H4"/></svg></span>
+          <span class="pasos-sistema__num">04</span>
           <h3><a href="/implementacion-crm#paquetes">Fidelizar</a></h3>
-          <p>Campañas de recompra para quien ya te compró.</p>
+          <p>Campañas de recompra para quien ya compró.</p>
         </li>
-        <li class="ecosistema__paso">
-          <span class="ecosistema__icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M7 16v-4M12 16V8M17 16v-7"/></svg></span>
+        <li class="pasos-sistema__paso revelar" data-retraso="3">
+          <span class="pasos-sistema__icono"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20h16"/><path d="M7.5 16.5v-4M12 16.5V8M16.5 16.5v-6"/></svg></span>
+          <span class="pasos-sistema__num">05</span>
           <h3><a href="/revops#metricas">Medir</a></h3>
-          <p>Ventas, ticket promedio y recompra en un tablero claro.</p>
+          <p>Ventas y recompra en un tablero claro.</p>
         </li>
       </ol>
     </div>
@@ -487,11 +535,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="antes-despues">
         <div class="antes-despues__col antes-despues__col--antes">
           <p class="antes-despues__titulo">Por separado</p>
-          <ul><li>Las redes traen mensajes que nadie registra</li><li>Ventas no sabe qué promoción vio el cliente</li><li>El cliente compra una vez y se olvida</li><li>Los números se calculan a ojo</li></ul>
+          <ul><li><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7l10 10M17 7 7 17"/></svg>Las redes traen mensajes que nadie registra</li><li><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7l10 10M17 7 7 17"/></svg>Ventas no sabe qué promoción vio el cliente</li><li><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7l10 10M17 7 7 17"/></svg>El cliente compra una vez y se olvida</li><li><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7l10 10M17 7 7 17"/></svg>Los números se calculan a ojo</li></ul>
         </div>
         <div class="antes-despues__col antes-despues__col--despues">
           <p class="antes-despues__titulo">En un solo sistema</p>
-          <ul><li>Cada mensaje entra al CRM con el canal que lo trajo</li><li>Marketing y ventas ven la misma información</li><li>Una campaña de recompra lo invita a volver</li><li>Un tablero muestra ventas, ticket y recompra</li></ul>
+          <ul><li><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Cada mensaje entra al CRM con el canal que lo trajo</li><li><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Marketing y ventas ven la misma información</li><li><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Una campaña de recompra lo invita a volver</li><li><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Un tablero muestra ventas, ticket y recompra</li></ul>
         </div>
       </div>
       </div>
@@ -526,11 +574,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="antes-despues antes-despues--neutro">
         <div class="antes-despues__col antes-despues__col--antes">
           <p class="antes-despues__titulo">Lo que automatizamos</p>
-          <ul><li>Registrar cada contacto y su origen</li><li>Recordatorios de seguimiento</li><li>Correos de bienvenida</li><li>Reportes de ventas</li></ul>
+          <ul><li><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Registrar cada contacto y su origen</li><li><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Recordatorios de seguimiento</li><li><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Correos de bienvenida</li><li><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Reportes de ventas</li></ul>
         </div>
         <div class="antes-despues__col antes-despues__col--despues">
           <p class="antes-despues__titulo">Lo que diseñamos contigo</p>
-          <ul><li>Cómo le hablas a tu cliente</li><li>Qué le ofreces en cada etapa</li><li>Cuándo conviene una llamada o una visita</li><li>Qué hacer con los números cada mes</li></ul>
+          <ul><li><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Cómo le hablas a tu cliente</li><li><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Qué le ofreces en cada etapa</li><li><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Cuándo conviene una llamada o una visita</li><li><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Qué hacer con los números cada mes</li></ul>
         </div>
       </div>
       </div>
@@ -559,12 +607,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </section>
 
   <section class="cta-final" id="contacto" aria-labelledby="titulo-contacto">
+    <span class="cta-final__palabra" aria-hidden="true">HABLEMOS</span>
     <div class="contenedor">
       <p class="etiqueta">Kairos · Marketing, ventas y números</p>
       <h2 class="titulo-l" id="titulo-contacto">¿Diseñamos <em>tu sistema</em>?</h2>
       <p>Cuéntanos cómo consigues y atiendes clientes hoy. Te decimos qué ordenar primero.</p>
       <div class="botones">
-        <a href="https://wa.me/573213457681?text=Hola%20Kairos%2C%20quiero%20conectar%20el%20marketing%20y%20las%20ventas%20de%20mi%20negocio." target="_blank" rel="noopener" class="btn btn--claro">Escribir por WhatsApp</a>
+        <a href="https://wa.me/573213457681?text=Hola%20Kairos%2C%20quiero%20conectar%20el%20marketing%20y%20las%20ventas%20de%20mi%20negocio." target="_blank" rel="noopener" class="btn btn--primario">Escribir por WhatsApp</a>
         <a href="/implementacion-crm" class="btn btn--contorno-claro">Ver el servicio de CRM</a>
       </div>
     </div>

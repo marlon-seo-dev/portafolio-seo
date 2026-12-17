@@ -1,4 +1,4 @@
-import { B, HOY, ID, WA, entidad, migas, migasHtml, faqLd, faqHtml, OG_MARCA, ctaFinal, wa, seccionMarcas, nombresMarcas, seccionCredenciales, credencialesTexto } from '../comun.mjs';
+import { icono, palabraFondo, B, HOY, ID, WA, entidad, migas, migasHtml, faqLd, faqHtml, OG_MARCA, ctaFinal, wa, seccionMarcas, nombresMarcas, seccionCredenciales, credencialesTexto } from '../comun.mjs';
 
 const CRED = credencialesTexto();
 
@@ -28,7 +28,8 @@ export const meta = {
 
 export const cuerpo = `${migasHtml([['Inicio', '/'], ['Nosotros', RUTA]])}
 
-  <section class="hero-split" id="inicio" aria-labelledby="titulo-principal">
+  <section class="hero-split hero-oscuro" id="inicio" aria-labelledby="titulo-principal">
+    ${palabraFondo('KAIROS')}
     <div class="contenedor hero-split__grid">
       <div>
         <p class="etiqueta">Sobre Kairos</p>
@@ -86,10 +87,10 @@ ${seccionMarcas()}
         <p class="entradilla">Certificado ${CRED.certificaciones}. Ejecuta personalmente el trabajo técnico de Kairos.</p>
       </div>
       <div class="rejilla rejilla--2">
-        <article class="tarjeta revelar"><span class="tarjeta__num" aria-hidden="true">CRM</span><h3 class="titulo-m">CRM y ventas</h3><p>HubSpot CRM configurado con embudo de ventas, contactos y tareas de seguimiento.</p></article>
-        <article class="tarjeta revelar" data-retraso="1"><span class="tarjeta__num" aria-hidden="true">SEO</span><h3 class="titulo-m">SEO on-page y técnico</h3><p>Títulos por intención de búsqueda, datos estructurados, sitemap, redirecciones y velocidad.</p></article>
-        <article class="tarjeta revelar"><span class="tarjeta__num" aria-hidden="true">IA</span><h3 class="titulo-m">AEO y GEO</h3><p>Respuestas cortas citables, preguntas frecuentes marcadas y archivo llms.txt.</p></article>
-        <article class="tarjeta revelar" data-retraso="1"><span class="tarjeta__num" aria-hidden="true">Web</span><h3 class="titulo-m">Diseño y desarrollo</h3><p>Piezas publicitarias y páginas web programadas con HTML, CSS y JavaScript.</p></article>
+        <article class="tarjeta revelar"><span class="tarjeta__icono">${icono('usuarios')}</span><h3 class="titulo-m">CRM y ventas</h3><p>HubSpot CRM configurado con embudo de ventas, contactos y tareas de seguimiento.</p></article>
+        <article class="tarjeta revelar" data-retraso="1"><span class="tarjeta__icono">${icono('buscar')}</span><h3 class="titulo-m">SEO on-page y técnico</h3><p>Títulos por intención de búsqueda, datos estructurados, sitemap, redirecciones y velocidad.</p></article>
+        <article class="tarjeta revelar"><span class="tarjeta__icono">${icono('ia')}</span><h3 class="titulo-m">AEO y GEO</h3><p>Respuestas cortas citables, preguntas frecuentes marcadas y archivo llms.txt.</p></article>
+        <article class="tarjeta revelar" data-retraso="1"><span class="tarjeta__icono">${icono('web')}</span><h3 class="titulo-m">Diseño y desarrollo</h3><p>Piezas publicitarias y páginas web programadas con HTML, CSS y JavaScript.</p></article>
       </div>
       <p class="nota-precios mt-l">Todo lo anterior está aplicado en el sitio que estás leyendo y se puede verificar en su código.</p>
       <div class="enlaces-seccion">

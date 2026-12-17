@@ -525,8 +525,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 }
 </script>
 
-<script>document.documentElement.classList.add('js');</script>
-<link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('kairos-anuncio')==='cerrado')document.documentElement.classList.add('sin-anuncio')}catch(e){}</script>
 <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css">
 <script type="text/javascript">
@@ -544,6 +543,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
 
+<div class="anuncio" id="anuncio">
+  <div class="contenedor anuncio__fila">
+    <p class="anuncio__texto"><a href="/asesoria-gratuita">Diagnóstico gratis de tu sistema comercial<span class="anuncio__extra"> · Escríbenos por WhatsApp</span></a></p>
+    <button type="button" class="anuncio__cerrar" aria-label="Cerrar el anuncio"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+</div>
 <header class="cabecera">
   <div class="contenedor cabecera__barra">
     <a href="/" class="marca"><img src="/assets/images/kairos-logo-80.webp" srcset="/assets/images/kairos-logo-80.webp 179w, /assets/images/kairos-logo-120.webp 269w" sizes="94px" width="94" height="42" alt="Kairos"></a>
@@ -567,17 +572,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <main id="contenido" tabindex="-1">
 
+  <div class="banda-oscura">
   <nav class="migas contenedor" aria-label="Ruta de navegación">
     <ol>
       <li><a href="/">Inicio</a></li>
       <li aria-current="page">Precios</li>
     </ol>
   </nav>
+  </div>
 
-  <section class="hero-interno" id="inicio" aria-labelledby="titulo-principal">
+  <section class="hero-interno hero-oscuro" id="inicio" aria-labelledby="titulo-principal">
+    <span class="hero-oscuro__palabra capa" data-capa="0.18" aria-hidden="true">PRECIOS</span>
     <div class="contenedor">
       <p class="etiqueta">Precios 2026 · Pesos colombianos</p>
-      <h1 class="titulo-xl hero-interno__titulo-ancho" id="titulo-principal">Precios de CRM y marketing <em>para emprendedores</em></h1>
+      <h1 class="titulo-xl hero-interno__titulo-ancho" id="titulo-principal">Precios de CRM y marketing <em>para <span class="resaltado">emprendedores<svg class="resaltado__trazo" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" vector-effect="non-scaling-stroke" d="M4 16c38-8 92-11 150-9s100 6 142 1"/></svg></span></em></h1>
       <p class="entradilla">Tres paquetes para ordenar tus ventas y todos los canales con su precio a la vista.</p>
       <div class="botones">
         <a href="#diagnostico" class="btn btn--primario">Haz el diagnóstico (1 minuto)</a>
@@ -628,7 +636,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <h3 class="plan__nombre">Conecta</h3>
           <p class="plan__precio plan__precio--cotizar">A cotizar<span class="plan__periodo">pago único</span></p>
           <p class="plan__desc">Para que cada canal llegue al mismo lugar.</p>
-          <ul class="plan__lista"><li>Todo lo de Ordena</li><li>Formulario de tu página y enlaces de tus redes conectados al CRM</li><li>Tareas y recordatorios de seguimiento en cada etapa</li><li>Correo de bienvenida automático para contactos nuevos</li><li>Tablero con tus métricas de ventas</li></ul>
+          <ul class="plan__lista"><li>Todo lo de Ordena</li><li>Formulario de tu página y enlaces de tus redes conectados al CRM</li><li>Tareas y recordatorios de seguimiento en cada etapa</li><li>Tablero con tus métricas de ventas</li><li>Correo de bienvenida automático para contactos nuevos</li></ul>
           <a href="https://wa.me/573213457681?text=Hola%20Kairos%2C%20quiero%20cotizar%20el%20paquete%20Conecta%20(CRM%20para%20mi%20negocio)." target="_blank" rel="noopener" class="btn btn--primario">Cotizar Conecta</a>
         </article>
         <article class="plan" id="paquete-escala">
@@ -783,28 +791,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </section>
 
-  <section class="seccion seccion--alterna seccion--compacta" id="combinar" aria-labelledby="titulo-combinar">
-    <div class="contenedor">
-      <div class="encabezado-seccion revelar">
-        <p class="etiqueta"><span class="etiqueta__num">03</span> Cómo se combinan</p>
-        <h2 class="titulo-l" id="titulo-combinar">Un canal atrae, <em>el CRM no deja escapar</em></h2>
-      </div>
-      <ol class="rejilla rejilla--3 revelar">
-        <li class="tarjeta"><span class="tarjeta__num" aria-hidden="true">01</span><h3 class="titulo-m">Elige un canal</h3><p>Redes, página web, SEO o AEO, según dónde están tus clientes.</p></li>
-        <li class="tarjeta"><span class="tarjeta__num" aria-hidden="true">02</span><h3 class="titulo-m">Ordena tus ventas</h3><p>El paquete Ordena o Conecta recibe a cada cliente nuevo.</p></li>
-        <li class="tarjeta"><span class="tarjeta__num" aria-hidden="true">03</span><h3 class="titulo-m">Mide y escala</h3><p>Con Escala revisamos tus números cada mes.</p></li>
-      </ol>
-    </div>
-  </section>
-
   <section class="seccion" id="comparacion" aria-labelledby="titulo-comparacion">
     <div class="contenedor">
       <div class="encabezado-seccion revelar">
-        <p class="etiqueta"><span class="etiqueta__num">04</span> Kairos vs. el mercado</p>
+        <p class="etiqueta"><span class="etiqueta__num">03</span> Kairos vs. el mercado</p>
         <h2 class="titulo-l" id="titulo-comparacion">¿Cuánto cuesta en otras agencias y cuánto en Kairos?</h2>
         <p class="entradilla">Precios publicados por otras empresas en Colombia. Los alcances no son idénticos: compara por lo que recibes.</p>
       </div>
-      <div class="tabla-envoltura revelar">
+      <details class="acordeon revelar">
+        <summary>Ver la comparación con 5 servicios</summary>
+      <div class="tabla-envoltura">
         <table class="tabla" role="table">
           <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Servicio</th><th scope="col" role="columnheader">Referencia del mercado</th><th scope="col" role="columnheader">En Kairos</th></tr></thead>
           <tbody role="rowgroup">
@@ -817,13 +813,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </table>
       </div>
       <p class="fuente mt-s">Fuentes, consultadas en octubre de 2026: <sup>1</sup> <a href="https://findme.digital/planes-precios-marketing-digital/" target="_blank" rel="noopener">FindMe Digital</a>, plan básico mensual. <sup>2</sup> <a href="https://www.laboratorioweb.com.co/agencia-de-marketing-digital-precios/" target="_blank" rel="noopener">Laboratorio Web</a>, plan integral. <sup>3</sup> <a href="https://www.magneto365.com/co/preguntas-frecuentes/community-manager/cual-es-salario-de-un-community-manager-en-colombia" target="_blank" rel="noopener">Magneto</a>, salario promedio de un community manager en Colombia. <sup>4</sup> <a href="https://cangrejodigital.com/diseno-web/cuanto-cuesta-pagina-web-colombia/" target="_blank" rel="noopener">Cangrejo Digital</a>, rangos de referencia del mercado. <sup>5</sup> Plan de SEO publicado por una agencia de Bogotá.</p>
+      </details>
     </div>
   </section>
 
   <section class="seccion seccion--borde" id="preguntas" aria-labelledby="titulo-preguntas">
     <div class="contenedor dos-columnas dos-columnas--fija">
       <div>
-        <p class="etiqueta"><span class="etiqueta__num">05</span> Preguntas frecuentes</p>
+        <p class="etiqueta"><span class="etiqueta__num">04</span> Preguntas frecuentes</p>
         <h2 class="titulo-l" id="titulo-preguntas">Sobre precios y pagos</h2>
         <div class="enlaces-seccion enlaces-seccion--columna">
           <a class="enlace-flecha" href="/implementacion-crm">Implementación de CRM</a>
@@ -841,12 +838,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </section>
 
   <section class="cta-final" id="contacto" aria-labelledby="titulo-contacto">
+    <span class="cta-final__palabra" aria-hidden="true">HABLEMOS</span>
     <div class="contenedor">
       <p class="etiqueta">Precios claros, trabajo directo</p>
       <h2 class="titulo-l" id="titulo-contacto">¿Elegiste <em>por dónde empezar</em>?</h2>
       <p>Escríbenos con el paquete o el plan que te interesa y te confirmamos precio y fecha.</p>
       <div class="botones">
-        <a href="https://wa.me/573213457681?text=Hola%20Kairos%2C%20vi%20sus%20precios%20y%20quiero%20cotizar%20para%20mi%20negocio." target="_blank" rel="noopener" class="btn btn--claro">Escribir por WhatsApp</a>
+        <a href="https://wa.me/573213457681?text=Hola%20Kairos%2C%20vi%20sus%20precios%20y%20quiero%20cotizar%20para%20mi%20negocio." target="_blank" rel="noopener" class="btn btn--primario">Escribir por WhatsApp</a>
         <a href="/asesoria-gratuita" class="btn btn--contorno-claro">Pedir diagnóstico gratis</a>
       </div>
     </div>

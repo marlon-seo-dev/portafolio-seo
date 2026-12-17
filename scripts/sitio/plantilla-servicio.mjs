@@ -1,10 +1,10 @@
 // Plantilla de los canales (diseño, redes, web, SEO, AEO): misma estructura corta en todos.
 // Cada canal es la etapa "Atraer" del sistema y enlaza al sistema (/revops) y al CRM.
-import { grafoServicio, migasHtml, foto, precargaFoto, planesHtml, NOTA_PRECIOS, faqHtml, ctaFinal, OG_MARCA, wa } from './comun.mjs';
+import { palabraFondo, grafoServicio, migasHtml, foto, precargaFoto, planesHtml, NOTA_PRECIOS, faqHtml, ctaFinal, OG_MARCA, wa } from './comun.mjs';
 
 /* s = {
   ruta, titulo, descripcion, miga, cat, nombreServicio, tipoServicio, descripcionServicio,
-  etiqueta, h1 (≤10 palabras), entradilla (≤20 palabras), foto: [nombre, alt], sello: [valor, texto], insignias: [..],
+  etiqueta, palabra (texto gigante de fondo del héroe), h1 (≤10 palabras), entradilla (≤20 palabras), foto: [nombre, alt], sello: [valor, texto], insignias: [..],
   respuestaTitulo, respuesta (html, ≤50 palabras),
   incluyeTitulo, incluye: [..], fotoIncluye: [nombre, alt],
   sistema: [qué atrae este canal, qué pasa después en el CRM],
@@ -22,7 +22,8 @@ export function paginaServicio(s) {
 
   const cuerpo = `${migasHtml([['Inicio', '/'], ['Canales', '/servicios'], [s.miga, s.ruta]])}
 
-  <section class="hero-split" id="inicio" aria-labelledby="titulo-principal">
+  <section class="hero-split hero-oscuro" id="inicio" aria-labelledby="titulo-principal">
+    ${palabraFondo(s.palabra)}
     <div class="contenedor hero-split__grid">
       <div>
         <p class="etiqueta">${s.etiqueta}</p>

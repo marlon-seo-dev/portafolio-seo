@@ -37,6 +37,7 @@ export const { meta, cuerpo } = paginaServicio({
   tipoServicio: 'Diseño y desarrollo web',
   descripcionServicio: 'Landing pages y sitios de hasta 5 secciones programados a la medida, con botón de WhatsApp, SEO básico, datos estructurados y hosting gratuito sin mensualidad.',
   textoWa: 'Hola Kairos, quiero cotizar una página web para mi negocio.',
+  palabra: 'WEB',
   etiqueta: 'Canal · Diseño web con pago único',
   h1: 'Páginas web económicas <em>para emprendedores</em>',
   entradilla: 'Tu página propia, rápida en el celular y conectada a WhatsApp. Un solo pago, sin mensualidad de hosting.',

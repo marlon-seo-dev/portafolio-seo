@@ -11,7 +11,9 @@ const extra = `
         <h2 class="titulo-l" id="titulo-decide">Cómo decide Google qué negocios mostrar en el mapa</h2>
         <p class="entradilla">Google explica que sus resultados locales dependen de tres factores. Así los trabajamos en el Plan Visibilidad:</p>
       </div>
-      <div class="tabla-envoltura revelar">
+      <details class="acordeon revelar">
+        <summary>Ver los 3 factores y qué hacemos</summary>
+      <div class="tabla-envoltura">
         <table class="tabla">
           <thead><tr><th scope="col">Factor</th><th scope="col">Qué significa</th><th scope="col">Qué hacemos</th></tr></thead>
           <tbody>
@@ -22,6 +24,7 @@ const extra = `
         </table>
       </div>
       <p class="fuente mt-s">Fuente: Ayuda de Perfil de Negocio de Google, <a href="https://support.google.com/business/answer/7091?hl=es-419" target="_blank" rel="noopener">"Sugerencias para mejorar tu ranking local en Google"</a>.</p>
+      </details>
     </div>
   </section>
 `;
@@ -36,6 +39,7 @@ export const { meta, cuerpo } = paginaServicio({
   tipoServicio: 'Posicionamiento en buscadores (SEO)',
   descripcionServicio: 'Auditoría SEO, arquitectura técnica y on-page, SEO local con Perfil de Empresa en Google, datos estructurados e indexación en Google y Bing para emprendedores y pymes.',
   textoWa: 'Hola Kairos, quiero que mi negocio aparezca en Google. Quiero cotizar SEO.',
+  palabra: 'SEO',
   etiqueta: 'Canal · SEO técnico, on-page y local',
   h1: 'Posicionamiento SEO <em>para emprendedores</em> y pequeños negocios',
   entradilla: 'Auditoría, SEO técnico, contenidos y tu ficha de Google Maps, a un precio pensado para emprendedores.',

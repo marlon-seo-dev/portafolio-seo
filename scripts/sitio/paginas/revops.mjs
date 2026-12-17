@@ -1,4 +1,4 @@
-import { B, HOY, ID, entidad, migas, migasHtml, faqLd, faqHtml, OG_MARCA, ctaFinal, diagramaSistema, etapasHtml, antesDespues } from '../comun.mjs';
+import { palabraFondo, B, HOY, ID, entidad, migas, migasHtml, faqLd, faqHtml, OG_MARCA, ctaFinal, mockupProducto, etapasHtml, antesDespues } from '../comun.mjs';
 
 const RUTA = '/revops';
 const TITULO = 'Qué es RevOps: Sistema Comercial para Pymes | Kairos';
@@ -37,20 +37,21 @@ export const meta = {
 
 export const cuerpo = `${migasHtml([['Inicio', '/'], ['Cómo funciona', RUTA]])}
 
-  <section class="hero-split" id="inicio" aria-labelledby="titulo-principal">
+  <section class="hero-split hero-oscuro" id="inicio" aria-labelledby="titulo-principal">
+    ${palabraFondo('REVOPS')}
     <div class="contenedor hero-split__grid">
       <div>
         <p class="etiqueta">RevOps · Operaciones de ingresos para pymes</p>
-        <h1 id="titulo-principal">RevOps: tu marketing, ventas y números <em>en un solo sistema</em></h1>
+        <h1 id="titulo-principal">Qué es RevOps y cómo <em>ordena tus ventas</em></h1>
         <p class="entradilla">Así diseñamos el sistema comercial de tu negocio, con la relación con tu cliente en el centro.</p>
         <div class="botones">
           <a href="/asesoria-gratuita" class="btn btn--primario">Pedir diagnóstico gratis</a>
         </div>
         <p class="hero-split__enlace"><a class="enlace-flecha" href="#metricas">Qué medimos</a></p>
       </div>
-      <figure class="hero-split__foto hero-split__foto--visual">
-        ${diagramaSistema()}
-      </figure>
+      <div class="hero-split__visual">
+        ${mockupProducto()}
+      </div>
     </div>
   </section>
 

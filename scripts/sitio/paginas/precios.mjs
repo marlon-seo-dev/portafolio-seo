@@ -1,4 +1,4 @@
-import { B, HOY, ID, entidad, migas, migasHtml, faqLd, faqHtml, pesos, PLANES, planesHtml, ofertasLd, NOTA_PRECIOS, OG_MARCA, ctaFinal, diagnosticoHtml, paquetesHtml } from '../comun.mjs';
+import { palabraFondo, B, HOY, ID, entidad, migas, migasHtml, faqLd, faqHtml, pesos, PLANES, planesHtml, ofertasLd, NOTA_PRECIOS, OG_MARCA, ctaFinal, diagnosticoHtml, paquetesHtml } from '../comun.mjs';
 
 const RUTA = '/precios';
 const TITULO = 'Precios de CRM y Marketing Digital en Colombia | Kairos';
@@ -28,7 +28,8 @@ export const meta = {
 
 export const cuerpo = `${migasHtml([['Inicio', '/'], ['Precios', RUTA]])}
 
-  <section class="hero-interno" id="inicio" aria-labelledby="titulo-principal">
+  <section class="hero-interno hero-oscuro" id="inicio" aria-labelledby="titulo-principal">
+    ${palabraFondo('PRECIOS')}
     <div class="contenedor">
       <p class="etiqueta">Precios 2026 · Pesos colombianos</p>
       <h1 class="titulo-xl hero-interno__titulo-ancho" id="titulo-principal">Precios de CRM y marketing <em>para emprendedores</em></h1>
@@ -77,28 +78,16 @@ export const cuerpo = `${migasHtml([['Inicio', '/'], ['Precios', RUTA]])}
     </div>
   </section>
 
-  <section class="seccion seccion--alterna seccion--compacta" id="combinar" aria-labelledby="titulo-combinar">
-    <div class="contenedor">
-      <div class="encabezado-seccion revelar">
-        <p class="etiqueta"><span class="etiqueta__num">03</span> Cómo se combinan</p>
-        <h2 class="titulo-l" id="titulo-combinar">Un canal atrae, <em>el CRM no deja escapar</em></h2>
-      </div>
-      <ol class="rejilla rejilla--3 revelar">
-        <li class="tarjeta"><span class="tarjeta__num" aria-hidden="true">01</span><h3 class="titulo-m">Elige un canal</h3><p>Redes, página web, SEO o AEO, según dónde están tus clientes.</p></li>
-        <li class="tarjeta"><span class="tarjeta__num" aria-hidden="true">02</span><h3 class="titulo-m">Ordena tus ventas</h3><p>El paquete Ordena o Conecta recibe a cada cliente nuevo.</p></li>
-        <li class="tarjeta"><span class="tarjeta__num" aria-hidden="true">03</span><h3 class="titulo-m">Mide y escala</h3><p>Con Escala revisamos tus números cada mes.</p></li>
-      </ol>
-    </div>
-  </section>
-
   <section class="seccion" id="comparacion" aria-labelledby="titulo-comparacion">
     <div class="contenedor">
       <div class="encabezado-seccion revelar">
-        <p class="etiqueta"><span class="etiqueta__num">04</span> Kairos vs. el mercado</p>
+        <p class="etiqueta"><span class="etiqueta__num">03</span> Kairos vs. el mercado</p>
         <h2 class="titulo-l" id="titulo-comparacion">¿Cuánto cuesta en otras agencias y cuánto en Kairos?</h2>
         <p class="entradilla">Precios publicados por otras empresas en Colombia. Los alcances no son idénticos: compara por lo que recibes.</p>
       </div>
-      <div class="tabla-envoltura revelar">
+      <details class="acordeon revelar">
+        <summary>Ver la comparación con 5 servicios</summary>
+      <div class="tabla-envoltura">
         <table class="tabla">
           <thead><tr><th scope="col">Servicio</th><th scope="col">Referencia del mercado</th><th scope="col">En Kairos</th></tr></thead>
           <tbody>
@@ -111,13 +100,14 @@ export const cuerpo = `${migasHtml([['Inicio', '/'], ['Precios', RUTA]])}
         </table>
       </div>
       <p class="fuente mt-s">Fuentes, consultadas en octubre de 2026: <sup>1</sup> <a href="https://findme.digital/planes-precios-marketing-digital/" target="_blank" rel="noopener">FindMe Digital</a>, plan básico mensual. <sup>2</sup> <a href="https://www.laboratorioweb.com.co/agencia-de-marketing-digital-precios/" target="_blank" rel="noopener">Laboratorio Web</a>, plan integral. <sup>3</sup> <a href="https://www.magneto365.com/co/preguntas-frecuentes/community-manager/cual-es-salario-de-un-community-manager-en-colombia" target="_blank" rel="noopener">Magneto</a>, salario promedio de un community manager en Colombia. <sup>4</sup> <a href="https://cangrejodigital.com/diseno-web/cuanto-cuesta-pagina-web-colombia/" target="_blank" rel="noopener">Cangrejo Digital</a>, rangos de referencia del mercado. <sup>5</sup> Plan de SEO publicado por una agencia de Bogotá.</p>
+      </details>
     </div>
   </section>
 
   <section class="seccion seccion--borde" id="preguntas" aria-labelledby="titulo-preguntas">
     <div class="contenedor dos-columnas dos-columnas--fija">
       <div>
-        <p class="etiqueta"><span class="etiqueta__num">05</span> Preguntas frecuentes</p>
+        <p class="etiqueta"><span class="etiqueta__num">04</span> Preguntas frecuentes</p>
         <h2 class="titulo-l" id="titulo-preguntas">Sobre precios y pagos</h2>
         <div class="enlaces-seccion enlaces-seccion--columna">
           <a class="enlace-flecha" href="/implementacion-crm">Implementación de CRM</a>

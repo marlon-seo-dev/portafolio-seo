@@ -1,4 +1,4 @@
-import { B, HOY, ID, entidad, migas, migasHtml, foto, OG_MARCA, ctaFinal } from '../comun.mjs';
+import { palabraFondo, B, HOY, ID, entidad, migas, migasHtml, foto, OG_MARCA, ctaFinal } from '../comun.mjs';
 
 const RUTA = '/guias/';
 const TITULO = 'Guías de Marketing Digital para Emprendedores | Kairos';
@@ -25,7 +25,8 @@ export const meta = {
 
 export const cuerpo = `${migasHtml([['Inicio', '/'], ['Guías', RUTA]])}
 
-  <section class="hero-interno" id="inicio" aria-labelledby="titulo-principal">
+  <section class="hero-interno hero-oscuro" id="inicio" aria-labelledby="titulo-principal">
+    ${palabraFondo('GUÍAS')}
     <div class="contenedor">
       <p class="etiqueta">Guías gratuitas</p>
       <h1 class="titulo-xl hero-interno__titulo-ancho" id="titulo-principal">Guías de marketing digital <em>para emprendedores</em></h1>

@@ -1,4 +1,4 @@
-import { B, HOY, ID, WA, entidad, migas, migasHtml, faqLd, faqHtml, foto, precargaFoto, OG_MARCA } from '../comun.mjs';
+import { palabraFondo, B, HOY, ID, WA, entidad, migas, migasHtml, faqLd, faqHtml, foto, precargaFoto, OG_MARCA } from '../comun.mjs';
 
 const RUTA = '/asesoria-gratuita';
 const TITULO = 'Diagnóstico Gratis de Marketing y Ventas | Kairos';
@@ -28,7 +28,8 @@ export const meta = {
 
 export const cuerpo = `${migasHtml([['Inicio', '/'], ['Diagnóstico gratis', RUTA]])}
 
-  <section class="hero-split" id="inicio" aria-labelledby="titulo-principal">
+  <section class="hero-split hero-oscuro" id="inicio" aria-labelledby="titulo-principal">
+    ${palabraFondo('GRATIS')}
     <div class="contenedor hero-split__grid">
       <div>
         <p class="etiqueta">Gratis · Sin compromiso</p>

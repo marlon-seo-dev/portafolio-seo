@@ -25,8 +25,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="manifest" href="/manifest.json">
 
 
-<script>document.documentElement.classList.add('js');</script>
-<link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('kairos-anuncio')==='cerrado')document.documentElement.classList.add('sin-anuncio')}catch(e){}</script>
 <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css">
 <script type="text/javascript">
@@ -44,6 +43,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
 
+<div class="anuncio" id="anuncio">
+  <div class="contenedor anuncio__fila">
+    <p class="anuncio__texto"><a href="/asesoria-gratuita">Diagnóstico gratis de tu sistema comercial<span class="anuncio__extra"> · Escríbenos por WhatsApp</span></a></p>
+    <button type="button" class="anuncio__cerrar" aria-label="Cerrar el anuncio"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+</div>
 <header class="cabecera">
   <div class="contenedor cabecera__barra">
     <a href="/" class="marca"><img src="/assets/images/kairos-logo-80.webp" srcset="/assets/images/kairos-logo-80.webp 179w, /assets/images/kairos-logo-120.webp 269w" sizes="94px" width="94" height="42" alt="Kairos"></a>

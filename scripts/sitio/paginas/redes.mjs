@@ -13,6 +13,7 @@ export const { meta, cuerpo } = paginaServicio({
   tipoServicio: 'Gestión de redes sociales',
   descripcionServicio: 'Planeación, diseño, redacción y programación mensual de contenido para Instagram y Facebook de emprendedores y pymes.',
   textoWa: 'Hola Kairos, quiero cotizar el manejo de redes sociales de mi negocio.',
+  palabra: 'REDES',
   etiqueta: 'Canal · Instagram y Facebook',
   h1: 'Manejo de redes sociales <em>para emprendedores</em>',
   entradilla: 'Calendario, diseño, textos y programación de tu Instagram y Facebook, cada mes y sin permanencia.',

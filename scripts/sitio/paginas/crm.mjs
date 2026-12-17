@@ -1,4 +1,4 @@
-import { grafoServicio, migasHtml, foto, faqHtml, ctaFinal, OG_MARCA, wa, antesDespues, paquetesHtml } from '../comun.mjs';
+import { icono, palabraFondo, grafoServicio, migasHtml, foto, faqHtml, ctaFinal, OG_MARCA, wa, antesDespues, paquetesHtml } from '../comun.mjs';
 
 const RUTA = '/implementacion-crm';
 const TITULO = 'Implementación de CRM para Pymes en Colombia | Kairos';
@@ -27,12 +27,12 @@ export const meta = {
 };
 
 const QUE_HACEMOS = [
-  ['Organizar tus clientes', 'Todos tus contactos en un solo lugar, con su historial.'],
-  ['Embudo de ventas', 'Las etapas de tu venta, para saber en qué va cada cliente.'],
-  ['Seguimiento por WhatsApp', 'Tareas y respuestas rápidas para no dejar a nadie esperando.'],
-  ['Automatizaciones', 'Correos de bienvenida y recordatorios que te avisan a tiempo.'],
-  ['Recompra y fidelización', 'Campañas para quien ya te compró y puede volver.'],
-  ['Métricas de ventas', 'Un tablero con ventas, ticket promedio y recompra.'],
+  ['Organizar tus clientes', 'Todos tus contactos en un solo lugar, con su historial.', 'usuarios'],
+  ['Embudo de ventas', 'Las etapas de tu venta, para saber en qué va cada cliente.', 'convertir'],
+  ['Seguimiento por WhatsApp', 'Tareas y respuestas rápidas para no dejar a nadie esperando.', 'chat'],
+  ['Automatizaciones', 'Correos de bienvenida y recordatorios que te avisan a tiempo.', 'seguimiento'],
+  ['Recompra y fidelización', 'Campañas para quien ya te compró y puede volver.', 'fidelizar'],
+  ['Métricas de ventas', 'Un tablero con ventas, ticket promedio y recompra.', 'medir'],
 ];
 
 const CANALES = [
@@ -53,7 +53,8 @@ const TABLERO = [
 
 export const cuerpo = `${migasHtml([['Inicio', '/'], ['Implementación de CRM', RUTA]])}
 
-  <section class="hero-split" id="inicio" aria-labelledby="titulo-principal">
+  <section class="hero-split hero-oscuro" id="inicio" aria-labelledby="titulo-principal">
+    ${palabraFondo('CRM')}
     <div class="contenedor hero-split__grid">
       <div>
         <p class="etiqueta">CRM · HubSpot · Bogotá y Colombia</p>
@@ -111,7 +112,7 @@ export const cuerpo = `${migasHtml([['Inicio', '/'], ['Implementación de CRM', 
         <h2 class="titulo-l" id="titulo-hacemos">Tu CRM, listo para vender</h2>
       </div>
       <ul class="rejilla rejilla--3">
-        ${QUE_HACEMOS.map(([t, d], i) => `<li class="tarjeta revelar" data-retraso="${i % 3}"><span class="tarjeta__num" aria-hidden="true">0${i + 1}</span><h3 class="titulo-m">${t}</h3><p>${d}</p></li>`).join('\n        ')}
+        ${QUE_HACEMOS.map(([t, d, ic], i) => `<li class="tarjeta revelar" data-retraso="${i % 3}"><span class="tarjeta__icono">${icono(ic)}</span><h3 class="titulo-m">${t}</h3><p>${d}</p></li>`).join('\n        ')}
       </ul>
     </div>
   </section>

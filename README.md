@@ -81,13 +81,29 @@ En Git Bash, las rutas que empiezan con `/` se dañan: escribe `MSYS_NO_PATHCONV
 3. Haz commit y push a `main` desde VS Code. Cloudflare publica en uno o dos minutos.
 4. Con el cambio ya en vivo, ejecuta IndexNow. En Google, para páginas nuevas o cambios grandes: Search Console → Inspección de URLs → Solicitar indexación.
 
+## Sistema visual
+
+- **Colores**: azul marino `#041238`, rojo `#AC2A14`, blanco y grises. Para texto rojo sobre azul marino se usa `--rojo-sobre-oscuro` (`#E5532F`, contraste 4.8:1); el rojo de la marca queda para botones, curvas, la barra de anuncio y bloques de color.
+- **Tipografía**: solo Schibsted Grotesk (la serif se retiró). Titulares extra gruesos y apretados; etiquetas en mayúsculas con espaciado de 0.2em.
+- **Ritmo de secciones**: héroe azul marino (con las migas en la misma banda) → blanco → gris → bloque rojo de llamada a la acción → pie azul. Cada página tiene al menos una sección oscura y una de color.
+- **Un solo recurso de resaltado**: el trazo rojo dibujado a mano bajo la palabra clave del H1.
+- **Tarjetas**: blancas, borde de 1 px, radio de 14 px y sombra sutil que crece al pasar el mouse (`--radio-tarjeta`, `--sombra-tarjeta`).
+- **Movimiento**: solo al cargar o al pasar el mouse, nunca en bucle (salvo la barra de marcas), y desactivado con "reducir movimiento".
+
 ## Dónde se cambia cada cosa
 
 | Quiero cambiar… | Dónde |
 |---|---|
 | Un precio o un plan de los canales | `PLANES` en `scripts/sitio/comun.mjs`. Se actualiza en todas las páginas y en los datos para Google |
 | Los paquetes de CRM (Ordena, Conecta, Escala) | `PAQUETES` en `comun.mjs`. Hoy van "a cotizar" y sin `Offer` en el JSON-LD. Cuando tengan precio real, agrégalo allí y en el `Service` de `paginas/crm.mjs` |
-| Las 5 etapas del sistema (diagrama y lista) | `ETAPAS` en `comun.mjs` |
+| Las 5 etapas del sistema (línea de pasos, frases de máx. 8 palabras) | `ETAPAS` en `comun.mjs` |
+| Mockup del embudo de ventas del héroe (inicio y /revops; texto de ejemplo con `aria-hidden`) | `mockupProducto()` y `MOCKUP_COLUMNAS` en `comun.mjs` |
+| Íconos de trazo (24 px, grosor 1.75) | `TRAZOS` e `icono(nombre)` en `comun.mjs` |
+| Palabra gigante de fondo de cada héroe | `palabraFondo('TEXTO')` en el héroe de cada página; en los canales, el campo `palabra` |
+| Subrayado a mano del titular | automático en el `<em>` del H1 (`resaltarH1` en `comun.mjs`); a mano con `resaltado('texto')` |
+| Barra roja de anuncio | `cabecera()` en `comun.mjs`; se cierra con `main.js` (preferencia en `localStorage`) |
+| Bloques de "Para quién trabajamos" | `SECTORES` en `paginas/inicio.mjs` |
+| Foto recortada del director ("Quién está detrás") | `FOTO_DIRECTOR` en `paginas/inicio.mjs` (vacía: solo se ve la forma roja) |
 | Las preguntas del diagnóstico | `PREGUNTAS_DX` en `comun.mjs`; la lógica de la recomendación está en `assets/js/main.js` |
 | El número de WhatsApp | `WA` en `comun.mjs` |
 | El menú | `NAV` en `comun.mjs` |

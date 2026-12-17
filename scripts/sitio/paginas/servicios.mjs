@@ -1,4 +1,4 @@
-import { B, HOY, ID, entidad, migas, migasHtml, faqLd, faqHtml, foto, precargaFoto, pesos, desde, PLANES, OG_MARCA, ctaFinal, wa } from '../comun.mjs';
+import { palabraFondo, B, HOY, ID, entidad, migas, migasHtml, faqLd, faqHtml, foto, precargaFoto, pesos, desde, PLANES, OG_MARCA, ctaFinal, wa } from '../comun.mjs';
 
 const RUTA = '/servicios';
 const TITULO = 'Servicios de Marketing Digital para Emprendedores | Kairos';
@@ -34,7 +34,8 @@ export const meta = {
 
 export const cuerpo = `${migasHtml([['Inicio', '/'], ['Canales', RUTA]])}
 
-  <section class="hero-split" id="inicio" aria-labelledby="titulo-principal">
+  <section class="hero-split hero-oscuro" id="inicio" aria-labelledby="titulo-principal">
+    ${palabraFondo('CANALES')}
     <div class="contenedor hero-split__grid">
       <div>
         <p class="etiqueta">Canales de marketing digital · Precios publicados</p>

@@ -11,7 +11,9 @@ const extra = `
         <h2 class="titulo-l" id="titulo-comparativa">SEO, AEO y GEO: en qué se diferencian</h2>
         <p class="entradilla">Son tres formas de que te encuentren. No compiten entre sí: se construyen sobre la misma base.</p>
       </div>
-      <div class="tabla-envoltura revelar">
+      <details class="acordeon revelar">
+        <summary>Ver la tabla: SEO, AEO y GEO</summary>
+      <div class="tabla-envoltura">
         <table class="tabla">
           <thead><tr><th scope="col"></th><th scope="col">SEO</th><th scope="col">AEO</th><th scope="col">GEO</th></tr></thead>
           <tbody>
@@ -21,6 +23,7 @@ const extra = `
           </tbody>
         </table>
       </div>
+      </details>
     </div>
   </section>
 `;
@@ -35,6 +38,7 @@ export const { meta, cuerpo } = paginaServicio({
   tipoServicio: 'AEO (optimización para motores de respuesta) y GEO (optimización para IA generativa)',
   descripcionServicio: 'Auditoría de menciones en ChatGPT, Gemini y Perplexity, entidad de marca coherente, respuestas directas, datos estructurados, acceso para rastreadores de IA, llms.txt y menciones en terceros para emprendedores y pymes.',
   textoWa: 'Hola Kairos, quiero preparar mi negocio para aparecer en ChatGPT y la IA.',
+  palabra: 'IA',
   etiqueta: 'Canal · ChatGPT, Gemini y Google',
   h1: 'AEO y GEO: tu negocio <em>listo para la IA</em>',
   entradilla: 'Preparamos la información de tu marca para que ChatGPT, Gemini y Google la entiendan y la usen.',

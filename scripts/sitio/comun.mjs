@@ -76,11 +76,13 @@ export const migas = (pagina, items) => ({
   itemListElement: items.map(([name, ruta], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${B}${ruta}` })),
 });
 export const migasHtml = (items) => `
+  <div class="banda-oscura">
   <nav class="migas contenedor" aria-label="Ruta de navegación">
     <ol>
 ${items.map(([n, r], i) => i < items.length - 1 ? `      <li><a href="${r}">${n}</a></li>` : `      <li aria-current="page">${n}</li>`).join('\n')}
     </ol>
-  </nav>`;
+  </nav>
+  </div>`;
 
 // FAQ: una sola fuente para el HTML visible y el FAQPage del JSON-LD.
 const sinEtiquetas = (s) => s.replace(/<[^>]+>/g, '');
@@ -185,73 +187,106 @@ export const ofertasLd = (cat) => PLANES[cat].planes.map((p) => ({
 export const NOTA_CRM = 'Implementamos HubSpot CRM gratis: la licencia no tiene costo. Si más adelante quieres funciones de pago de HubSpot, las pagas directamente a HubSpot.';
 export const PAQUETES = [
   { id: 'paquete-ordena', nombre: 'Ordena', periodo: 'Pago único', resumen: 'Para dejar de perder clientes entre chats y libretas.', incluye: ['HubSpot CRM gratis configurado para tu negocio', 'Tus contactos importados desde Excel o el celular', 'Embudo de ventas con las etapas de tu negocio', 'Respuestas rápidas para WhatsApp por cada etapa', '1 sesión de capacitación'] },
-  { id: 'paquete-conecta', nombre: 'Conecta', periodo: 'Pago único', destacado: 'El sistema completo', resumen: 'Para que cada canal llegue al mismo lugar.', incluye: ['Todo lo de Ordena', 'Formulario de tu página y enlaces de tus redes conectados al CRM', 'Tareas y recordatorios de seguimiento en cada etapa', 'Correo de bienvenida automático para contactos nuevos', 'Tablero con tus métricas de ventas'] },
+  { id: 'paquete-conecta', nombre: 'Conecta', periodo: 'Pago único', destacado: 'El sistema completo', resumen: 'Para que cada canal llegue al mismo lugar.', incluye: ['Todo lo de Ordena', 'Formulario de tu página y enlaces de tus redes conectados al CRM', 'Tareas y recordatorios de seguimiento en cada etapa', 'Tablero con tus métricas de ventas', 'Correo de bienvenida automático para contactos nuevos'] },
   { id: 'paquete-escala', nombre: 'Escala', periodo: 'Mensual', resumen: 'Para medir cada mes y vender más a quien ya te compró.', incluye: ['Revisión mensual de tus métricas de ventas', 'Ajustes al embudo y a los seguimientos', 'Una campaña de recompra o fidelización al mes', 'Reporte con las decisiones del mes siguiente'] },
 ];
-export function paqueteHtml(p) {
-  return `<article class="plan${p.destacado ? ' plan--destacado' : ''}" id="${p.id}">
+// compacto: tarjeta corta (máx. 4 puntos) para el inicio; la lista completa vive en /implementacion-crm y /precios.
+export function paqueteHtml(p, { compacto = false } = {}) {
+  const incluye = compacto ? p.incluye.slice(0, 4) : p.incluye;
+  return `<article class="plan${p.destacado ? ' plan--destacado' : ''}${compacto ? ' plan--compacto' : ''}" id="${p.id}">
           ${p.destacado ? `<span class="plan__sello">${p.destacado}</span>` : ''}
           <h3 class="plan__nombre">${p.nombre}</h3>
           <p class="plan__precio plan__precio--cotizar">A cotizar<span class="plan__periodo">${p.periodo.toLowerCase()}</span></p>
           <p class="plan__desc">${p.resumen}</p>
-          <ul class="plan__lista">${p.incluye.map((i) => `<li>${i}</li>`).join('')}</ul>
+          <ul class="plan__lista">${incluye.map((i) => `<li>${i}</li>`).join('')}</ul>
           <a href="${wa(`Hola Kairos, quiero cotizar el paquete ${p.nombre} (CRM para mi negocio).`)}" target="_blank" rel="noopener" class="btn ${p.destacado ? 'btn--primario' : 'btn--contorno'}">Cotizar ${p.nombre}</a>
         </article>`;
 }
-export const paquetesHtml = () => `<div class="planes-grid planes-grid--3">
-        ${PAQUETES.map(paqueteHtml).join('\n        ')}
+export const paquetesHtml = ({ compacto = false } = {}) => `<div class="planes-grid planes-grid--3">
+        ${PAQUETES.map((p) => paqueteHtml(p, { compacto })).join('\n        ')}
       </div>
       <p class="nota-precios">${NOTA_CRM} El precio se cierra antes de empezar, después del diagnóstico gratis.</p>`;
 
-// ============================= EL SISTEMA: diagrama y etapas =============================
-// Cinco etapas alrededor del cliente. Fuente única para el diagrama SVG (inicio y /revops)
-// y para las listas de etapas. [id, nombre, frase corta, enlace]
-export const ETAPAS = [
-  ['atraer', 'Atraer', 'Redes, página web, Google y la IA traen clientes nuevos.', '/servicios'],
-  ['convertir', 'Convertir', 'Cada mensaje entra al CRM y avanza por tu embudo de ventas.', '/implementacion-crm'],
-  ['seguimiento', 'Seguimiento', 'El CRM te recuerda a quién escribir y cuándo.', '/implementacion-crm'],
-  ['fidelizar', 'Fidelizar', 'Campañas de recompra para quien ya te compró.', '/implementacion-crm#paquetes'],
-  ['medir', 'Medir', 'Ventas, ticket promedio y recompra en un tablero claro.', '/revops#metricas'],
-];
-export function diagramaSistema() {
-  const R = 150, C = 210, NODO = 46, rad = (g) => (g * Math.PI) / 180;
-  const punto = (g, r = R) => [+(C + r * Math.cos(rad(g))).toFixed(1), +(C + r * Math.sin(rad(g))).toFixed(1)];
-  const angulos = ETAPAS.map((_, i) => -90 + i * 72);
-  const arcos = angulos.map((a, i) => {
-    const [x1, y1] = punto(a + 19), [x2, y2] = punto(angulos[(i + 1) % 5] - 21);
-    return `<path class="sistema__arco" d="M${x1} ${y1} A${R} ${R} 0 0 1 ${x2} ${y2}" marker-end="url(#sistema-flecha)"/>`;
-  }).join('');
-  const nodos = ETAPAS.map(([, nombre], i) => {
-    const [x, y] = punto(angulos[i]);
-    return `<g class="sistema__nodo"><circle cx="${x}" cy="${y}" r="${NODO}"/><text x="${x}" y="${y - 8}" class="sistema__num">0${i + 1}</text><text x="${x}" y="${y + 13}">${nombre}</text></g>`;
-  }).join('');
-  return `<svg class="sistema" viewBox="0 0 420 420" role="img" aria-labelledby="sistema-titulo sistema-desc">
-          <title id="sistema-titulo">El sistema comercial que diseñamos con Kairos</title>
-          <desc id="sistema-desc">Cinco etapas en círculo alrededor de tu cliente: atraer, convertir, hacer seguimiento, fidelizar y medir. Cada etapa lleva a la siguiente.</desc>
-          <defs><marker id="sistema-flecha" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs>
-          ${arcos}
-          <circle class="sistema__centro" cx="${C}" cy="${C}" r="74"/>
-          <text class="sistema__centro-texto" x="${C}" y="${C - 6}">Tu</text>
-          <text class="sistema__centro-texto" x="${C}" y="${C + 22}">cliente</text>
-          ${nodos}
-        </svg>`;
-}
-
-// Las cinco etapas como lista con íconos (sección oscura). Cada etapa enlaza a donde se trabaja.
-const ICONOS_ETAPA = {
-  atraer: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
-  convertir: '<path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.5z"/>',
-  seguimiento: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
-  fidelizar: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
-  medir: '<path d="M4 20h16"/><path d="M7 16v-4M12 16V8M17 16v-7"/>',
+// ============================= ÍCONOS =============================
+// Un solo set de íconos de trazo (24 × 24, grosor 1.75), siempre decorativos.
+const TRAZOS = {
+  atraer: '<path d="M3 10.5v3a1 1 0 0 0 1 1h2.5L12 19V5L6.5 9.5H4a1 1 0 0 0-1 1z"/><path d="M15.5 9a3.5 3.5 0 0 1 0 6"/><path d="M18.5 6a7.5 7.5 0 0 1 0 12"/>',
+  convertir: '<path d="M4 5h16l-6.2 7.2V18l-3.6 2v-7.8z"/>',
+  seguimiento: '<path d="M6 9a6 6 0 1 1 12 0c0 6.5 2.5 8 2.5 8h-17S6 15.5 6 9"/><path d="M10.2 20.5a2 2 0 0 0 3.6 0"/>',
+  fidelizar: '<path d="M17 3l3 3-3 3"/><path d="M4 12v-1.5A4.5 4.5 0 0 1 8.5 6H20"/><path d="M7 21l-3-3 3-3"/><path d="M20 12v1.5a4.5 4.5 0 0 1-4.5 4.5H4"/>',
+  medir: '<path d="M4 20h16"/><path d="M7.5 16.5v-4M12 16.5V8M16.5 16.5v-6"/>',
+  si: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  no: '<path d="M7 7l10 10M17 7 7 17"/>',
+  chat: '<path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.5z"/>',
+  usuarios: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/>',
+  escudo: '<path d="M12 3 5 6v5.5c0 4.4 3 8 7 9.5 4-1.5 7-5.1 7-9.5V6z"/><path d="m9 12 2 2 4-4"/>',
+  diseno: '<path d="M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10z"/><path d="M14 7.5l3 3"/>',
+  web: '<rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M3 9h18"/><path d="M6.5 6.8h.01M9 6.8h.01"/>',
+  buscar: '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/>',
+  calendario: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17"/><path d="M8 3v4M16 3v4"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/>',
+  cerrar: '<path d="M6 6l12 12M18 6 6 18"/>',
+  ia: '<path d="M12 3.5 13.8 9l5.7 1.5-5.7 1.6L12 17.5l-1.8-5.4-5.7-1.6L10.2 9z"/><path d="M18.5 16.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/>',
 };
-export const etapasHtml = () => `<ol class="ecosistema revelar" aria-label="Las cinco etapas del sistema">
-        ${ETAPAS.map(([id, nombre, frase, ruta]) => `<li class="ecosistema__paso">
-          <span class="ecosistema__icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONOS_ETAPA[id]}</svg></span>
+export const icono = (nombre, clase = 'icono') => `<svg class="${clase}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${TRAZOS[nombre]}</svg>`;
+// Resaltado de la palabra clave: un trazo rojo dibujado a mano debajo (decorativo).
+export const resaltado = (texto) => `<span class="resaltado">${texto}<svg class="resaltado__trazo" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" vector-effect="non-scaling-stroke" d="M4 16c38-8 92-11 150-9s100 6 142 1"/></svg></span>`;
+// Palabra gigante de fondo del héroe (solo contorno, decorativa). factor: desplazamiento al hacer scroll.
+export const palabraFondo = (texto, factor = 0.18) => `<span class="hero-oscuro__palabra capa" data-capa="${factor}" aria-hidden="true">${texto}</span>`;
+// Glifo oficial de WhatsApp (relleno): botón flotante y mockup.
+export const WA_TRAZO = 'M16.02 3C9.4 3 4.02 8.38 4.02 15c0 2.22.6 4.3 1.65 6.09L3 29l8.1-2.6a11.9 11.9 0 0 0 4.92 1.06h.01c6.62 0 12-5.38 12-12S22.65 3 16.02 3Zm0 21.8h-.01a9.8 9.8 0 0 1-4.99-1.37l-.36-.21-4.8 1.54 1.57-4.68-.24-.38A9.8 9.8 0 0 1 5.62 15c0-5.46 4.45-9.9 10.4-9.9 5.46 0 9.9 4.44 9.9 9.9s-4.44 9.8-9.9 9.8Zm5.42-7.34c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.24-.46-2.36-1.46-.87-.78-1.46-1.74-1.63-2.04-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.08 3.18 5.05 4.46.7.3 1.25.48 1.68.62.7.22 1.34.19 1.84.12.56-.08 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z';
+
+// ============================= EL SISTEMA: etapas y mockup =============================
+// Cinco etapas, fuente única para la línea de pasos (inicio y /revops). Frase de máx. 8 palabras.
+// [id (= ícono), nombre, frase corta, enlace]
+export const ETAPAS = [
+  ['atraer', 'Atraer', 'Redes, web, Google y la IA traen clientes.', '/servicios'],
+  ['convertir', 'Convertir', 'Cada mensaje entra al CRM y avanza.', '/implementacion-crm'],
+  ['seguimiento', 'Seguimiento', 'El CRM te recuerda a quién escribir.', '/implementacion-crm'],
+  ['fidelizar', 'Fidelizar', 'Campañas de recompra para quien ya compró.', '/implementacion-crm#paquetes'],
+  ['medir', 'Medir', 'Ventas y recompra en un tablero claro.', '/revops#metricas'],
+];
+export const etapasHtml = () => `<ol class="pasos-sistema" aria-label="Las cinco etapas del sistema">
+        ${ETAPAS.map(([id, nombre, frase, ruta], i) => `<li class="pasos-sistema__paso revelar" data-retraso="${Math.min(i, 3)}">
+          <span class="pasos-sistema__icono">${icono(id)}</span>
+          <span class="pasos-sistema__num">0${i + 1}</span>
           <h3><a href="${ruta}">${nombre}</a></h3>
           <p>${frase}</p>
         </li>`).join('\n        ')}
       </ol>`;
+
+// Mockup del producto (HTML + CSS): un embudo tipo kanban, un recordatorio y una métrica.
+// Todo su texto es de EJEMPLO de la interfaz: va con aria-hidden y el contenedor lleva
+// una descripción. Se anima una sola vez al cargar (nada en bucle; respeta "reducir movimiento").
+const MOCKUP_COLUMNAS = [
+  ['Nuevo', 4, [['AP', 'marino', 'Andrés P.', 'Torta de cumpleaños', 'Instagram', 'neutra']]],
+  ['En seguimiento', 3, [['MR', 'rojo', 'Marta R.', '20 cupcakes', 'Escribir hoy', 'roja'], ['JC', 'gris', 'Julián C.', 'Ancheta', 'Cotización', 'neutra']]],
+  ['Cliente', 6, [['LG', 'verde', 'Laura G.', 'Kit de regalo', 'Volvió a comprar', 'verde']]],
+];
+export const mockupProducto = () => `<div class="mockup" role="img" aria-label="Ejemplo de la interfaz del sistema: un embudo de ventas con clientes por etapa, un recordatorio de WhatsApp y una métrica de clientes que volvieron">
+          <div class="mockup__ventana" aria-hidden="true">
+            <div class="mockup__barra"><i></i><i></i><i></i><span>Embudo de ventas</span></div>
+            <div class="mockup__kanban">
+              ${MOCKUP_COLUMNAS.map(([titulo, total, tarjetas]) => `<div class="mockup__col">
+                <p class="mockup__col-titulo">${titulo}<b>${total}</b></p>
+                ${tarjetas.map(([ini, color, nombre, producto, etiqueta, tono]) => `<div class="mockup__tarjeta">
+                  <span class="mockup__cliente"><span class="mockup__avatar mockup__avatar--${color}">${ini}</span>${nombre}</span>
+                  <span class="mockup__producto">${producto}</span>
+                  <span class="mockup__etiqueta mockup__etiqueta--${tono}">${etiqueta}</span>
+                </div>`).join('')}
+                <span class="mockup__vacia"></span>
+              </div>`).join('')}
+            </div>
+          </div>
+          <div class="mockup__aviso" aria-hidden="true">
+            <span class="mockup__aviso-icono"><svg viewBox="0 0 32 32" fill="currentColor"><path d="${WA_TRAZO}"/></svg></span>
+            <span><b>Recordatorio</b>Escribirle a Marta hoy</span>
+          </div>
+          <div class="mockup__metrica" aria-hidden="true">
+            <span class="mockup__metrica-titulo">Clientes que volvieron este mes</span>
+            <span class="mockup__metrica-fila"><b>12</b><svg viewBox="0 0 84 32" class="mockup__barras">${[10, 14, 12, 19, 17, 26].map((h, i) => `<rect x="${i * 14}" y="${32 - h}" width="9" height="${h}" rx="2"${i === 5 ? ' class="actual"' : ''}/>`).join('')}</svg></span>
+          </div>
+        </div>
+        <p class="mockup__nota">Interfaz de ejemplo: nombres y cifras ilustrativos.</p>`;
 
 // ============================= ANTES / DESPUÉS =============================
 // filas: [[antes, después], ...]; titulos: [columna izquierda, columna derecha]
@@ -259,11 +294,11 @@ export const etapasHtml = () => `<ol class="ecosistema revelar" aria-label="Las 
 export const antesDespues = (filas, titulos = ['Antes', 'Con el sistema'], neutro = false) => `<div class="antes-despues${neutro ? ' antes-despues--neutro' : ''}">
         <div class="antes-despues__col antes-despues__col--antes">
           <p class="antes-despues__titulo">${titulos[0]}</p>
-          <ul>${filas.map(([a]) => `<li>${a}</li>`).join('')}</ul>
+          <ul>${filas.map(([a]) => `<li>${icono(neutro ? 'si' : 'no')}${a}</li>`).join('')}</ul>
         </div>
         <div class="antes-despues__col antes-despues__col--despues">
           <p class="antes-despues__titulo">${titulos[1]}</p>
-          <ul>${filas.map(([, d]) => `<li>${d}</li>`).join('')}</ul>
+          <ul>${filas.map(([, d]) => `<li>${icono('si')}${d}</li>`).join('')}</ul>
         </div>
       </div>`;
 
@@ -509,7 +544,14 @@ export function cabecera(activa, textoWa = 'Hola Kairos, quiero organizar el mar
     const actual = activa === ruta || (ruta === '/guias/' && activa.startsWith('/guias/')) || (ruta === '/servicios' && SERVICIOS_RUTAS.includes(activa));
     return `        <li><a href="${ruta}"${actual ? ' aria-current="page"' : ''}>${nombre}</a></li>`;
   }).join('\n');
-  return `<header class="cabecera">
+  const anuncio = activa === '/asesoria-gratuita' ? '' : `<div class="anuncio" id="anuncio">
+  <div class="contenedor anuncio__fila">
+    <p class="anuncio__texto"><a href="/asesoria-gratuita">Diagnóstico gratis de tu sistema comercial<span class="anuncio__extra"> · Escríbenos por WhatsApp</span></a></p>
+    <button type="button" class="anuncio__cerrar" aria-label="Cerrar el anuncio">${icono('cerrar')}</button>
+  </div>
+</div>
+`;
+  return `${anuncio}<header class="cabecera">
   <div class="contenedor cabecera__barra">
     <a href="/" class="marca">${LOGO_CABECERA}</a>
     <button type="button" class="menu-boton" aria-expanded="false" aria-controls="menu-principal">
@@ -582,7 +624,7 @@ export function pie(activa = '') {
 }
 
 export const waFlotante = `<a href="${WA}" target="_blank" rel="noopener" class="wa-flotante" aria-label="Escribir por WhatsApp a Kairos">
-  <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.02 3C9.4 3 4.02 8.38 4.02 15c0 2.22.6 4.3 1.65 6.09L3 29l8.1-2.6a11.9 11.9 0 0 0 4.92 1.06h.01c6.62 0 12-5.38 12-12S22.65 3 16.02 3Zm0 21.8h-.01a9.8 9.8 0 0 1-4.99-1.37l-.36-.21-4.8 1.54 1.57-4.68-.24-.38A9.8 9.8 0 0 1 5.62 15c0-5.46 4.45-9.9 10.4-9.9 5.46 0 9.9 4.44 9.9 9.9s-4.44 9.8-9.9 9.8Zm5.42-7.34c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.24-.46-2.36-1.46-.87-.78-1.46-1.74-1.63-2.04-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.08 3.18 5.05 4.46.7.3 1.25.48 1.68.62.7.22 1.34.19 1.84.12.56-.08 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/></svg>
+  <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="${WA_TRAZO}"/></svg>
 </a>`;
 
 // ============================= <head> Y PÁGINA COMPLETA =============================
@@ -632,8 +674,7 @@ ${m.robots ? '' : `
 <meta name="twitter:image" content="${ogImg}">
 <meta name="twitter:image:alt" content="${esc(m.ogAlt)}">`}
 ${jsonld}
-<script>document.documentElement.classList.add('js');</script>
-<link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('kairos-anuncio')==='cerrado')document.documentElement.classList.add('sin-anuncio')}catch(e){}</script>
 <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>${m.preload ? '\n' + m.preload : ''}
 <link rel="stylesheet" href="/assets/css/style.css">
 <script type="text/javascript">
@@ -672,6 +713,23 @@ function tablasApiladas(html) {
   });
 }
 
+// Subraya a mano las últimas palabras del <em> del H1: hasta 3 palabras y 14 caracteres,
+// sin empezar en un conector, para que nunca desborde en celular.
+const CONECTORES = new Set(['y', 'de', 'en', 'para', 'con', 'a', 'o', 'que', 'del', 'al']);
+function resaltarH1(html) {
+  return html.replace(/<h1[^>]*>[\s\S]*?<\/h1>/, (h1) => h1.replace(/(<em>)([^<]+)(<\/em>)/, (todo, a, em, b) => {
+    const p = em.trim().split(/\s+/);
+    for (const n of [3, 2, 1]) {
+      const fin = p.slice(-n);
+      if (fin.length === n && fin.join(' ').length <= 14 && !CONECTORES.has(fin[0].toLowerCase())) {
+        const ini = p.slice(0, p.length - n).join(' ');
+        return a + (ini ? ini + ' ' : '') + resaltado(fin.join(' ')) + b;
+      }
+    }
+    return todo;
+  }));
+}
+
 export function pagina(m, cuerpo) {
   return `<!DOCTYPE html>
 <html lang="es-CO">
@@ -687,7 +745,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 ${cabecera(m.ruta, m.textoWa)}
 
 <main id="contenido" tabindex="-1">
-${tablasApiladas(cuerpo)}
+${resaltarH1(tablasApiladas(cuerpo))}
 </main>
 
 ${pie(m.ruta)}
@@ -754,6 +812,8 @@ export function guiaCuerpo(g) {
   return `${migasHtml([['Inicio', '/'], ['Guías', '/guias/'], [g.miga, g.ruta]])}
 
   <article class="articulo" aria-labelledby="titulo-principal">
+    <div class="articulo__banda hero-oscuro">
+    ${palabraFondo('GUÍA')}
     <div class="contenedor">
       <header class="articulo__cabeza">
         <p class="etiqueta">Guía · ${g.tipo}</p>
@@ -766,6 +826,9 @@ export function guiaCuerpo(g) {
           <span>${g.lectura} min de lectura</span>
         </p>
       </header>
+    </div>
+    </div>
+    <div class="contenedor">
 
       <div class="articulo__cuerpo">
         <nav class="articulo__lateral" aria-label="Contenido de la guía">
@@ -796,12 +859,13 @@ ${faqHtml('faq-guia', g.faq)}
   </article>
 
   <section class="cta-final" id="contacto" aria-labelledby="titulo-contacto">
+    <span class="cta-final__palabra" aria-hidden="true">HABLEMOS</span>
     <div class="contenedor">
       <p class="etiqueta">Kairos · Marketing, ventas y números</p>
       <h2 class="titulo-l" id="titulo-contacto">${g.ctaTitulo}</h2>
       <p>${g.ctaTexto}</p>
       <div class="botones">
-        <a href="${wa(g.ctaWa)}" target="_blank" rel="noopener" class="btn btn--claro">Escribir por WhatsApp</a>
+        <a href="${wa(g.ctaWa)}" target="_blank" rel="noopener" class="btn btn--primario">Escribir por WhatsApp</a>
         <a href="/precios" class="btn btn--contorno-claro">Ver planes y precios</a>
       </div>
       <div class="enlaces-seccion"><a class="enlace-flecha" href="/revops">Cómo conectamos tu marketing con tus ventas</a><a class="enlace-flecha" href="/implementacion-crm">Implementación de CRM</a></div>
@@ -813,12 +877,13 @@ ${faqHtml('faq-guia', g.faq)}
 // Bloque CTA final reutilizable.
 export const ctaFinal = ({ etiqueta, titulo, texto, textoWa, segundo = ['/precios', 'Ver planes y precios'] }) => `
   <section class="cta-final" id="contacto" aria-labelledby="titulo-contacto">
+    <span class="cta-final__palabra" aria-hidden="true">HABLEMOS</span>
     <div class="contenedor">
       <p class="etiqueta">${etiqueta}</p>
       <h2 class="titulo-l" id="titulo-contacto">${titulo}</h2>
       <p>${texto}</p>
       <div class="botones">
-        <a href="${wa(textoWa)}" target="_blank" rel="noopener" class="btn btn--claro">Escribir por WhatsApp</a>
+        <a href="${wa(textoWa)}" target="_blank" rel="noopener" class="btn btn--primario">Escribir por WhatsApp</a>
         <a href="${segundo[0]}" class="btn btn--contorno-claro">${segundo[1]}</a>
       </div>
     </div>

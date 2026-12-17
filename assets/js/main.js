@@ -363,3 +363,40 @@ document.addEventListener('click', function (evento) {
   if (document.readyState === 'complete') programarRespaldo();
   else window.addEventListener('load', programarRespaldo);
 })();
+
+/* ============================= BARRA DE ANUNCIO =============================
+   Se cierra con su botón y la preferencia queda guardada (si el navegador lo permite).
+   El <head> oculta la barra antes de pintar si ya se había cerrado. */
+(function () {
+  var barra = document.getElementById('anuncio');
+  if (!barra) return;
+  var boton = barra.querySelector('.anuncio__cerrar');
+  if (!boton) return;
+  boton.addEventListener('click', function () {
+    document.documentElement.classList.add('sin-anuncio');
+    try { localStorage.setItem('kairos-anuncio', 'cerrado'); } catch (e) {}
+    var principal = document.getElementById('contenido');
+    if (principal) principal.focus({ preventScroll: true });
+  });
+})();
+
+/* ============================= CAPAS DEL HÉROE =============================
+   Desplazamiento leve de las capas decorativas (.capa[data-capa]) al hacer
+   scroll, solo en computador y sin "reducir movimiento". */
+(function () {
+  var capas = document.querySelectorAll('.capa[data-capa]');
+  if (!capas.length || !window.matchMedia) return;
+  var escritorio = window.matchMedia('(min-width: 1024px)');
+  var quieto = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var pendiente = false;
+  function mover() {
+    pendiente = false;
+    var y = (escritorio.matches && !quieto.matches) ? Math.min(window.scrollY, 900) : 0;
+    for (var i = 0; i < capas.length; i++) {
+      capas[i].style.transform = y ? 'translate3d(0,' + (y * parseFloat(capas[i].getAttribute('data-capa'))).toFixed(1) + 'px,0)' : '';
+    }
+  }
+  window.addEventListener('scroll', function () {
+    if (!pendiente) { pendiente = true; window.requestAnimationFrame(mover); }
+  }, { passive: true });
+})();

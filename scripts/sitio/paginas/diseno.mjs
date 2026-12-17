@@ -13,6 +13,7 @@ export const { meta, cuerpo } = paginaServicio({
   tipoServicio: 'Diseño gráfico publicitario',
   descripcionServicio: 'Diseño de publicaciones, historias, flyers y banners para emprendedores y pymes, con la identidad de la marca y archivos listos para publicar o imprimir.',
   textoWa: 'Hola Kairos, quiero cotizar diseño de piezas publicitarias para mi negocio.',
+  palabra: 'DISEÑO',
   etiqueta: 'Canal · Diseño gráfico para redes',
   h1: 'Diseño de piezas publicitarias <em>para redes sociales</em>',
   entradilla: 'Publicaciones, historias, flyers y banners con tu logo y tus colores, listos para publicar o imprimir.',

@@ -401,8 +401,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 }
 </script>
 
-<script>document.documentElement.classList.add('js');</script>
-<link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('kairos-anuncio')==='cerrado')document.documentElement.classList.add('sin-anuncio')}catch(e){}</script>
 <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" type="image/webp" fetchpriority="high" imagesrcset="/assets/images/fotos/diseno-pagina-web-emprendedor-800.webp 800w, /assets/images/fotos/diseno-pagina-web-emprendedor-1200.webp 1200w" imagesizes="(min-width: 1024px) 560px, calc(100vw - 32px)">
 <link rel="stylesheet" href="/assets/css/style.css">
@@ -421,6 +420,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
 
+<div class="anuncio" id="anuncio">
+  <div class="contenedor anuncio__fila">
+    <p class="anuncio__texto"><a href="/asesoria-gratuita">Diagnóstico gratis de tu sistema comercial<span class="anuncio__extra"> · Escríbenos por WhatsApp</span></a></p>
+    <button type="button" class="anuncio__cerrar" aria-label="Cerrar el anuncio"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+</div>
 <header class="cabecera">
   <div class="contenedor cabecera__barra">
     <a href="/" class="marca"><img src="/assets/images/kairos-logo-80.webp" srcset="/assets/images/kairos-logo-80.webp 179w, /assets/images/kairos-logo-120.webp 269w" sizes="94px" width="94" height="42" alt="Kairos"></a>
@@ -444,6 +449,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <main id="contenido" tabindex="-1">
 
+  <div class="banda-oscura">
   <nav class="migas contenedor" aria-label="Ruta de navegación">
     <ol>
       <li><a href="/">Inicio</a></li>
@@ -451,12 +457,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <li aria-current="page">Páginas web económicas</li>
     </ol>
   </nav>
+  </div>
 
-  <section class="hero-split" id="inicio" aria-labelledby="titulo-principal">
+  <section class="hero-split hero-oscuro" id="inicio" aria-labelledby="titulo-principal">
+    <span class="hero-oscuro__palabra capa" data-capa="0.18" aria-hidden="true">WEB</span>
     <div class="contenedor hero-split__grid">
       <div>
         <p class="etiqueta">Canal · Diseño web con pago único</p>
-        <h1 id="titulo-principal">Páginas web económicas <em>para emprendedores</em></h1>
+        <h1 id="titulo-principal">Páginas web económicas <em>para <span class="resaltado">emprendedores<svg class="resaltado__trazo" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" vector-effect="non-scaling-stroke" d="M4 16c38-8 92-11 150-9s100 6 142 1"/></svg></span></em></h1>
         <p class="entradilla">Tu página propia, rápida en el celular y conectada a WhatsApp. Un solo pago, sin mensualidad de hosting.</p>
         <div class="botones">
           <a href="https://wa.me/573213457681?text=Hola%20Kairos%2C%20quiero%20cotizar%20una%20p%C3%A1gina%20web%20para%20mi%20negocio." target="_blank" rel="noopener" class="btn btn--primario">Cotizar por WhatsApp</a>
@@ -604,12 +612,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </section>
 
   <section class="cta-final" id="contacto" aria-labelledby="titulo-contacto">
+    <span class="cta-final__palabra" aria-hidden="true">HABLEMOS</span>
     <div class="contenedor">
       <p class="etiqueta">Kairos · Marketing, ventas y números</p>
       <h2 class="titulo-l" id="titulo-contacto">¿Creamos <em>tu página</em>?</h2>
       <p>Escríbenos con el nombre de tu negocio y te contamos qué opción te conviene.</p>
       <div class="botones">
-        <a href="https://wa.me/573213457681?text=Hola%20Kairos%2C%20quiero%20cotizar%20una%20p%C3%A1gina%20web%20para%20mi%20negocio." target="_blank" rel="noopener" class="btn btn--claro">Escribir por WhatsApp</a>
+        <a href="https://wa.me/573213457681?text=Hola%20Kairos%2C%20quiero%20cotizar%20una%20p%C3%A1gina%20web%20para%20mi%20negocio." target="_blank" rel="noopener" class="btn btn--primario">Escribir por WhatsApp</a>
         <a href="/precios" class="btn btn--contorno-claro">Ver planes y precios</a>
       </div>
     </div>
