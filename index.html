@@ -466,6 +466,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('kairos-anuncio')==='cerrado')document.documentElement.classList.add('sin-anuncio')}catch(e){}</script>
 <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/webp" fetchpriority="high" imagesrcset="/assets/images/fotos/emprendedora-atiende-cliente-800.webp 800w, /assets/images/fotos/emprendedora-atiende-cliente-1200.webp 1200w, /assets/images/fotos/emprendedora-atiende-cliente-1600.webp 1600w, /assets/images/fotos/emprendedora-atiende-cliente-1920.webp 1920w" imagesizes="100vw">
 <link rel="stylesheet" href="/assets/css/style.css">
 <script type="text/javascript">
   (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -488,7 +489,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <button type="button" class="anuncio__cerrar" aria-label="Cerrar el anuncio"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
 </div>
-<header class="cabecera">
+<header class="cabecera cabecera--sobre-foto">
   <div class="contenedor cabecera__barra">
     <a href="/" class="marca"><img src="/assets/images/kairos-logo-80.webp" srcset="/assets/images/kairos-logo-80.webp 179w, /assets/images/kairos-logo-120.webp 269w" sizes="94px" width="94" height="42" alt="Kairos"></a>
     <button type="button" class="menu-boton" aria-expanded="false" aria-controls="menu-principal">
@@ -511,25 +512,40 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <main id="contenido" tabindex="-1">
 
-  <!-- ============================= HERO (oscuro, con capas) ============================= -->
-  <section class="hero-split hero-split--inicio hero-oscuro" id="inicio" aria-labelledby="titulo-principal">
-    <span class="hero-oscuro__palabra capa" data-capa="0.18" aria-hidden="true">SISTEMA</span>
-    <div class="contenedor hero-split__grid">
-      <div class="hero-oscuro__texto">
-        <p class="etiqueta">RevOps para emprendedores y pymes</p>
-        <h1 id="titulo-principal">Tu marketing, ventas y números <em>en <span class="resaltado">un solo sistema<svg class="resaltado__trazo" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" vector-effect="non-scaling-stroke" d="M4 16c38-8 92-11 150-9s100 6 142 1"/></svg></span></em></h1>
-        <p class="entradilla">Implementamos tu CRM y conectamos cada canal para que ningún cliente se pierda.</p>
-        <div class="botones">
-          <a href="/asesoria-gratuita" class="btn btn--primario">Pedir diagnóstico gratis</a>
-        </div>
-        <p class="hero-split__enlace"><a class="enlace-discreto" href="/precios#diagnostico">¿No sabes qué necesitas? Haz el diagnóstico de 3 preguntas <span aria-hidden="true">→</span></a></p>
+  <!-- ============================= HERO: foto real a todo el ancho ============================= -->
+  <section class="hero-foto" id="inicio" aria-labelledby="titulo-principal">
+    <img class="hero-foto__img" src="/assets/images/fotos/emprendedora-atiende-cliente-1200.webp" srcset="/assets/images/fotos/emprendedora-atiende-cliente-800.webp 800w, /assets/images/fotos/emprendedora-atiende-cliente-1200.webp 1200w, /assets/images/fotos/emprendedora-atiende-cliente-1600.webp 1600w, /assets/images/fotos/emprendedora-atiende-cliente-1920.webp 1920w" sizes="100vw" width="1920" height="1080" fetchpriority="high" alt="Emprendedora atendiendo con una sonrisa a una clienta en el mostrador de su negocio">
+    <div class="contenedor hero-foto__contenido">
+      <p class="etiqueta">RevOps para emprendedores y pymes</p>
+      <h1 id="titulo-principal">Tu marketing, ventas y números <em>en <span class="resaltado">un solo sistema<svg class="resaltado__trazo" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" vector-effect="non-scaling-stroke" d="M4 16c38-8 92-11 150-9s100 6 142 1"/></svg></span></em></h1>
+      <p class="entradilla">Implementamos tu CRM y conectamos cada canal para que ningún cliente se pierda.</p>
+      <div class="botones">
+        <a href="/asesoria-gratuita" class="btn btn--primario">Pedir diagnóstico gratis</a>
       </div>
-      <div class="hero-split__visual">
-        <svg class="hero-oscuro__curva capa" data-capa="-0.08" viewBox="0 0 640 640" aria-hidden="true" focusable="false"><path d="M90 780C120 600 330 650 400 420S560 40 760 110"/></svg>
-        <span class="ficha ficha--chat" aria-hidden="true"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.5z"/></svg></span>
-        <span class="ficha ficha--calendario" aria-hidden="true"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17"/><path d="M8 3v4M16 3v4"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg></span>
-        <span class="ficha ficha--grafica" aria-hidden="true"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20h16"/><path d="M7.5 16.5v-4M12 16.5V8M16.5 16.5v-6"/></svg></span>
-        <span class="ficha ficha--campana" aria-hidden="true"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9a6 6 0 1 1 12 0c0 6.5 2.5 8 2.5 8h-17S6 15.5 6 9"/><path d="M10.2 20.5a2 2 0 0 0 3.6 0"/></svg></span>
+      <p class="hero-split__enlace"><a class="enlace-discreto" href="/precios#diagnostico">¿No sabes qué necesitas? Haz el diagnóstico de 3 preguntas <span aria-hidden="true">→</span></a></p>
+      <ul class="hero-foto__senales">
+        <li><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 5 6v5.5c0 4.4 3 8 7 9.5 4-1.5 7-5.1 7-9.5V6z"/><path d="m9 12 2 2 4-4"/></svg>Certificados en HubSpot y Google</li>
+        <li><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Diagnóstico gratis en menos de 24 h hábiles</li>
+        <li><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Atención directa desde Bogotá</li>
+      </ul>
+    </div>
+    <a class="hero-foto__bajar" href="#vitrina" aria-label="Bajar a la siguiente sección"><span aria-hidden="true"></span></a>
+  </section>
+
+  <!-- ============================= VITRINA: el sistema en acción (mockup) ============================= -->
+  <section class="seccion seccion--gris vitrina" id="vitrina" aria-labelledby="titulo-vitrina">
+    <div class="contenedor vitrina__grid">
+      <div class="revelar">
+        <p class="etiqueta">El sistema en acción</p>
+        <h2 class="titulo-l" id="titulo-vitrina">Así se ve tu negocio <em>con un sistema</em></h2>
+        <p class="entradilla">Cada cliente en su etapa, el recordatorio a tiempo y tus números a la vista.</p>
+        <div class="enlaces-seccion">
+          <a class="enlace-flecha" href="/implementacion-crm">Implementación de CRM</a>
+          <a class="enlace-flecha" href="/revops">Cómo funciona</a>
+        </div>
+      </div>
+      <div class="vitrina__visual">
+        <svg class="curva-roja" viewBox="0 0 640 640" aria-hidden="true" focusable="false"><path d="M90 780C120 600 330 650 400 420S560 40 760 110"/></svg>
         <div class="mockup" role="img" aria-label="Ejemplo de la interfaz del sistema: un embudo de ventas con clientes por etapa, un recordatorio de WhatsApp y una métrica de clientes que volvieron">
           <div class="mockup__ventana" aria-hidden="true">
             <div class="mockup__barra"><i></i><i></i><i></i><span>Embudo de ventas</span></div>

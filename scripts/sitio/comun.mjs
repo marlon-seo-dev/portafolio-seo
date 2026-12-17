@@ -101,9 +101,10 @@ export function foto(nombre, alt, { sizes = '(min-width: 1024px) 560px, calc(100
   const carga = prioridad ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"';
   return `<img src="${base}-800.webp" srcset="${srcset}" sizes="${sizes}" width="1200" height="800" ${carga} alt="${alt}">`;
 }
-export const precargaFoto = (nombre, sizes, grande = false) => {
+// xl: agrega el tamaño 1920 (fotos de fondo a todo el ancho).
+export const precargaFoto = (nombre, sizes, grande = false, xl = false) => {
   const base = `/assets/images/fotos/${nombre}`;
-  return `<link rel="preload" as="image" type="image/webp" fetchpriority="high" imagesrcset="${base}-800.webp 800w, ${base}-1200.webp 1200w${grande ? `, ${base}-1600.webp 1600w` : ''}" imagesizes="${sizes}">`;
+  return `<link rel="preload" as="image" type="image/webp" fetchpriority="high" imagesrcset="${base}-800.webp 800w, ${base}-1200.webp 1200w${grande ? `, ${base}-1600.webp 1600w` : ''}${xl ? `, ${base}-1920.webp 1920w` : ''}" imagesizes="${sizes}">`;
 };
 
 // ============================= PRECIOS (fuente única para todas las páginas y el JSON-LD) =============================
@@ -223,6 +224,8 @@ const TRAZOS = {
   diseno: '<path d="M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10z"/><path d="M14 7.5l3 3"/>',
   web: '<rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M3 9h18"/><path d="M6.5 6.8h.01M9 6.8h.01"/>',
   buscar: '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/>',
+  reloj: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  ubicacion: '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
   calendario: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17"/><path d="M8 3v4M16 3v4"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/>',
   cerrar: '<path d="M6 6l12 12M18 6 6 18"/>',
   ia: '<path d="M12 3.5 13.8 9l5.7 1.5-5.7 1.6L12 17.5l-1.8-5.4-5.7-1.6L10.2 9z"/><path d="M18.5 16.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/>',
@@ -551,7 +554,7 @@ export function cabecera(activa, textoWa = 'Hola Kairos, quiero organizar el mar
   </div>
 </div>
 `;
-  return `${anuncio}<header class="cabecera">
+  return `${anuncio}<header class="cabecera${activa === '/' ? ' cabecera--sobre-foto' : ''}">
   <div class="contenedor cabecera__barra">
     <a href="/" class="marca">${LOGO_CABECERA}</a>
     <button type="button" class="menu-boton" aria-expanded="false" aria-controls="menu-principal">

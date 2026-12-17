@@ -1,4 +1,4 @@
-import { B, HOY, ID, entidad, faqLd, faqHtml, ofertasLd, OG_MARCA, ctaFinal, seccionMarcas, franjaCredenciales, etapasHtml, antesDespues, paquetesHtml, mockupProducto, icono, resaltado, foto, palabraFondo, pesos, desde } from '../comun.mjs';
+import { B, HOY, ID, entidad, faqLd, faqHtml, ofertasLd, OG_MARCA, ctaFinal, seccionMarcas, franjaCredenciales, etapasHtml, antesDespues, paquetesHtml, mockupProducto, icono, resaltado, foto, precargaFoto, pesos, desde } from '../comun.mjs';
 
 const RUTA = '/';
 const TITULO = 'CRM y Marketing para Emprendedores y Pymes | Kairos';
@@ -16,6 +16,7 @@ export const meta = {
   ogTitulo: 'Kairos — Tu marketing, ventas y números en un solo sistema',
   ogDescripcion: 'CRM, RevOps y marketing digital para emprendedores y pymes, alrededor de tu cliente.',
   textoWa: TEXTO_WA,
+  preload: precargaFoto('emprendedora-atiende-cliente', '100vw', true, true),
   graph: [
     ...entidad(),
     { '@type': 'WebPage', '@id': `${B}/#webpage`, url: `${B}/`, name: TITULO, description: DESC, isPartOf: { '@id': ID.web }, about: { '@id': ID.org }, primaryImageOfPage: `${B}/assets/images/kairos-og.jpg`, author: { '@id': ID.org }, datePublished: '2026-07-16', dateModified: HOY, inLanguage: 'es-CO' },
@@ -38,25 +39,40 @@ const SECTORES = [
 const FOTO_DIRECTOR = null;
 
 export const cuerpo = `
-  <!-- ============================= HERO (oscuro, con capas) ============================= -->
-  <section class="hero-split hero-split--inicio hero-oscuro" id="inicio" aria-labelledby="titulo-principal">
-    ${palabraFondo('SISTEMA')}
-    <div class="contenedor hero-split__grid">
-      <div class="hero-oscuro__texto">
-        <p class="etiqueta">RevOps para emprendedores y pymes</p>
-        <h1 id="titulo-principal">Tu marketing, ventas y números <em>en ${resaltado('un solo sistema')}</em></h1>
-        <p class="entradilla">Implementamos tu CRM y conectamos cada canal para que ningún cliente se pierda.</p>
-        <div class="botones">
-          <a href="/asesoria-gratuita" class="btn btn--primario">Pedir diagnóstico gratis</a>
-        </div>
-        <p class="hero-split__enlace"><a class="enlace-discreto" href="/precios#diagnostico">¿No sabes qué necesitas? Haz el diagnóstico de 3 preguntas <span aria-hidden="true">→</span></a></p>
+  <!-- ============================= HERO: foto real a todo el ancho ============================= -->
+  <section class="hero-foto" id="inicio" aria-labelledby="titulo-principal">
+    <img class="hero-foto__img" src="/assets/images/fotos/emprendedora-atiende-cliente-1200.webp" srcset="/assets/images/fotos/emprendedora-atiende-cliente-800.webp 800w, /assets/images/fotos/emprendedora-atiende-cliente-1200.webp 1200w, /assets/images/fotos/emprendedora-atiende-cliente-1600.webp 1600w, /assets/images/fotos/emprendedora-atiende-cliente-1920.webp 1920w" sizes="100vw" width="1920" height="1080" fetchpriority="high" alt="Emprendedora atendiendo con una sonrisa a una clienta en el mostrador de su negocio">
+    <div class="contenedor hero-foto__contenido">
+      <p class="etiqueta">RevOps para emprendedores y pymes</p>
+      <h1 id="titulo-principal">Tu marketing, ventas y números <em>en ${resaltado('un solo sistema')}</em></h1>
+      <p class="entradilla">Implementamos tu CRM y conectamos cada canal para que ningún cliente se pierda.</p>
+      <div class="botones">
+        <a href="/asesoria-gratuita" class="btn btn--primario">Pedir diagnóstico gratis</a>
       </div>
-      <div class="hero-split__visual">
-        <svg class="hero-oscuro__curva capa" data-capa="-0.08" viewBox="0 0 640 640" aria-hidden="true" focusable="false"><path d="M90 780C120 600 330 650 400 420S560 40 760 110"/></svg>
-        <span class="ficha ficha--chat" aria-hidden="true">${icono('chat')}</span>
-        <span class="ficha ficha--calendario" aria-hidden="true">${icono('calendario')}</span>
-        <span class="ficha ficha--grafica" aria-hidden="true">${icono('medir')}</span>
-        <span class="ficha ficha--campana" aria-hidden="true">${icono('seguimiento')}</span>
+      <p class="hero-split__enlace"><a class="enlace-discreto" href="/precios#diagnostico">¿No sabes qué necesitas? Haz el diagnóstico de 3 preguntas <span aria-hidden="true">→</span></a></p>
+      <ul class="hero-foto__senales">
+        <li>${icono('escudo')}Certificados en HubSpot y Google</li>
+        <li>${icono('reloj')}Diagnóstico gratis en menos de 24 h hábiles</li>
+        <li>${icono('ubicacion')}Atención directa desde Bogotá</li>
+      </ul>
+    </div>
+    <a class="hero-foto__bajar" href="#vitrina" aria-label="Bajar a la siguiente sección"><span aria-hidden="true"></span></a>
+  </section>
+
+  <!-- ============================= VITRINA: el sistema en acción (mockup) ============================= -->
+  <section class="seccion seccion--gris vitrina" id="vitrina" aria-labelledby="titulo-vitrina">
+    <div class="contenedor vitrina__grid">
+      <div class="revelar">
+        <p class="etiqueta">El sistema en acción</p>
+        <h2 class="titulo-l" id="titulo-vitrina">Así se ve tu negocio <em>con un sistema</em></h2>
+        <p class="entradilla">Cada cliente en su etapa, el recordatorio a tiempo y tus números a la vista.</p>
+        <div class="enlaces-seccion">
+          <a class="enlace-flecha" href="/implementacion-crm">Implementación de CRM</a>
+          <a class="enlace-flecha" href="/revops">Cómo funciona</a>
+        </div>
+      </div>
+      <div class="vitrina__visual">
+        <svg class="curva-roja" viewBox="0 0 640 640" aria-hidden="true" focusable="false"><path d="M90 780C120 600 330 650 400 420S560 40 760 110"/></svg>
         ${mockupProducto()}
       </div>
     </div>

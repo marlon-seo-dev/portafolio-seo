@@ -14,7 +14,7 @@ const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
 // [módulo, archivo de salida, ¿va al sitemap?, imágenes para el sitemap]
 const PAGINAS = [
-  ['inicio', 'index.html', true, []],
+  ['inicio', 'index.html', true, ['fotos/emprendedora-atiende-cliente-1920.webp']],
   ['revops', 'revops.html', true, []],
   ['crm', 'implementacion-crm.html', true, ['fotos/emprendedor-celular-ventas-1200.webp']],
   ['servicios', 'servicios.html', true, ['fotos/estrategia-marketing-reunion-1200.webp']],
