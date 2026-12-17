@@ -5,9 +5,9 @@ const g = {
   miga: 'Aparecer en ChatGPT',
   titulo: 'Cómo Aparecer en ChatGPT y que la IA Recomiende tu Negocio',
   descripcion: 'Guía para que tu negocio aparezca en ChatGPT, Gemini y los resúmenes con IA de Google: cómo comprobarlo, de dónde saca la IA sus respuestas y 8 pasos concretos.',
-  h1: 'Cómo aparecer en ChatGPT y que la IA <em>recomiende tu negocio</em>',
+  h1: 'Cómo aparecer en ChatGPT y que la IA <em>te recomiende</em>',
   tipo: 'ChatGPT e IA',
-  entradilla: 'Cada vez más personas le preguntan a la inteligencia artificial qué comprar y a quién contratar. Esta guía explica cómo comprobar si ya te menciona, de dónde saca sus respuestas y qué hacer, paso a paso, para que tu negocio sea parte de ellas.',
+  entradilla: 'Cómo comprobar si la IA ya te menciona, de dónde saca sus respuestas y qué hacer para estar en ellas.',
   publicada: '2026-10-18',
   lectura: 8,
   imagen: 'inteligencia-artificial-marketing',
@@ -16,8 +16,7 @@ const g = {
   ctaTitulo: '¿Te mostramos qué responde <em>hoy</em> la IA?',
   ctaTexto: 'En la Auditoría SEO + IA preguntamos a ChatGPT, Gemini y Perplexity lo que preguntaría tu cliente y te mostramos qué fuentes usan.',
   ctaWa: 'Hola Kairos, leí la guía de ChatGPT y quiero saber si la IA menciona mi negocio.',
-  respuesta: `<p><strong>ChatGPT y las demás herramientas de IA mencionan los negocios que pueden encontrar y verificar en varias fuentes a la vez.</strong> Para entrar en sus respuestas necesitas una ficha de Google completa, los mismos datos en todos tus canales, una página propia que responda preguntas, datos estructurados, reseñas detalladas y menciones en sitios de terceros.</p>
-            <p>Las recomendaciones que la IA da por su cuenta no se compran: se construyen con información clara y coherente.</p>`,
+  respuesta: `<p><strong>ChatGPT y las demás herramientas de IA mencionan los negocios que pueden verificar en varias fuentes.</strong> Necesitas una ficha de Google completa, los mismos datos en todos tus canales, una página que responda preguntas, datos estructurados, reseñas y menciones en otros sitios.</p>`,
   toc: [
     ['comprueba', 'Comprueba si ya te menciona'],
     ['fuentes', 'De dónde saca sus respuestas'],

@@ -1,6 +1,26 @@
 # Kairos — sitio web
 
-Página de Kairos, agencia de marketing digital para emprendedores y pequeños negocios: <https://portafolio-seo.pages.dev>
+Página de Kairos: <https://portafolio-seo.pages.dev>
+
+**Posicionamiento:** "Conectamos tu marketing, tus ventas y tus números alrededor de tu cliente." Kairos es un servicio de RevOps para emprendedores y pymes. Su mensaje es "La IA automatiza. La relación con tu cliente la diseñamos contigo."
+
+- **El centro del sistema:** implementación y manejo de CRM (HubSpot CRM gratis), con los paquetes Ordena, Conecta y Escala.
+- **Los canales** (cómo atraemos clientes): diseño, redes, páginas web, SEO y AEO.
+- **"Números"** son métricas comerciales: ventas, ticket promedio, recompra, costo por cliente, rentabilidad por cliente y proyección. No son contabilidad, impuestos ni asesoría financiera.
+
+## Arquitectura
+
+| URL | Papel |
+|---|---|
+| `/` | El sistema completo: diagrama, antes/después, diagnóstico de 3 preguntas, paquetes y canales |
+| `/revops` | Qué es RevOps, las cinco etapas y las métricas que medimos |
+| `/implementacion-crm` | Servicio protagonista: CRM, ventas por WhatsApp y paquetes |
+| `/servicios` | "Canales": los cinco canales y cómo llenan el CRM |
+| `/diseno-de-piezas-publicitarias`, `/manejo-de-redes-sociales`, `/paginas-web-economicas`, `/posicionamiento-seo`, `/aeo-geo` | Cada canal enlaza a `/revops` y a `/implementacion-crm` |
+| `/precios` | Paquetes de CRM (a cotizar), diagnóstico y precios de los canales |
+| `/nosotros`, `/asesoria-gratuita`, `/guias/*` | Empresa, diagnóstico gratis y guías |
+
+Menú: Cómo funciona · CRM · Canales · Precios · Guías · Nosotros, más el botón de WhatsApp. Máximo 6 enlaces.
 
 ## Cómo funciona
 
@@ -15,7 +35,7 @@ Página de Kairos, agencia de marketing digital para emprendedores y pequeños n
 ├── guias/                             ← guías generadas (no editar)
 ├── assets/
 │   ├── css/style.css                  ← todos los estilos (colores y medidas al inicio)
-│   ├── js/main.js                     ← menú, animaciones, barra de marcas, pestañas de precios, formulario
+│   ├── js/main.js                     ← menú, animaciones, barra de marcas, pestañas de precios, diagnóstico, formulario
 │   ├── fonts/                         ← tipografías propias
 │   └── images/
 │       ├── fotos/                     ← fotos de Unsplash en WebP (800, 1200 y 1600 px)
@@ -27,7 +47,7 @@ Página de Kairos, agencia de marketing digital para emprendedores y pequeños n
 │   │   ├── generar.mjs                ← construye todas las páginas y sitemap.xml
 │   │   ├── validar.mjs                ← revisión SEO antes de publicar
 │   │   ├── comun.mjs                  ← piezas compartidas: precios, marcas, menú, pie, <head> y datos para Google (JSON-LD)
-│   │   ├── plantilla-servicio.mjs     ← plantilla de las páginas de servicio (diseño, redes, web, SEO, IA)
+│   │   ├── plantilla-servicio.mjs     ← plantilla de los canales (diseño, redes, web, SEO, AEO)
 │   │   └── paginas/*.mjs              ← contenido de cada página, una por archivo
 │   ├── herramientas/logos/            ← prepara los logos de clientes
 │   └── indexnow.mjs                   ← avisa a Bing (y a ChatGPT y Copilot) de los cambios
@@ -65,7 +85,10 @@ En Git Bash, las rutas que empiezan con `/` se dañan: escribe `MSYS_NO_PATHCONV
 
 | Quiero cambiar… | Dónde |
 |---|---|
-| Un precio o un plan | `PLANES` en `scripts/sitio/comun.mjs`. Se actualiza en todas las páginas y en los datos para Google |
+| Un precio o un plan de los canales | `PLANES` en `scripts/sitio/comun.mjs`. Se actualiza en todas las páginas y en los datos para Google |
+| Los paquetes de CRM (Ordena, Conecta, Escala) | `PAQUETES` en `comun.mjs`. Hoy van "a cotizar" y sin `Offer` en el JSON-LD. Cuando tengan precio real, agrégalo allí y en el `Service` de `paginas/crm.mjs` |
+| Las 5 etapas del sistema (diagrama y lista) | `ETAPAS` en `comun.mjs` |
+| Las preguntas del diagnóstico | `PREGUNTAS_DX` en `comun.mjs`; la lógica de la recomendación está en `assets/js/main.js` |
 | El número de WhatsApp | `WA` en `comun.mjs` |
 | El menú | `NAV` en `comun.mjs` |
 | El pie de página | `pie()` en `comun.mjs` |
@@ -125,6 +148,15 @@ Los navegadores guardan las imágenes 30 días (`_headers`). Usa siempre un **no
 
 - No edites los `.html` generados ni `sitemap.xml`.
 - Cada página lleva un solo H1, título de máximo 60 caracteres, descripción de 110 a 160 y preguntas frecuentes visibles iguales a las del JSON-LD. El validador lo revisa.
+- **Menos texto.** El validador también exige:
+  - un H1 de máximo 10 palabras;
+  - en el primer pantallazo, un subtítulo de máximo 20 palabras y un solo botón (lo demás, como enlace de texto);
+  - una respuesta corta de máximo 50 palabras;
+  - ningún párrafo de más de 60 palabras;
+  - máximo 5 preguntas frecuentes por página.
+
+  Si una idea no cabe, pásala a tarjetas, pasos o una lista.
+- No se inventan clientes, testimonios, resultados, cifras ni precios. No se prometen posiciones ni ventas: se describen entregables.
 - Enlaces internos sin `.html`: `/servicios`, no `/servicios.html`.
 - No quites de la plantilla Google Tag Manager (verifica la propiedad en Search Console) ni Microsoft Clarity.
 - Fotos solo con licencia libre (Unsplash) y con su crédito. Nunca de Pinterest ni de la competencia, y nunca copiar textos de otros sitios.

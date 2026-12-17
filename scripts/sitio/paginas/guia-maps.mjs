@@ -5,9 +5,9 @@ const g = {
   miga: 'Aparecer en Google Maps',
   titulo: 'Cómo Aparecer en Google Maps con tu Negocio, Gratis',
   descripcion: 'Cómo hacer que tu negocio aparezca en Google Maps, paso a paso y gratis: crea y verifica tu Perfil de Empresa, elige la categoría y consigue reseñas.',
-  h1: 'Cómo aparecer en Google Maps con tu negocio, <em>paso a paso</em>',
+  h1: 'Cómo aparecer en Google Maps <em>paso a paso</em>',
   tipo: 'Google Maps',
-  entradilla: 'Desde crear tu Perfil de Empresa en Google hasta subir en el mapa cuando alguien busca lo que vendes cerca. Todo gratis y explicado para emprendedores y negocios locales.',
+  entradilla: 'Desde crear tu Perfil de Empresa en Google hasta subir en el mapa. Gratis y para negocios locales.',
   publicada: '2026-10-18',
   lectura: 8,
   imagen: 'google-maps-negocio-celular',
@@ -16,8 +16,7 @@ const g = {
   ctaTitulo: '¿Lo dejamos <em>bien hecho</em> por ti?',
   ctaTexto: 'El Plan Visibilidad incluye la optimización completa de tu Perfil de Empresa en Google. Si prefieres, empieza con el diagnóstico gratis.',
   ctaWa: 'Hola Kairos, leí la guía de Google Maps y quiero que revisen la ficha de mi negocio.',
-  respuesta: `<p><strong>Para aparecer en Google Maps necesitas un Perfil de Empresa en Google verificado y completo.</strong> Se crea gratis en google.com/business: escribes el nombre real de tu negocio, eliges la categoría más específica, indicas tu dirección o tu zona de servicio, verificas que el negocio es tuyo y completas horario, servicios y fotos.</p>
-            <p>Para salir entre los primeros, Google tiene en cuenta tres factores: relevancia, distancia y prominencia. La información completa y las reseñas son lo que más puedes mejorar.</p>`,
+  respuesta: `<p><strong>Para aparecer en Google Maps necesitas un Perfil de Empresa en Google verificado y completo.</strong> Se crea gratis en google.com/business: eliges la categoría más específica, indicas tu dirección o zona, verificas el negocio y completas horario, servicios y fotos. Para subir cuentan relevancia, distancia y prominencia.</p>`,
   toc: [
     ['antes', 'Lo que necesitas antes'],
     ['paso-a-paso', 'Crear y verificar tu ficha'],
@@ -99,7 +98,6 @@ const g = {
     ['¿Cuánto tarda la verificación de Google?', 'Depende del método que te ofrezca Google. Algunos se resuelven en minutos y otros, como la revisión de un video, pueden tardar varios días hábiles.'],
     ['Ya tengo ficha en Google, ¿por qué no aparezco?', 'Las causas más comunes son una categoría poco específica, información incompleta, pocas reseñas o que quien busca está lejos de tu negocio. Revisa también que la ficha esté verificada y que no haya fichas duplicadas.'],
     ['¿Puedo poner palabras clave en el nombre de mi ficha?', 'Solo si son parte del nombre real de tu negocio. Agregar palabras clave al nombre va contra las normas de Google y puede hacer que suspendan tu ficha.'],
-    ['¿Las publicaciones del Perfil de Empresa sirven?', 'Sí: muestran que el negocio está activo y le permiten al cliente ver tus novedades y promociones sin salir de Google. Publicar una vez por semana es una buena costumbre.'],
   ],
 };
 

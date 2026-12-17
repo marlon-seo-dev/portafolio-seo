@@ -14,14 +14,16 @@ const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
 // [módulo, archivo de salida, ¿va al sitemap?, imágenes para el sitemap]
 const PAGINAS = [
-  ['inicio', 'index.html', true, ['fotos/emprendedora-marketing-digital-1600.webp', 'marlon-herrera-crecimiento-digital-1600.webp']],
+  ['inicio', 'index.html', true, ['marlon-herrera-crecimiento-digital-1600.webp']],
+  ['revops', 'revops.html', true, []],
+  ['crm', 'implementacion-crm.html', true, ['fotos/emprendedor-celular-ventas-1200.webp']],
   ['servicios', 'servicios.html', true, ['fotos/estrategia-marketing-reunion-1200.webp']],
   ['diseno', 'diseno-de-piezas-publicitarias.html', true, ['fotos/disenador-grafico-escritorio-1200.webp', 'fotos/diseno-piezas-publicitarias-1200.webp']],
   ['redes', 'manejo-de-redes-sociales.html', true, ['fotos/manejo-redes-sociales-celular-1200.webp', 'fotos/creacion-de-contenido-redes-1200.webp']],
   ['web', 'paginas-web-economicas.html', true, ['fotos/diseno-pagina-web-emprendedor-1200.webp', 'fotos/pagina-web-economica-laptop-1200.webp']],
   ['seo', 'posicionamiento-seo.html', true, ['fotos/auditoria-seo-laptop-1200.webp', 'fotos/analitica-seo-posicionamiento-1200.webp']],
   ['aeo', 'aeo-geo.html', true, ['fotos/aeo-geo-chat-inteligencia-artificial-1200.webp', 'fotos/inteligencia-artificial-marketing-1200.webp']],
-  ['precios', 'precios.html', true, ['fotos/precios-marketing-digital-presupuesto-1200.webp']],
+  ['precios', 'precios.html', true, []],
   ['nosotros', 'nosotros.html', true, ['marlon-herrera-crecimiento-digital-1600.webp', 'certificaciones/certificacion-aeo-hubspot-academy-v2-1140.webp', 'certificaciones/certificacion-google-ads-busqueda-marlon-herrera-v2-1280.webp', 'certificaciones/diploma-seo-webpositer-academy-marlon-herrera-v2-1280.webp', 'certificaciones/certificado-seo-ia-big-school-marlon-herrera-v2-1280.webp']],
   ['asesoria', 'asesoria-gratuita.html', true, ['fotos/emprendedor-celular-ventas-1200.webp']],
   ['guias', 'guias/index.html', true, []],

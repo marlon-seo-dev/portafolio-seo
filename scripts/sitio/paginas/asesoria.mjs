@@ -1,14 +1,14 @@
 import { B, HOY, ID, WA, entidad, migas, migasHtml, faqLd, faqHtml, foto, precargaFoto, OG_MARCA } from '../comun.mjs';
 
 const RUTA = '/asesoria-gratuita';
-const TITULO = 'Diagnóstico Gratis de Marketing Digital | Kairos';
-const DESC = 'Pide un diagnóstico gratis de marketing digital para tu emprendimiento: te decimos por dónde empezar, en qué canales y con qué presupuesto.';
+const TITULO = 'Diagnóstico Gratis de Marketing y Ventas | Kairos';
+const DESC = 'Pide un diagnóstico gratis de marketing y ventas para tu negocio: te decimos qué ordenar primero, en qué canales y si te conviene un CRM.';
 
 const FAQ = [
   ['¿El diagnóstico gratuito tiene algún costo oculto?', 'No. Es una recomendación inicial sin costo. Solo pagas si decides contratar alguno de nuestros planes después de recibirla.'],
   ['¿En cuánto tiempo recibo la respuesta?', 'Normalmente respondemos en menos de 24 horas hábiles, por correo, con una recomendación pensada para tu tipo de negocio.'],
   ['¿Tengo que contratar algo después?', 'No. La recomendación es tuya, la uses o no. Muchos emprendedores la usan solo para saber por dónde empezar.'],
-  ['¿Qué debo escribir en "qué necesita tu negocio"?', 'Entre más específico, mejor: por ejemplo "no tengo página web", "casi no publico en redes" o "quiero aparecer en Google Maps". Con eso podemos orientarte bien.'],
+  ['¿Qué debo escribir en "qué necesita tu negocio"?', 'Entre más específico, mejor: por ejemplo "pierdo clientes en WhatsApp", "no tengo página web" o "los clientes no vuelven". Con eso podemos orientarte bien.'],
   ['¿Sirve si mi negocio todavía no ha abierto?', 'Sí. Es un buen momento para planear tu presencia digital desde el inicio y no tener que corregir después.'],
 ];
 
@@ -16,7 +16,7 @@ const TIPOS = ['Tienda o comercio', 'Servicios profesionales', 'Belleza y estét
 
 export const meta = {
   ruta: RUTA, titulo: TITULO, descripcion: DESC, ...OG_MARCA,
-  textoWa: 'Hola Kairos, quiero un diagnóstico de marketing para mi negocio.',
+  textoWa: 'Hola Kairos, quiero un diagnóstico de marketing y ventas para mi negocio.',
   preload: precargaFoto('emprendedor-celular-ventas', '(min-width: 1024px) 560px, calc(100vw - 32px)'),
   graph: [
     ...entidad(),
@@ -32,15 +32,15 @@ export const cuerpo = `${migasHtml([['Inicio', '/'], ['Diagnóstico gratis', RUT
     <div class="contenedor hero-split__grid">
       <div>
         <p class="etiqueta">Gratis · Sin compromiso</p>
-        <h1 id="titulo-principal">Diagnóstico gratis de <em>marketing digital</em> para tu negocio</h1>
-        <p class="entradilla">Antes de invertir, entérate qué necesita realmente tu emprendimiento. Cuéntanos de tu negocio y te enviamos por correo una recomendación clara: por dónde empezar, en qué canales y con qué presupuesto.</p>
+        <h1 id="titulo-principal">Diagnóstico gratis de <em>marketing y ventas</em></h1>
+        <p class="entradilla">Cuéntanos de tu negocio y te respondemos por correo qué ordenar primero y con qué presupuesto.</p>
         <div class="botones">
           <a href="#formulario" class="btn btn--primario">Ir al formulario</a>
-          <a href="${WA}" target="_blank" rel="noopener" class="btn btn--contorno">Prefiero WhatsApp</a>
         </div>
+        <p class="hero-split__enlace"><a class="enlace-flecha" href="${WA}" target="_blank" rel="noopener">Prefiero WhatsApp</a></p>
       </div>
       <figure class="hero-split__foto">
-        ${foto('emprendedor-celular-ventas', 'Emprendedor revisando en el celular cómo mejorar el marketing de su negocio', { prioridad: true, sizes: '(min-width: 1024px) 560px, calc(100vw - 32px)' })}
+        ${foto('emprendedor-celular-ventas', 'Emprendedor revisando en el celular cómo mejorar el marketing y las ventas de su negocio', { prioridad: true, sizes: '(min-width: 1024px) 560px, calc(100vw - 32px)' })}
         <figcaption class="hero-split__sello"><strong>$0</strong>respuesta en menos de 24 h hábiles</figcaption>
       </figure>
     </div>
@@ -51,12 +51,12 @@ export const cuerpo = `${migasHtml([['Inicio', '/'], ['Diagnóstico gratis', RUT
       <div class="encabezado-seccion revelar">
         <p class="etiqueta"><span class="etiqueta__num">01</span> Qué incluye</p>
         <h2 class="titulo-l" id="titulo-incluye">Qué recibes en tu diagnóstico gratuito</h2>
-        <p class="entradilla">No es una respuesta automática: leemos lo que escribes y te respondemos pensando en tu negocio.</p>
+        <p class="entradilla">No es una respuesta automática: leemos lo que escribes y respondemos pensando en tu negocio.</p>
       </div>
       <div class="rejilla rejilla--4">
-        <article class="tarjeta revelar"><span class="tarjeta__num" aria-hidden="true">01</span><h3 class="titulo-m">Tu situación actual</h3><p>Qué le falta hoy a tu presencia digital: redes, página, Google o imagen de marca.</p></article>
+        <article class="tarjeta revelar"><span class="tarjeta__num" aria-hidden="true">01</span><h3 class="titulo-m">Tu situación actual</h3><p>Cómo llegan hoy tus clientes y cómo les haces seguimiento.</p></article>
         <article class="tarjeta revelar" data-retraso="1"><span class="tarjeta__num" aria-hidden="true">02</span><h3 class="titulo-m">Por dónde empezar</h3><p>La prioridad para tu negocio, para que no gastes en lo que todavía no necesitas.</p></article>
-        <article class="tarjeta revelar" data-retraso="2"><span class="tarjeta__num" aria-hidden="true">03</span><h3 class="titulo-m">Canales recomendados</h3><p>Dónde están tus clientes: redes, Google Maps, página web o buscadores con IA.</p></article>
+        <article class="tarjeta revelar" data-retraso="2"><span class="tarjeta__num" aria-hidden="true">03</span><h3 class="titulo-m">Canales y CRM</h3><p>Qué canal te conviene y si ya necesitas un <a href="/implementacion-crm">CRM</a>.</p></article>
         <article class="tarjeta revelar" data-retraso="3"><span class="tarjeta__num" aria-hidden="true">04</span><h3 class="titulo-m">Presupuesto orientativo</h3><p>Con qué plan podrías empezar, con <a href="/precios">precios publicados</a> y sin presión de compra.</p></article>
       </div>
     </div>
@@ -100,7 +100,7 @@ ${TIPOS.map((t) => `            <option value="${t}">${t}</option>`).join('\n')}
         </div>
         <div class="campo campo--ancho">
           <label for="campo-necesidad">¿Qué necesita tu negocio ahora mismo? <span class="obligatorio" aria-hidden="true">*</span></label>
-          <textarea id="campo-necesidad" name="necesidad" required placeholder="Ej: no tengo página web y quiero que me encuentren en Google."></textarea>
+          <textarea id="campo-necesidad" name="necesidad" required placeholder="Ej: me escriben por WhatsApp, pero se me olvida hacer seguimiento."></textarea>
         </div>
 
         <!-- Honeypot anti-spam: oculto para personas; si llega con contenido, la función lo descarta. -->

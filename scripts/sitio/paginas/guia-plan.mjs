@@ -7,7 +7,7 @@ const g = {
   descripcion: 'Cómo hacer un plan de marketing digital para tu emprendimiento en 7 pasos, con un ejemplo real de 90 días y presupuesto para un pequeño negocio en Colombia.',
   h1: 'Plan de marketing digital <em>para emprendedores</em>, con ejemplo',
   tipo: 'Plan paso a paso',
-  entradilla: 'Un plan de marketing no tiene que ser un documento de 40 páginas. Para un emprendimiento basta con responder siete preguntas y seguir un calendario de 90 días. Aquí te mostramos cómo, con un ejemplo real.',
+  entradilla: 'Siete preguntas y un calendario de 90 días para tu emprendimiento, con un ejemplo.',
   publicada: '2026-10-28',
   lectura: 9,
   imagen: 'estrategia-marketing-reunion',
@@ -16,8 +16,7 @@ const g = {
   ctaTitulo: '¿Armamos <em>tu plan</em> juntos?',
   ctaTexto: 'En el diagnóstico gratuito revisamos tu negocio y te devolvemos los primeros pasos de tu plan, con presupuesto.',
   ctaWa: 'Hola Kairos, leí la guía del plan de marketing y quiero ayuda con el mío.',
-  respuesta: `<p><strong>Un plan de marketing digital para emprendedores responde siete preguntas:</strong> qué quieres lograr, a quién le vendes, por qué deberían elegirte, en qué canales estás, qué vas a publicar, cuánto vas a invertir y cómo vas a medir.</p>
-            <p>Lo más útil es convertirlo en un calendario de 90 días: un mes para construir la base, uno para publicar con constancia y uno para medir y ajustar.</p>`,
+  respuesta: `<p><strong>Un plan de marketing digital para emprendedores responde siete preguntas:</strong> qué quieres lograr, a quién le vendes, por qué elegirte, en qué canales estás, qué publicarás, cuánto invertirás y cómo medirás. Conviértelo en un calendario de 90 días: construir, publicar y medir.</p>`,
   toc: [
     ['que-es', 'Qué es un plan de marketing digital'],
     ['pasos', 'Los 7 pasos'],

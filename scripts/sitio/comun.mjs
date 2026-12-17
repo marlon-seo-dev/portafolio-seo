@@ -4,7 +4,7 @@
 // fotos responsivas y plantillas de guías. Lo usa scripts/sitio/generar.mjs.
 // =====================================================================
 export const B = 'https://portafolio-seo.pages.dev';
-export const HOY = '2026-11-02';
+export const HOY = '2026-12-17';
 export const WA = 'https://wa.me/573213457681';
 export const wa = (texto) => `${WA}?text=${encodeURIComponent(texto)}`;
 export const pesos = (n) => '$' + new Intl.NumberFormat('es-CO').format(n);
@@ -22,8 +22,8 @@ export function entidad() {
       '@id': ID.org,
       name: 'Kairos',
       alternateName: ['Kairos Publicistas', 'Kairos Agencia de Marketing Digital'],
-      description: 'Kairos es una agencia de marketing digital de Bogotá para emprendedores y micronegocios, con precios accesibles y publicados: diseño de piezas publicitarias, manejo de redes sociales, páginas web económicas, posicionamiento SEO y optimización para buscadores de inteligencia artificial (AEO y GEO). La dirige Marlon Herrera.',
-      slogan: 'Marketing digital profesional al alcance de tu emprendimiento.',
+      description: 'Kairos es una agencia de Bogotá que conecta el marketing, las ventas y los números de emprendedores y pymes alrededor de su cliente (RevOps). Implementa y maneja CRM (HubSpot CRM gratis) con embudo de ventas, seguimiento por WhatsApp, automatizaciones y fidelización, y atrae clientes con diseño publicitario, redes sociales, páginas web, SEO y AEO, con precios publicados. La dirige Marlon Herrera.',
+      slogan: 'La IA automatiza. La relación con tu cliente la diseñamos contigo.',
       url: `${B}/`,
       logo: { '@type': 'ImageObject', url: `${B}/assets/images/kairos-logo-cuadrado.png`, width: 600, height: 600, caption: 'Logo de Kairos, agencia de marketing digital estratégico' },
       image: `${B}/assets/images/kairos-og.jpg`,
@@ -36,7 +36,7 @@ export function entidad() {
       knowsLanguage: 'es',
       founder: { '@id': ID.persona },
       employee: { '@id': ID.persona },
-      knowsAbout: ['Marketing digital para emprendedores', 'Diseño de piezas publicitarias', 'Manejo de redes sociales', 'Diseño de páginas web', 'Posicionamiento SEO', 'SEO local', 'Perfil de Empresa en Google', 'AEO (optimización para motores de respuesta)', 'GEO (optimización para IA generativa)', 'Datos estructurados Schema.org'],
+      knowsAbout: ['RevOps (operaciones de ingresos) para pymes', 'Implementación de CRM', 'HubSpot CRM', 'Embudo de ventas', 'Seguimiento de clientes', 'Automatización de ventas', 'Ventas por WhatsApp', 'Fidelización de clientes', 'Métricas de ventas', 'Marketing digital para emprendedores', 'Diseño de piezas publicitarias', 'Manejo de redes sociales', 'Diseño de páginas web', 'Posicionamiento SEO', 'SEO local', 'Perfil de Empresa en Google', 'AEO (optimización para motores de respuesta)', 'GEO (optimización para IA generativa)', 'Datos estructurados Schema.org'],
       contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', telephone: '+573213457681', email: 'marlonsherrera7002@gmail.com', url: WA, areaServed: 'CO', availableLanguage: 'Spanish' },
       sameAs: ['https://www.instagram.com/kairos_publicistas'],
     },
@@ -46,14 +46,14 @@ export function entidad() {
       name: 'Marlon Herrera',
       givenName: 'Marlon',
       familyName: 'Herrera',
-      jobTitle: 'Director de Kairos · Estratega de marketing digital, SEO y AEO',
-      description: 'Marlon Herrera dirige Kairos, agencia de marketing digital para emprendedores y micronegocios en Bogotá. Diseña piezas publicitarias, programa páginas web y ejecuta SEO on-page, SEO técnico y AEO en proyectos reales, empezando por el sitio de Kairos.',
+      jobTitle: 'Director de Kairos · CRM, marketing digital, SEO y AEO',
+      description: 'Marlon Herrera dirige Kairos, agencia de Bogotá que conecta el marketing, las ventas y los números de emprendedores y pymes. Implementa HubSpot CRM con embudo de ventas y seguimiento de clientes, diseña piezas publicitarias, programa páginas web y ejecuta SEO on-page, SEO técnico y AEO, empezando por el sitio de Kairos.',
       url: `${B}/nosotros`,
       image: `${B}/assets/images/marlon-herrera-crecimiento-digital-1600.webp`,
       address: DIRECCION,
       knowsLanguage: 'es',
       worksFor: { '@id': ID.org },
-      knowsAbout: ['SEO on-page', 'SEO técnico', 'SEO local', 'AEO', 'GEO', 'Datos estructurados Schema.org', 'Google Ads (campañas de búsqueda)', 'Diseño publicitario', 'Páginas web con HTML, CSS y JavaScript'],
+      knowsAbout: ['RevOps (operaciones de ingresos)', 'Implementación de HubSpot CRM', 'Embudo de ventas', 'Métricas de ventas', 'SEO on-page', 'SEO técnico', 'SEO local', 'AEO', 'GEO', 'Datos estructurados Schema.org', 'Google Ads (campañas de búsqueda)', 'Diseño publicitario', 'Páginas web con HTML, CSS y JavaScript'],
       hasCredential: credencialesLd(),
       sameAs: ['https://www.fiverr.com/s/m580G09'],
     },
@@ -63,7 +63,7 @@ export function entidad() {
       url: `${B}/`,
       name: 'Kairos',
       alternateName: ['Kairos Publicistas', 'Kairos Agencia de Marketing Digital'],
-      description: 'Sitio oficial de Kairos, agencia de marketing digital económica para emprendedores y micronegocios en Bogotá.',
+      description: 'Sitio oficial de Kairos, agencia de Bogotá que conecta el marketing, las ventas y los números de emprendedores y pymes: implementación de CRM, RevOps y canales de marketing digital.',
       inLanguage: 'es-CO',
       publisher: { '@id': ID.org },
     },
@@ -178,6 +178,113 @@ export const ofertasLd = (cat) => PLANES[cat].planes.map((p) => ({
   ...(p.periodo === 'mes' ? { priceSpecification: { '@type': 'UnitPriceSpecification', price: p.precio, priceCurrency: 'COP', unitText: 'MES', referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' } } } : {}),
   seller: { '@id': ID.org },
 }));
+
+// ============================= PAQUETES DEL SISTEMA (CRM + RevOps) =============================
+// Ordena / Conecta / Escala. Se cotizan después del diagnóstico: por eso no llevan precio ni
+// Offer en el JSON-LD. Cuando haya precios reales, agrega "precio" y "periodo" como en PLANES.
+export const NOTA_CRM = 'Implementamos HubSpot CRM gratis: la licencia no tiene costo. Si más adelante quieres funciones de pago de HubSpot, las pagas directamente a HubSpot.';
+export const PAQUETES = [
+  { id: 'paquete-ordena', nombre: 'Ordena', periodo: 'Pago único', resumen: 'Para dejar de perder clientes entre chats y libretas.', incluye: ['HubSpot CRM gratis configurado para tu negocio', 'Tus contactos importados desde Excel o el celular', 'Embudo de ventas con las etapas de tu negocio', 'Respuestas rápidas para WhatsApp por cada etapa', '1 sesión de capacitación'] },
+  { id: 'paquete-conecta', nombre: 'Conecta', periodo: 'Pago único', destacado: 'El sistema completo', resumen: 'Para que cada canal llegue al mismo lugar.', incluye: ['Todo lo de Ordena', 'Formulario de tu página y enlaces de tus redes conectados al CRM', 'Tareas y recordatorios de seguimiento en cada etapa', 'Correo de bienvenida automático para contactos nuevos', 'Tablero con tus métricas de ventas'] },
+  { id: 'paquete-escala', nombre: 'Escala', periodo: 'Mensual', resumen: 'Para medir cada mes y vender más a quien ya te compró.', incluye: ['Revisión mensual de tus métricas de ventas', 'Ajustes al embudo y a los seguimientos', 'Una campaña de recompra o fidelización al mes', 'Reporte con las decisiones del mes siguiente'] },
+];
+export function paqueteHtml(p) {
+  return `<article class="plan${p.destacado ? ' plan--destacado' : ''}" id="${p.id}">
+          ${p.destacado ? `<span class="plan__sello">${p.destacado}</span>` : ''}
+          <h3 class="plan__nombre">${p.nombre}</h3>
+          <p class="plan__precio plan__precio--cotizar">A cotizar<span class="plan__periodo">${p.periodo.toLowerCase()}</span></p>
+          <p class="plan__desc">${p.resumen}</p>
+          <ul class="plan__lista">${p.incluye.map((i) => `<li>${i}</li>`).join('')}</ul>
+          <a href="${wa(`Hola Kairos, quiero cotizar el paquete ${p.nombre} (CRM para mi negocio).`)}" target="_blank" rel="noopener" class="btn ${p.destacado ? 'btn--primario' : 'btn--contorno'}">Cotizar ${p.nombre}</a>
+        </article>`;
+}
+export const paquetesHtml = () => `<div class="planes-grid planes-grid--3">
+        ${PAQUETES.map(paqueteHtml).join('\n        ')}
+      </div>
+      <p class="nota-precios">${NOTA_CRM} El precio se cierra antes de empezar, después del diagnóstico gratis.</p>`;
+
+// ============================= EL SISTEMA: diagrama y etapas =============================
+// Cinco etapas alrededor del cliente. Fuente única para el diagrama SVG (inicio y /revops)
+// y para las listas de etapas. [id, nombre, frase corta, enlace]
+export const ETAPAS = [
+  ['atraer', 'Atraer', 'Redes, página web, Google y la IA traen clientes nuevos.', '/servicios'],
+  ['convertir', 'Convertir', 'Cada mensaje entra al CRM y avanza por tu embudo de ventas.', '/implementacion-crm'],
+  ['seguimiento', 'Seguimiento', 'El CRM te recuerda a quién escribir y cuándo.', '/implementacion-crm'],
+  ['fidelizar', 'Fidelizar', 'Campañas de recompra para quien ya te compró.', '/implementacion-crm#paquetes'],
+  ['medir', 'Medir', 'Ventas, ticket promedio y recompra en un tablero claro.', '/revops#metricas'],
+];
+export function diagramaSistema() {
+  const R = 150, C = 210, NODO = 46, rad = (g) => (g * Math.PI) / 180;
+  const punto = (g, r = R) => [+(C + r * Math.cos(rad(g))).toFixed(1), +(C + r * Math.sin(rad(g))).toFixed(1)];
+  const angulos = ETAPAS.map((_, i) => -90 + i * 72);
+  const arcos = angulos.map((a, i) => {
+    const [x1, y1] = punto(a + 19), [x2, y2] = punto(angulos[(i + 1) % 5] - 21);
+    return `<path class="sistema__arco" d="M${x1} ${y1} A${R} ${R} 0 0 1 ${x2} ${y2}" marker-end="url(#sistema-flecha)"/>`;
+  }).join('');
+  const nodos = ETAPAS.map(([, nombre], i) => {
+    const [x, y] = punto(angulos[i]);
+    return `<g class="sistema__nodo"><circle cx="${x}" cy="${y}" r="${NODO}"/><text x="${x}" y="${y - 8}" class="sistema__num">0${i + 1}</text><text x="${x}" y="${y + 13}">${nombre}</text></g>`;
+  }).join('');
+  return `<svg class="sistema" viewBox="0 0 420 420" role="img" aria-labelledby="sistema-titulo sistema-desc">
+          <title id="sistema-titulo">El sistema comercial que diseñamos con Kairos</title>
+          <desc id="sistema-desc">Cinco etapas en círculo alrededor de tu cliente: atraer, convertir, hacer seguimiento, fidelizar y medir. Cada etapa lleva a la siguiente.</desc>
+          <defs><marker id="sistema-flecha" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs>
+          ${arcos}
+          <circle class="sistema__centro" cx="${C}" cy="${C}" r="74"/>
+          <text class="sistema__centro-texto" x="${C}" y="${C - 6}">Tu</text>
+          <text class="sistema__centro-texto" x="${C}" y="${C + 22}">cliente</text>
+          ${nodos}
+        </svg>`;
+}
+
+// Las cinco etapas como lista con íconos (sección oscura). Cada etapa enlaza a donde se trabaja.
+const ICONOS_ETAPA = {
+  atraer: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+  convertir: '<path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.5z"/>',
+  seguimiento: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  fidelizar: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+  medir: '<path d="M4 20h16"/><path d="M7 16v-4M12 16V8M17 16v-7"/>',
+};
+export const etapasHtml = () => `<ol class="ecosistema revelar" aria-label="Las cinco etapas del sistema">
+        ${ETAPAS.map(([id, nombre, frase, ruta]) => `<li class="ecosistema__paso">
+          <span class="ecosistema__icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONOS_ETAPA[id]}</svg></span>
+          <h3><a href="${ruta}">${nombre}</a></h3>
+          <p>${frase}</p>
+        </li>`).join('\n        ')}
+      </ol>`;
+
+// ============================= ANTES / DESPUÉS =============================
+// filas: [[antes, después], ...]; titulos: [columna izquierda, columna derecha]
+// neutro: dos columnas que se complementan (sin el "antes" tachado).
+export const antesDespues = (filas, titulos = ['Antes', 'Con el sistema'], neutro = false) => `<div class="antes-despues${neutro ? ' antes-despues--neutro' : ''}">
+        <div class="antes-despues__col antes-despues__col--antes">
+          <p class="antes-despues__titulo">${titulos[0]}</p>
+          <ul>${filas.map(([a]) => `<li>${a}</li>`).join('')}</ul>
+        </div>
+        <div class="antes-despues__col antes-despues__col--despues">
+          <p class="antes-despues__titulo">${titulos[1]}</p>
+          <ul>${filas.map(([, d]) => `<li>${d}</li>`).join('')}</ul>
+        </div>
+      </div>`;
+
+// ============================= DIAGNÓSTICO DE 3 PREGUNTAS =============================
+// Sin JS no se muestra (se ven los paquetes, que están justo debajo). Con JS, main.js
+// recomienda una ruta en cuanto se responden las tres preguntas y arma el mensaje de WhatsApp.
+const PREGUNTAS_DX = [
+  ['donde', '¿Dónde tienes hoy a tus clientes?', [['chat', 'En los chats de WhatsApp'], ['excel', 'En Excel o una libreta'], ['crm', 'En un CRM o un sistema'], ['nada', 'En ninguna parte todavía']]],
+  ['dolor', '¿Qué te preocupa más?', [['nuevos', 'Me faltan clientes nuevos'], ['seguimiento', 'No alcanzo a hacer seguimiento'], ['recompra', 'Los clientes no vuelven'], ['numeros', 'No sé bien mis números']]],
+  ['quien', '¿Quién vende en tu negocio?', [['solo', 'Solo yo'], ['equipo', 'Un equipo de 2 a 5 personas'], ['grande', 'Más de 5 personas']]],
+];
+export const diagnosticoHtml = () => `<form class="diagnostico" id="diagnostico" aria-labelledby="diagnostico-titulo">
+        <p class="diagnostico__titulo" id="diagnostico-titulo">Diagnóstico rápido · 3 preguntas</p>
+        ${PREGUNTAS_DX.map(([nombre, pregunta, opciones]) => `<fieldset class="diagnostico__pregunta">
+          <legend>${pregunta}</legend>
+          <div class="diagnostico__opciones">${opciones.map(([v, t]) => `<label><input type="radio" name="${nombre}" value="${v}"><span>${t}</span></label>`).join('')}</div>
+        </fieldset>`).join('\n        ')}
+        <div class="diagnostico__resultado" id="diagnostico-resultado" aria-live="polite">
+          <p class="diagnostico__vacio">Responde las tres preguntas y te mostramos por dónde empezar.</p>
+        </div>
+      </form>`;
 
 // ============================= MARCAS QUE CONFÍAN EN KAIROS =============================
 // Barra de logos en movimiento continuo. El HTML lleva cada logo UNA sola vez, con su
@@ -376,15 +483,17 @@ export const bandaCredenciales = ({ titulo, texto, orden }) => `
   </section>`;
 
 // ============================= NAVEGACIÓN, CABECERA Y PIE =============================
+// Menú alrededor del sistema: máximo 6 enlaces + el botón de WhatsApp.
 const NAV = [
-  ['/servicios', 'Servicios'],
+  ['/revops', 'Cómo funciona'],
+  ['/implementacion-crm', 'CRM'],
+  ['/servicios', 'Canales'],
   ['/precios', 'Precios'],
-  ['/posicionamiento-seo', 'SEO'],
-  ['/aeo-geo', 'IA: AEO y GEO'],
   ['/guias/', 'Guías'],
   ['/nosotros', 'Nosotros'],
 ];
-const SERVICIOS_RUTAS = ['/diseno-de-piezas-publicitarias', '/manejo-de-redes-sociales', '/paginas-web-economicas'];
+// Los canales marcan "Canales" como sección activa del menú.
+const SERVICIOS_RUTAS = ['/diseno-de-piezas-publicitarias', '/manejo-de-redes-sociales', '/paginas-web-economicas', '/posicionamiento-seo', '/aeo-geo'];
 
 export const ICONOS = `<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="48x48" href="/assets/images/kairos-favicon-48.png">
@@ -395,7 +504,7 @@ export const ICONOS = `<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 4
 const LOGO_CABECERA = `<img src="/assets/images/kairos-logo-80.webp" srcset="/assets/images/kairos-logo-80.webp 179w, /assets/images/kairos-logo-120.webp 269w" sizes="94px" width="94" height="42" alt="Kairos">`;
 const LOGO_PIE = `<img src="/assets/images/kairos-logo-lema-400.webp" srcset="/assets/images/kairos-logo-lema-400.webp 400w, /assets/images/kairos-logo-lema-600.webp 600w" sizes="200px" width="200" height="89" loading="lazy" decoding="async" alt="Kairos, agencia de marketing digital estratégico">`;
 
-export function cabecera(activa, textoWa = 'Hola Kairos, quiero cotizar marketing digital para mi negocio.') {
+export function cabecera(activa, textoWa = 'Hola Kairos, quiero organizar el marketing y las ventas de mi negocio.') {
   const items = NAV.map(([ruta, nombre]) => {
     const actual = activa === ruta || (ruta === '/guias/' && activa.startsWith('/guias/')) || (ruta === '/servicios' && SERVICIOS_RUTAS.includes(activa));
     return `        <li><a href="${ruta}"${actual ? ' aria-current="page"' : ''}>${nombre}</a></li>`;
@@ -410,7 +519,7 @@ export function cabecera(activa, textoWa = 'Hola Kairos, quiero cotizar marketin
     <nav id="menu-principal" class="navegacion" aria-label="Menú principal">
       <ul>
 ${items}
-        <li class="navegacion__cta"><a href="${wa(textoWa)}" target="_blank" rel="noopener" class="btn btn--primario">Cotizar por WhatsApp</a></li>
+        <li class="navegacion__cta"><a href="${wa(textoWa)}" target="_blank" rel="noopener" class="btn btn--primario">WhatsApp</a></li>
       </ul>
     </nav>
   </div>
@@ -424,11 +533,13 @@ export function pie(activa = '') {
     <div class="pie__grid">
       <div>
         <a href="/" class="marca">${LOGO_PIE}</a>
-        <p class="pie__desc">Agencia de marketing digital para emprendedores y micronegocios en Bogotá y toda Colombia. Precios accesibles y publicados. Dirigida por <a href="/nosotros">Marlon Herrera</a>.</p>
+        <p class="pie__desc">Conectamos el marketing, las ventas y los números de emprendedores y pymes alrededor de su cliente. Bogotá y toda Colombia. Dirigida por <a href="/nosotros">Marlon Herrera</a>.</p>
       </div>
       <nav aria-label="Servicios">
         <p class="pie__titulo">Servicios</p>
         <ul>
+          ${enlace('/revops', 'RevOps: cómo funciona el sistema')}
+          ${enlace('/implementacion-crm', 'Implementación de CRM')}
           ${enlace('/diseno-de-piezas-publicitarias', 'Diseño de piezas publicitarias')}
           ${enlace('/manejo-de-redes-sociales', 'Manejo de redes sociales')}
           ${enlace('/paginas-web-economicas', 'Páginas web económicas')}
@@ -588,16 +699,18 @@ ${m.sinWhatsapp ? '' : `\n${waFlotante}\n`}
 }
 
 // Página web genérica de servicio: WebPage + migas + Service con ofertas + FAQ.
-export function grafoServicio({ ruta, titulo, descripcion, nombreServicio, tipoServicio, descripcionServicio, imagen, cat, faq, miga, publicada = HOY }) {
+// padre: el paso intermedio de las migas (los canales cuelgan de /servicios; el CRM, del inicio).
+export function grafoServicio({ ruta, titulo, descripcion, nombreServicio, tipoServicio, descripcionServicio, imagen, cat, faq, miga, publicada = HOY, padre = ['Canales', '/servicios'] }) {
   return [
     ...entidad(),
     { '@type': 'WebPage', '@id': `${B}${ruta}#webpage`, url: `${B}${ruta}`, name: titulo, description: descripcion, isPartOf: { '@id': ID.web }, about: { '@id': `${B}${ruta}#servicio` }, breadcrumb: { '@id': `${B}${ruta}#migas` }, primaryImageOfPage: `${B}/assets/images/fotos/${imagen}-1200.webp`, author: { '@id': ID.persona }, publisher: { '@id': ID.org }, datePublished: publicada, dateModified: HOY, inLanguage: 'es-CO' },
-    migas(ruta, [['Inicio', '/'], ['Servicios', '/servicios'], [miga, ruta]]),
+    migas(ruta, [['Inicio', '/'], ...(padre ? [padre] : []), [miga, ruta]]),
     {
       '@type': 'Service', '@id': `${B}${ruta}#servicio`, name: nombreServicio, serviceType: tipoServicio, description: descripcionServicio,
-      provider: { '@id': ID.org }, areaServed: AREA, audience: { '@type': 'BusinessAudience', audienceType: 'Emprendedores y micronegocios' },
+      provider: { '@id': ID.org }, areaServed: AREA, audience: { '@type': 'BusinessAudience', audienceType: 'Emprendedores y pymes' },
       image: `${B}/assets/images/fotos/${imagen}-1200.webp`,
-      hasOfferCatalog: { '@type': 'OfferCatalog', name: PLANES[cat].nombre, itemListElement: ofertasLd(cat) },
+      // Sin "cat" (servicios que se cotizan) no hay Offer: solo se publican precios reales.
+      ...(cat && { hasOfferCatalog: { '@type': 'OfferCatalog', name: PLANES[cat].nombre, itemListElement: ofertasLd(cat) } }),
     },
     faqLd(ruta, faq),
   ];
@@ -608,8 +721,8 @@ export const cajaAutor = `<aside class="autor" aria-label="Sobre el autor">
           <div class="autor__foto"><img src="/assets/images/marlon-herrera-crecimiento-digital-800.webp" width="96" height="96" loading="lazy" decoding="async" alt="Marlon Herrera, director de Kairos"></div>
           <div>
             <p class="autor__nombre">Marlon Herrera</p>
-            <p class="autor__rol">Director de Kairos · Marketing digital, SEO y AEO</p>
-            <p>Diseña publicidad, programa páginas web y ejecuta SEO on-page, SEO técnico y AEO para emprendedores y micronegocios. Lo que explica en estas guías lo aplica primero en el sitio de Kairos.</p>
+            <p class="autor__rol">Director de Kairos · CRM, marketing digital, SEO y AEO</p>
+            <p>Implementa CRM, diseña publicidad, programa páginas web y ejecuta SEO y AEO para emprendedores y pymes. Lo que explica en estas guías lo aplica primero en el sitio de Kairos.</p>
             <p class="autor__credenciales">Certificado ${credencialesTexto().certificaciones}. Formación ${credencialesTexto().cursos}.</p>
             <div class="enlaces-seccion">
               <a class="enlace-flecha" href="/nosotros#certificaciones">Ver sus certificaciones</a>
@@ -684,13 +797,14 @@ ${faqHtml('faq-guia', g.faq)}
 
   <section class="cta-final" id="contacto" aria-labelledby="titulo-contacto">
     <div class="contenedor">
-      <p class="etiqueta">Kairos · Marketing digital accesible</p>
+      <p class="etiqueta">Kairos · Marketing, ventas y números</p>
       <h2 class="titulo-l" id="titulo-contacto">${g.ctaTitulo}</h2>
       <p>${g.ctaTexto}</p>
       <div class="botones">
         <a href="${wa(g.ctaWa)}" target="_blank" rel="noopener" class="btn btn--claro">Escribir por WhatsApp</a>
         <a href="/precios" class="btn btn--contorno-claro">Ver planes y precios</a>
       </div>
+      <div class="enlaces-seccion"><a class="enlace-flecha" href="/revops">Cómo conectamos tu marketing con tus ventas</a><a class="enlace-flecha" href="/implementacion-crm">Implementación de CRM</a></div>
     </div>
   </section>
 `;

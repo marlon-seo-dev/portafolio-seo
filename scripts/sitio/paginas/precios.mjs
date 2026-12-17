@@ -1,84 +1,102 @@
-import { B, HOY, ID, entidad, migas, migasHtml, faqLd, faqHtml, foto, precargaFoto, pesos, PLANES, planesHtml, ofertasLd, NOTA_PRECIOS, OG_MARCA, ctaFinal, wa } from '../comun.mjs';
+import { B, HOY, ID, entidad, migas, migasHtml, faqLd, faqHtml, pesos, PLANES, planesHtml, ofertasLd, NOTA_PRECIOS, OG_MARCA, ctaFinal, diagnosticoHtml, paquetesHtml } from '../comun.mjs';
 
 const RUTA = '/precios';
-const TITULO = 'Precios de Marketing Digital en Colombia 2026 | Kairos';
-const DESC = 'Precios de marketing digital para emprendedores en Colombia: piezas desde $35.000, redes desde $249.000 al mes, páginas web desde $200.000 y SEO desde $120.000.';
+const TITULO = 'Precios de CRM y Marketing Digital en Colombia | Kairos';
+const DESC = 'Precios en pesos para emprendedores y pymes: implementación de CRM a cotizar, piezas desde $35.000, redes desde $249.000 al mes y páginas web desde $200.000.';
 const TEXTO_WA = 'Hola Kairos, vi sus precios y quiero cotizar para mi negocio.';
 
 const CATS = [['diseno', 'Diseño'], ['redes', 'Redes sociales'], ['web', 'Páginas web'], ['seo', 'SEO + IA'], ['combo', 'Combo']];
 
 const FAQ = [
-  ['¿Cuánto cobra una agencia de marketing digital en Colombia?', 'Depende del servicio y del tamaño de la agencia. Hay agencias que publican planes de marketing digital desde $800.000 al mes y planes de SEO desde $700.000 al mes. En Kairos los precios empiezan en $35.000 por una pieza y $249.000 al mes por el manejo de redes. Lo explicamos en la <a href="/guias/cuanto-cobra-una-agencia-de-marketing-digital">guía de precios</a>.'],
-  ['¿Los precios incluyen la pauta en redes o en Google?', 'No. La pauta es el dinero que se le paga directamente a Meta o a Google para mostrar tus anuncios, y la decides tú. Nuestros precios son por el trabajo de diseño, contenido, desarrollo y optimización.'],
+  ['¿Cuánto cuesta implementar un CRM en Colombia?', 'Depende de cuántos contactos, canales y seguimientos tengas. En Kairos implementamos HubSpot CRM gratis, así que no pagas licencia, y la implementación se cotiza después del diagnóstico gratuito, con precio cerrado antes de empezar.'],
+  ['¿Cuánto cobra una agencia de marketing digital en Colombia?', 'Hay agencias que publican planes desde $800.000 al mes y planes de SEO desde $700.000 al mes. En Kairos una pieza cuesta desde $35.000 y el manejo de redes desde $249.000 al mes. Lo explicamos en la <a href="/guias/cuanto-cobra-una-agencia-de-marketing-digital">guía de precios</a>.'],
+  ['¿Los precios incluyen la pauta o licencias de software?', 'La pauta es el dinero que se le paga a Meta o a Google por tus anuncios, y la decides tú. HubSpot CRM gratis no tiene licencia; si más adelante quieres funciones de pago, se pagan directamente a HubSpot.'],
   ['¿Hay permanencia en los planes mensuales?', 'No. Los planes mensuales se renuevan mes a mes y puedes pausarlos avisando antes del siguiente ciclo.'],
   ['¿Cómo se paga?', 'Cuando confirmas el plan por WhatsApp te enviamos los medios de pago disponibles y la fecha de entrega.'],
-  ['¿Puedo combinar servicios?', 'Sí. Usa la herramienta "Arma tu plan" de esta página para sumar los servicios que necesitas y envíanos tu selección por WhatsApp.'],
-  ['¿Por qué sus precios son más bajos que los de otras agencias?', 'Porque trabajamos con una estructura liviana: equipo pequeño, trabajo remoto y procesos propios. No pagas oficinas ni capas de intermediarios; pagas el trabajo.'],
 ];
 
 export const meta = {
   ruta: RUTA, titulo: TITULO, descripcion: DESC, ...OG_MARCA, textoWa: TEXTO_WA,
-  preload: precargaFoto('precios-marketing-digital-presupuesto', '(min-width: 1024px) 560px, calc(100vw - 32px)'),
   graph: [
     ...entidad(),
-    { '@type': 'WebPage', '@id': `${B}${RUTA}#webpage`, url: `${B}${RUTA}`, name: TITULO, description: DESC, isPartOf: { '@id': ID.web }, about: { '@id': `${B}${RUTA}#catalogo` }, breadcrumb: { '@id': `${B}${RUTA}#migas` }, primaryImageOfPage: `${B}/assets/images/fotos/precios-marketing-digital-presupuesto-1200.webp`, dateModified: HOY, inLanguage: 'es-CO' },
+    { '@type': 'WebPage', '@id': `${B}${RUTA}#webpage`, url: `${B}${RUTA}`, name: TITULO, description: DESC, isPartOf: { '@id': ID.web }, about: { '@id': `${B}${RUTA}#catalogo` }, breadcrumb: { '@id': `${B}${RUTA}#migas` }, dateModified: HOY, inLanguage: 'es-CO' },
     migas(RUTA, [['Inicio', '/'], ['Precios', RUTA]]),
-    { '@type': 'OfferCatalog', '@id': `${B}${RUTA}#catalogo`, name: 'Planes y precios de marketing digital de Kairos', itemListElement: CATS.map(([c, n]) => ({ '@type': 'OfferCatalog', name: PLANES[c].nombre, itemListElement: ofertasLd(c) })) },
+    { '@type': 'OfferCatalog', '@id': `${B}${RUTA}#catalogo`, name: 'Planes y precios de Kairos', itemListElement: CATS.map(([c]) => ({ '@type': 'OfferCatalog', name: PLANES[c].nombre, itemListElement: ofertasLd(c) })) },
     faqLd(RUTA, FAQ),
   ],
 };
 
-const opcionesArmador = CATS.flatMap(([c]) => PLANES[c].planes.map((p) => `<label class="opcion-plan">
-            <input type="checkbox" data-precio="${p.precio}" data-periodo="${p.periodo}" data-nombre="${p.nombre}">
-            <span><span class="opcion-plan__nombre">${p.nombre}</span><span class="opcion-plan__detalle">${PLANES[c].nombre}</span></span>
-            <span class="opcion-plan__precio">${pesos(p.precio)}${p.periodo === 'mes' ? ' / mes' : ''}</span>
-          </label>`)).join('\n          ');
-
 export const cuerpo = `${migasHtml([['Inicio', '/'], ['Precios', RUTA]])}
 
-  <section class="hero-split" id="inicio" aria-labelledby="titulo-principal">
-    <div class="contenedor hero-split__grid">
-      <div>
-        <p class="etiqueta">Precios 2026 · Pesos colombianos</p>
-        <h1 id="titulo-principal">Precios de marketing digital <em>para emprendedores</em></h1>
-        <p class="entradilla">Sin cotizaciones misteriosas: aquí están todos nuestros planes con su precio. Elige uno, combínalos o arma tu propio plan.</p>
-        <div class="botones">
-          <a href="#planes" class="btn btn--primario">Ver planes</a>
-          <a href="#armador" class="btn btn--contorno">Arma tu plan</a>
-        </div>
-        <ul class="insignias"><li class="insignia">Piezas desde ${pesos(PLANES.diseno.planes[0].precio)}</li><li class="insignia">Páginas web con pago único</li><li class="insignia">Sin permanencia</li></ul>
+  <section class="hero-interno" id="inicio" aria-labelledby="titulo-principal">
+    <div class="contenedor">
+      <p class="etiqueta">Precios 2026 · Pesos colombianos</p>
+      <h1 class="titulo-xl hero-interno__titulo-ancho" id="titulo-principal">Precios de CRM y marketing <em>para emprendedores</em></h1>
+      <p class="entradilla">Tres paquetes para ordenar tus ventas y todos los canales con su precio a la vista.</p>
+      <div class="botones">
+        <a href="#diagnostico" class="btn btn--primario">Haz el diagnóstico (1 minuto)</a>
       </div>
-      <figure class="hero-split__foto">
-        ${foto('precios-marketing-digital-presupuesto', 'Emprendedor calculando el presupuesto de marketing digital de su negocio', { prioridad: true, sizes: '(min-width: 1024px) 560px, calc(100vw - 32px)' })}
-        <figcaption class="hero-split__sello"><strong>Precios publicados</strong>en pesos colombianos</figcaption>
-      </figure>
+      <ul class="insignias"><li class="insignia">Piezas desde ${pesos(PLANES.diseno.planes[0].precio)}</li><li class="insignia">HubSpot CRM gratis</li><li class="insignia">Sin permanencia</li></ul>
     </div>
   </section>
 
-  <section class="seccion seccion--alterna" id="planes" aria-labelledby="titulo-planes">
+  <section class="seccion seccion--alterna" id="paquetes" aria-labelledby="titulo-paquetes">
     <div class="contenedor">
-      <div class="encabezado-seccion revelar">
-        <p class="etiqueta"><span class="etiqueta__num">01</span> Planes</p>
-        <h2 class="titulo-l" id="titulo-planes">Todos nuestros planes y precios</h2>
+      <div class="encabezado-seccion encabezado-seccion--fila revelar">
+        <div>
+          <p class="etiqueta"><span class="etiqueta__num">01</span> El sistema</p>
+          <h2 class="titulo-l" id="titulo-paquetes">Paquetes de CRM: <em>Ordena, Conecta y Escala</em></h2>
+        </div>
+        <p class="entradilla">Responde tres preguntas y te decimos por cuál empezar.</p>
+      </div>
+      ${diagnosticoHtml()}
+      <div class="mt-l">
+      ${paquetesHtml()}
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="planes" aria-labelledby="titulo-planes">
+    <div class="contenedor">
+      <div class="encabezado-seccion encabezado-seccion--fila revelar">
+        <div>
+          <p class="etiqueta"><span class="etiqueta__num">02</span> Los canales</p>
+          <h2 class="titulo-l" id="titulo-planes">Precios de los canales</h2>
+        </div>
+        <p class="entradilla">Lo que atrae clientes a tu sistema, con precio publicado.</p>
       </div>
       <div class="pestanas" role="tablist" aria-label="Categorías de planes">
         ${CATS.map(([c, n], i) => `<button type="button" class="pestana" role="tab" id="pestana-${c}" aria-controls="${c}" aria-selected="${i === 0}">${n}</button>`).join('\n        ')}
       </div>
       ${CATS.map(([c]) => `<div class="panel-precios" id="${c}" role="tabpanel" aria-labelledby="pestana-${c}">
         <h3 class="panel-precios__titulo">${PLANES[c].nombre}</h3>
-        <p class="panel-precios__intro">${PLANES[c].intro}${c !== 'combo' ? ` <a href="${PLANES[c].ruta}">Ver el servicio completo</a>.` : ''}</p>
+        <p class="panel-precios__intro">${PLANES[c].intro}${c !== 'combo' ? ` <a href="${PLANES[c].ruta}">Ver el canal</a>.` : ''}</p>
         ${planesHtml(c)}
       </div>`).join('\n      ')}
       <p class="nota-precios"><strong>Importante:</strong> ${NOTA_PRECIOS}</p>
     </div>
   </section>
 
+  <section class="seccion seccion--alterna seccion--compacta" id="combinar" aria-labelledby="titulo-combinar">
+    <div class="contenedor">
+      <div class="encabezado-seccion revelar">
+        <p class="etiqueta"><span class="etiqueta__num">03</span> Cómo se combinan</p>
+        <h2 class="titulo-l" id="titulo-combinar">Un canal atrae, <em>el CRM no deja escapar</em></h2>
+      </div>
+      <ol class="rejilla rejilla--3 revelar">
+        <li class="tarjeta"><span class="tarjeta__num" aria-hidden="true">01</span><h3 class="titulo-m">Elige un canal</h3><p>Redes, página web, SEO o AEO, según dónde están tus clientes.</p></li>
+        <li class="tarjeta"><span class="tarjeta__num" aria-hidden="true">02</span><h3 class="titulo-m">Ordena tus ventas</h3><p>El paquete Ordena o Conecta recibe a cada cliente nuevo.</p></li>
+        <li class="tarjeta"><span class="tarjeta__num" aria-hidden="true">03</span><h3 class="titulo-m">Mide y escala</h3><p>Con Escala revisamos tus números cada mes.</p></li>
+      </ol>
+    </div>
+  </section>
+
   <section class="seccion" id="comparacion" aria-labelledby="titulo-comparacion">
     <div class="contenedor">
       <div class="encabezado-seccion revelar">
-        <p class="etiqueta"><span class="etiqueta__num">02</span> Kairos vs. el mercado</p>
+        <p class="etiqueta"><span class="etiqueta__num">04</span> Kairos vs. el mercado</p>
         <h2 class="titulo-l" id="titulo-comparacion">¿Cuánto cuesta en otras agencias y cuánto en Kairos?</h2>
-        <p class="entradilla">Precios publicados por otras empresas del sector en Colombia frente a los nuestros. Los alcances no son idénticos: compara siempre por lo que recibes.</p>
+        <p class="entradilla">Precios publicados por otras empresas en Colombia. Los alcances no son idénticos: compara por lo que recibes.</p>
       </div>
       <div class="tabla-envoltura revelar">
         <table class="tabla">
@@ -96,51 +114,13 @@ export const cuerpo = `${migasHtml([['Inicio', '/'], ['Precios', RUTA]])}
     </div>
   </section>
 
-  <section class="seccion seccion--alterna" id="armador-seccion" aria-labelledby="titulo-armador">
-    <div class="contenedor">
-      <div class="encabezado-seccion revelar">
-        <p class="etiqueta"><span class="etiqueta__num">03</span> Herramienta</p>
-        <h2 class="titulo-l" id="titulo-armador">Arma tu plan y mira el total al instante</h2>
-        <p class="entradilla">Marca lo que necesitas. Al final envías tu selección por WhatsApp y te confirmamos precio y fecha de entrega.</p>
-      </div>
-      <div class="armador" id="armador">
-        <div class="armador__opciones">
-          ${opcionesArmador}
-        </div>
-        <div class="armador__total" aria-live="polite">
-          <p>Total aproximado</p>
-          <span class="armador__cifra" id="armador-total">$0</span>
-          <p id="armador-detalle">Marca los servicios que te interesan.</p>
-          <a id="armador-whatsapp" href="${wa('Hola Kairos, quiero armar un plan de marketing para mi negocio.')}" target="_blank" rel="noopener" class="btn btn--primario">Enviar mi plan por WhatsApp</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="seccion" id="por-que-economicos" aria-labelledby="titulo-por-que">
-    <div class="contenedor bloque-imagen">
-      <figure class="bloque-imagen__foto revelar">${foto('emprendedora-negocio-local', 'Emprendedora en su negocio local')}</figure>
-      <div class="bloque-imagen__texto revelar" data-retraso="1">
-        <p class="etiqueta"><span class="etiqueta__num">04</span> Nuestro modelo</p>
-        <h2 class="titulo-l" id="titulo-por-que">¿Por qué podemos cobrar menos?</h2>
-        <p>No es magia ni trabajo a medias. Es un modelo pensado para emprendedores:</p>
-        <ul class="lista-check">
-          <li>Equipo pequeño y trabajo remoto: sin costos de oficina que trasladarte</li>
-          <li>Procesos propios y herramientas eficientes para cada entrega</li>
-          <li>Hablas con quien hace el trabajo, sin intermediarios</li>
-          <li>Paquetes cerrados: sabes qué recibes y cuánto pagas</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
   <section class="seccion seccion--borde" id="preguntas" aria-labelledby="titulo-preguntas">
     <div class="contenedor dos-columnas dos-columnas--fija">
       <div>
         <p class="etiqueta"><span class="etiqueta__num">05</span> Preguntas frecuentes</p>
         <h2 class="titulo-l" id="titulo-preguntas">Sobre precios y pagos</h2>
         <div class="enlaces-seccion enlaces-seccion--columna">
-          <a class="enlace-flecha" href="/guias/cuanto-cobra-una-agencia-de-marketing-digital">Guía: cuánto cobra una agencia en Colombia</a>
+          <a class="enlace-flecha" href="/implementacion-crm">Implementación de CRM</a>
           <a class="enlace-flecha" href="/asesoria-gratuita">Pedir diagnóstico gratis</a>
         </div>
       </div>
@@ -149,5 +129,5 @@ ${faqHtml('faq-precios', FAQ)}
       </div>
     </div>
   </section>
-${ctaFinal({ etiqueta: 'Precios claros, trabajo profesional', titulo: '¿Elegiste <em>tu plan</em>?', texto: 'Escríbenos por WhatsApp con el plan que te interesa y te confirmamos la fecha de entrega.', textoWa: TEXTO_WA, segundo: ['/asesoria-gratuita', 'Pedir diagnóstico gratis'] })}
+${ctaFinal({ etiqueta: 'Precios claros, trabajo directo', titulo: '¿Elegiste <em>por dónde empezar</em>?', texto: 'Escríbenos con el paquete o el plan que te interesa y te confirmamos precio y fecha.', textoWa: TEXTO_WA, segundo: ['/asesoria-gratuita', 'Pedir diagnóstico gratis'] })}
 `;

@@ -9,7 +9,7 @@ const extra = `
       <div class="encabezado-seccion revelar">
         <p class="etiqueta">Programada vs. plantilla</p>
         <h2 class="titulo-l" id="titulo-comparacion">¿Por qué no simplemente usar una plantilla?</h2>
-        <p class="entradilla">Los constructores con plantillas sirven para empezar, pero cobran mensualidad y limitan lo que puedes hacer. Esta es la diferencia con una página programada a la medida.</p>
+        <p class="entradilla">Las plantillas sirven para empezar, pero cobran mensualidad y limitan lo que puedes hacer.</p>
       </div>
       <div class="tabla-envoltura revelar">
         <table class="tabla">
@@ -37,43 +37,34 @@ export const { meta, cuerpo } = paginaServicio({
   tipoServicio: 'Diseño y desarrollo web',
   descripcionServicio: 'Landing pages y sitios de hasta 5 secciones programados a la medida, con botón de WhatsApp, SEO básico, datos estructurados y hosting gratuito sin mensualidad.',
   textoWa: 'Hola Kairos, quiero cotizar una página web para mi negocio.',
-  etiqueta: 'Diseño web · Pago único',
+  etiqueta: 'Canal · Diseño web con pago único',
   h1: 'Páginas web económicas <em>para emprendedores</em>',
-  entradilla: 'Tu página propia, programada a la medida, rápida en el celular y lista para que te encuentren en Google y en la IA. Un solo pago y hosting gratuito: sin mensualidades.',
+  entradilla: 'Tu página propia, rápida en el celular y conectada a WhatsApp. Un solo pago, sin mensualidad de hosting.',
   foto: ['diseno-pagina-web-emprendedor', 'Computador portátil con la página web de un emprendimiento abierta'],
   sello: [`Desde ${pesos(desde('web'))}`, 'pago único, hosting gratis'],
   insignias: ['Sin mensualidad', 'Botón de WhatsApp', 'Lista para Google'],
   respuestaTitulo: '¿Cuánto cuesta una página web para un emprendimiento?',
-  respuesta: `<p><strong>En Kairos una landing page cuesta ${pesos(P[0].precio)} y una web de hasta 5 secciones ${pesos(P[1].precio)}, con pago único y hosting gratuito:</strong> no pagas mensualidad.</p>
-        <p>Las programamos a la medida, no con plantillas, para que carguen rápido y Google y la inteligencia artificial entiendan qué vendes.</p>`,
-  incluyeTitulo: 'Una página que trabaja para tu negocio las 24 horas',
-  incluyeTexto: 'Tus redes sociales no son tuyas: si cambia el algoritmo o pierdes la cuenta, pierdes todo. Tu página sí es tuya.',
-  incluye: ['Diseño a la medida con tu logo y tus colores', 'Botón directo a WhatsApp y enlaces a tus redes', 'Adaptada a celular, tableta y computador', 'Hosting gratuito sin mensualidad', 'SEO básico: títulos, descripciones y datos estructurados', 'Alta en Google Search Console y Bing (en Web Emprendedor)'],
+  respuesta: `<p><strong>En Kairos una landing page cuesta ${pesos(P[0].precio)} y una web de hasta 5 secciones ${pesos(P[1].precio)}, con pago único y hosting gratuito.</strong> Las programamos a la medida, no con plantillas, para que carguen rápido y Google y la IA entiendan qué vendes.</p>`,
+  incluyeTitulo: 'Una página que trabaja las 24 horas',
+  incluye: ['Diseño a la medida con tu logo y tus colores', 'Botón directo a WhatsApp y enlaces a tus redes', 'Adaptada a celular, tableta y computador', 'Hosting gratuito sin mensualidad', 'SEO básico y datos estructurados', 'Alta en Google Search Console y Bing (en Web Emprendedor)'],
   fotoIncluye: ['pagina-web-economica-laptop', 'Persona navegando la página web de un pequeño negocio en el computador'],
-  beneficiosTitulo: 'Por qué tu negocio necesita una página propia',
-  beneficios: [
-    ['Tu vitrina 24/7', 'Un solo enlace con todo: qué vendes, precios, ubicación y cómo pedir.'],
-    ['No dependes del algoritmo', 'Tus clientes te encuentran aunque Instagram cambie sus reglas.'],
-    ['Te encuentran en Google', 'Una página bien hecha es la base del SEO y de la visibilidad en IA.'],
-    ['Más confianza', 'Un negocio con página propia se percibe más serio y establecido.'],
-  ],
+  sistema: ['Tu página explica qué vendes y lleva a WhatsApp o a un formulario.', 'El formulario envía cada contacto directo a tu CRM, con su etapa de venta.'],
   planesTitulo: 'Precios de páginas web',
-  planesTexto: 'Pago único, sin mensualidad de hosting. El dominio propio (tunegocio.com) es opcional y se paga aparte.',
+  planesTexto: 'Pago único, sin mensualidad de hosting. El dominio propio es opcional y se paga aparte.',
   extra,
   pasos: [
-    ['Nos cuentas tu negocio', 'Nombre, qué vendes, redes, WhatsApp, logo y fotos si las tienes.'],
-    ['Diseño y programación', 'Construimos tu página a la medida y te mostramos el avance.'],
-    ['Publicación', 'La publicamos en hosting gratuito y la dejamos lista para Google.'],
+    ['Nos cuentas tu negocio', 'Qué vendes, tus redes, tu WhatsApp, tu logo y tus fotos.'],
+    ['Diseño y programación', 'Construimos tu página y te mostramos el avance.'],
+    ['Publicación', 'La publicamos y la dejamos lista para Google.'],
     ['Entrega', 'Recibes tu enlace funcionando, listo para compartir.'],
   ],
-  faqTitulo: 'Preguntas frecuentes sobre páginas web económicas',
+  faqTitulo: 'Preguntas frecuentes sobre páginas web',
   faq: [
-    ['¿Cuánto cuesta una página web en Colombia?', `Varía mucho según quién la haga y qué incluya. En Kairos una landing page cuesta ${pesos(P[0].precio)} y una web de hasta 5 secciones ${pesos(P[1].precio)}, con pago único y hosting gratuito. Comparamos los precios del mercado en la guía <a href="/guias/cuanto-cuesta-una-pagina-web-en-colombia">cuánto cuesta una página web en Colombia</a>.`],
+    ['¿Cuánto cuesta una página web en Colombia?', `Varía según quién la haga y qué incluya. En Kairos una landing page cuesta ${pesos(P[0].precio)} y una web de hasta 5 secciones ${pesos(P[1].precio)}, con pago único y hosting gratuito. Comparamos precios del mercado en la guía <a href="/guias/cuanto-cuesta-una-pagina-web-en-colombia">cuánto cuesta una página web en Colombia</a>.`],
     ['¿Tengo que pagar mensualidad?', 'No. Publicamos tu página en un hosting gratuito de alto rendimiento, así que no pagas mensualidad por tenerla en línea.'],
-    ['¿El dominio está incluido?', 'Tu página puede funcionar desde el primer día con una dirección gratuita. Si quieres un dominio propio (por ejemplo tunegocio.com), se compra aparte al proveedor de dominios y se renueva cada año; te ayudamos a comprarlo y conectarlo.'],
+    ['¿El dominio está incluido?', 'Tu página funciona desde el primer día con una dirección gratuita. Un dominio propio (por ejemplo tunegocio.com) se compra aparte y se renueva cada año; te ayudamos a comprarlo y conectarlo.'],
     ['¿Cuánto se demora?', 'Una landing page suele estar lista en 5 a 7 días hábiles desde que recibimos tu información. Una web de varias secciones toma un poco más; te damos la fecha exacta antes de empezar.'],
-    ['¿Puedo hacer cambios después?', 'Sí. Los cambios pequeños los hacemos nosotros dentro de lo acordado en el plan; cambios grandes se cotizan aparte antes de hacerlos.'],
     ['¿Mi página aparecerá en Google?', 'Tu página sale con SEO básico y datos estructurados para que Google la entienda. Para trabajar el posicionamiento a fondo está el <a href="/posicionamiento-seo">servicio de SEO</a>.'],
   ],
-  cta: { titulo: '¿Creamos <em>tu página</em>?', texto: 'Escríbenos con el nombre de tu negocio y te contamos cuál opción te conviene y en cuánto tiempo la tienes.' },
+  cta: { titulo: '¿Creamos <em>tu página</em>?', texto: 'Escríbenos con el nombre de tu negocio y te contamos qué opción te conviene.' },
 });

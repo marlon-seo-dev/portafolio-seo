@@ -9,7 +9,7 @@ const g = {
   descripcion: 'Cuánto cuesta una página web en Colombia en 2026: precios de landing page y web corporativa, costos de dominio y hosting, y cómo ahorrar sin perder calidad.',
   h1: '¿Cuánto cuesta una página web <em>en Colombia</em>?',
   tipo: 'Precios 2026',
-  entradilla: 'Rangos de precios del mercado, costos que se pagan cada año, qué hace subir el precio y cómo un emprendimiento puede tener una página profesional sin gastar millones.',
+  entradilla: 'Precios del mercado, costos de cada año y cómo tener una página profesional sin gastar millones.',
   publicada: '2026-10-28',
   lectura: 7,
   imagen: 'diseno-pagina-web-emprendedor',
@@ -18,8 +18,7 @@ const g = {
   ctaTitulo: `¿Tu página por <em>${pesos(W[0].precio)}</em>?`,
   ctaTexto: 'Landing page programada a la medida, con hosting gratuito y sin mensualidad. Escríbenos y te contamos en cuánto tiempo la tienes.',
   ctaWa: 'Hola Kairos, leí la guía de precios de páginas web y quiero cotizar la mía.',
-  respuesta: `<p><strong>Según rangos de referencia del mercado colombiano, una landing page cuesta entre $1.500.000 y $3.500.000 y una web corporativa de 5 a 10 páginas entre $4.000.000 y $9.000.000.</strong> A eso se suman cada año el dominio (de $40.000 a $150.000) y, si aplica, el hosting (de $120.000 a $600.000).</p>
-            <p>En Kairos una landing page cuesta ${pesos(W[0].precio)} y una web de hasta 5 secciones ${pesos(W[1].precio)}, con pago único y hosting gratuito.</p>`,
+  respuesta: `<p><strong>Según rangos del mercado colombiano, una landing page cuesta entre $1.500.000 y $3.500.000 y una web de 5 a 10 páginas entre $4.000.000 y $9.000.000,</strong> más dominio y hosting cada año. En Kairos una landing page cuesta ${pesos(W[0].precio)} y una web de hasta 5 secciones ${pesos(W[1].precio)}, con pago único.</p>`,
   toc: [
     ['precios', 'Precios por tipo de página'],
     ['costos-anuales', 'Costos que se pagan cada año'],

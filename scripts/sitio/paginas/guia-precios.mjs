@@ -9,7 +9,7 @@ const g = {
   descripcion: 'Cuánto cobra una agencia de marketing digital en Colombia en 2026: precios de referencia, qué incluye cada servicio y cuánto invertir si eres emprendedor.',
   h1: '¿Cuánto cobra una agencia de marketing digital <em>en Colombia</em>?',
   tipo: 'Precios 2026',
-  entradilla: 'Precios de referencia del mercado, qué incluye cada servicio, por qué hay tanta diferencia entre agencias y cuánto debería invertir un emprendedor para empezar sin desperdiciar plata.',
+  entradilla: 'Precios de referencia del mercado, por qué cambian tanto y cuánto invertir si eres emprendedor.',
   publicada: '2026-10-28',
   lectura: 8,
   imagen: 'precios-marketing-digital-presupuesto',
@@ -18,8 +18,7 @@ const g = {
   ctaTitulo: '¿Quieres un plan <em>que quepa en tu presupuesto</em>?',
   ctaTexto: 'Cuéntanos cuánto puedes invertir al mes y te decimos por dónde empezar para que cada peso trabaje.',
   ctaWa: 'Hola Kairos, leí la guía de precios y quiero un plan para mi negocio.',
-  respuesta: `<p><strong>En Colombia hay agencias que publican planes de marketing digital desde $800.000 al mes y planes de SEO desde $700.000 al mes;</strong> las agencias grandes suelen cotizar a la medida y no publican precios.</p>
-            <p>Para un emprendedor existen opciones más accesibles: en Kairos una pieza publicitaria cuesta ${pesos(D[0].precio)}, el manejo de redes desde ${pesos(R[0].precio)} al mes y una página web desde ${pesos(W[0].precio)} con pago único.</p>`,
+  respuesta: `<p><strong>En Colombia hay agencias que publican planes de marketing digital desde $800.000 al mes y de SEO desde $700.000 al mes.</strong> En Kairos una pieza publicitaria cuesta ${pesos(D[0].precio)}, el manejo de redes desde ${pesos(R[0].precio)} al mes y una página web desde ${pesos(W[0].precio)} con pago único.</p>`,
   toc: [
     ['tabla', 'Tabla de precios 2026'],
     ['diferencias', 'Por qué cambian tanto los precios'],

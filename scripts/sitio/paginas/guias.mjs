@@ -29,7 +29,7 @@ export const cuerpo = `${migasHtml([['Inicio', '/'], ['Guías', RUTA]])}
     <div class="contenedor">
       <p class="etiqueta">Guías gratuitas</p>
       <h1 class="titulo-xl hero-interno__titulo-ancho" id="titulo-principal">Guías de marketing digital <em>para emprendedores</em></h1>
-      <p class="entradilla">Respuestas claras a lo que más preguntan los emprendedores: cuánto cuesta el marketing digital, cómo hacer un plan, cómo aparecer en Google Maps y en ChatGPT. Con precios reales y pasos concretos.</p>
+      <p class="entradilla">Cuánto cuesta el marketing digital, cómo hacer un plan y cómo aparecer en Google Maps y ChatGPT.</p>
     </div>
   </section>
 

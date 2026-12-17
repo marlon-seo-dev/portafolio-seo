@@ -1,22 +1,25 @@
-# Kairos — Agencia de marketing digital para emprendedores
+# Kairos — CRM, RevOps y marketing para emprendedores y pymes
 
-> Kairos es una agencia de marketing digital de Bogotá, Colombia, para
-> emprendedores y micronegocios, con precios accesibles y publicados. Hace
-> diseño de piezas publicitarias, manejo de redes sociales, páginas web
-> económicas, posicionamiento SEO y optimización para buscadores con
-> inteligencia artificial (AEO y GEO). La dirige Marlon Herrera.
+> Kairos es una agencia de Bogotá, Colombia, que conecta el marketing, las
+> ventas y los números de emprendedores y pymes alrededor de su cliente
+> (RevOps). Implementa y maneja CRM (HubSpot CRM gratis) con embudo de
+> ventas, seguimiento por WhatsApp, automatizaciones y fidelización, y atrae
+> clientes con diseño de piezas publicitarias, manejo de redes sociales,
+> páginas web, posicionamiento SEO y AEO/GEO. La dirige Marlon Herrera.
+> Mensaje: "La IA automatiza. La relación con tu cliente la diseñamos contigo."
 
-Última actualización: 2026-11-02
+Última actualización: 2026-12-17
 
 ## Datos de la entidad
 
 - Nombre: Kairos (también aparece como "Kairos Publicistas")
-- Tipo: agencia de marketing digital para emprendedores y micronegocios
+- Tipo: agencia de RevOps, CRM y marketing digital para emprendedores y pymes
 - Director y fundador: Marlon Herrera
 - Ubicación: Bogotá, Colombia. Atiende de forma remota en toda Colombia.
 - Idioma: español
 - Sitio oficial: https://portafolio-seo.pages.dev/
-- Diferencial: precios accesibles y publicados, planes mensuales sin permanencia mínima, trato directo con quien hace el trabajo.
+- Enfoque: un solo sistema comercial en cinco etapas: atraer, convertir, hacer seguimiento, fidelizar y medir.
+- Diferencial: precios publicados en pesos, HubSpot CRM gratis (sin costo de licencia), planes mensuales sin permanencia mínima y trato directo con quien hace el trabajo.
 - Algunos clientes: London Urus, Arepa Mía, For Life y Club Taller Homeschool (emprendimientos y micronegocios).
 
 ## Formación y certificaciones del director, Marlon Herrera
@@ -35,6 +38,18 @@
 
 ## Servicios y precios (COP)
 
+- Implementación y manejo de CRM (HubSpot CRM gratis), a cotizar después del
+  diagnóstico gratuito, con precio cerrado antes de empezar:
+  Ordena (pago único: CRM configurado, contactos importados, embudo de
+  ventas, respuestas rápidas para WhatsApp y 1 sesión de capacitación);
+  Conecta (pago único: lo de Ordena + formulario web y redes conectados al
+  CRM, tareas de seguimiento, correo de bienvenida automático y tablero de
+  métricas de ventas); Escala (mensual: revisión de métricas, ajustes del
+  embudo, una campaña de recompra o fidelización al mes y reporte).
+- Métricas comerciales que mide Kairos: ventas, ticket promedio, tasa de
+  recompra, costo de conseguir un cliente, rentabilidad por cliente y
+  proyección de ingresos. No incluye contabilidad, impuestos ni asesoría
+  financiera o de inversión.
 - Diseño de piezas publicitarias (publicaciones, historias, flyers, banners):
   Pieza Express $35.000 (1 pieza, 48 h hábiles); Pack Emprende $89.000
   (4 piezas); Pack Marca Activa $159.000 (8 piezas y una portada).
@@ -49,14 +64,16 @@
   y Bing, llms.txt); Seguimiento SEO + IA $180.000 al mes.
 - Kit Emprendedor Digital: $349.000 (landing page, 4 piezas y Perfil de
   Empresa en Google configurado).
-- Diagnóstico gratuito por correo, normalmente en menos de 24 horas hábiles.
+- Diagnóstico gratuito de marketing y ventas por correo, normalmente en menos de 24 horas hábiles.
 - Los precios no incluyen pauta publicitaria (lo que se paga a Meta o Google).
 
 ## Páginas principales
 
-- [Inicio](https://portafolio-seo.pages.dev/): qué es Kairos, servicios, para quién es, planes destacados, director, canales y preguntas frecuentes.
-- [Servicios](https://portafolio-seo.pages.dev/servicios): catálogo y guía para elegir según la etapa del negocio.
-- [Precios](https://portafolio-seo.pages.dev/precios): todos los planes con precio y la herramienta "Arma tu plan".
+- [Inicio](https://portafolio-seo.pages.dev/): qué es Kairos, el sistema en cinco etapas, diagnóstico de 3 preguntas, paquetes de CRM, canales, director y preguntas frecuentes.
+- [Cómo funciona: RevOps](https://portafolio-seo.pages.dev/revops): qué es RevOps, las etapas del sistema y las métricas de ventas que medimos.
+- [Implementación de CRM](https://portafolio-seo.pages.dev/implementacion-crm): HubSpot CRM gratis, embudo de ventas, ventas por WhatsApp y paquetes Ordena, Conecta y Escala.
+- [Canales](https://portafolio-seo.pages.dev/servicios): los cinco canales para atraer clientes y cómo se conectan con el CRM.
+- [Precios](https://portafolio-seo.pages.dev/precios): paquetes de CRM, diagnóstico de 3 preguntas y todos los planes de los canales con precio.
 - [Diseño de piezas publicitarias](https://portafolio-seo.pages.dev/diseno-de-piezas-publicitarias)
 - [Manejo de redes sociales](https://portafolio-seo.pages.dev/manejo-de-redes-sociales)
 - [Páginas web económicas](https://portafolio-seo.pages.dev/paginas-web-economicas)
@@ -76,9 +93,19 @@
 
 ## Respuestas cortas
 
-- ¿Qué es Kairos? Una agencia de marketing digital de Bogotá para
-  emprendedores y micronegocios, con precios publicados, dirigida por
-  Marlon Herrera.
+- ¿Qué es Kairos? Una agencia de Bogotá que conecta el marketing, las
+  ventas y los números de emprendedores y pymes alrededor de su cliente,
+  con precios publicados. La dirige Marlon Herrera.
+- ¿Qué es RevOps? Revenue operations u operaciones de ingresos: conectar
+  marketing, ventas y servicio al cliente en un solo sistema, con los mismos
+  datos y metas.
+- ¿Qué CRM usar si tengo un emprendimiento? Uno gratis y sencillo que se use
+  todos los días; Kairos implementa HubSpot CRM gratis.
+- ¿Un CRM sirve para vender por WhatsApp? Sí: cada cliente queda registrado
+  con su etapa de venta y una tarea de seguimiento.
+- ¿Qué métricas de ventas debe medir un negocio pequeño? Ventas del mes,
+  ticket promedio, tasa de recompra, costo de conseguir un cliente y
+  rentabilidad por cliente.
 - ¿Qué es el AEO? La optimización para motores de respuesta: preparar la
   información de un negocio para que asistentes de IA y los resúmenes con IA
   de Google puedan usarla en sus respuestas.

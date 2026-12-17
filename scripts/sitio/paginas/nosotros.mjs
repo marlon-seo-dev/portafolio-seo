@@ -4,16 +4,15 @@ const CRED = credencialesTexto();
 
 const RUTA = '/nosotros';
 const TITULO = 'Sobre Kairos: Agencia de Marketing Digital en Bogotá';
-const DESC = 'Kairos es una agencia de marketing digital de Bogotá para emprendedores y micronegocios, dirigida por Marlon Herrera. Quiénes somos y por qué cobramos menos.';
+const DESC = 'Kairos es una agencia de Bogotá que conecta el marketing, las ventas y los números de emprendedores y pymes, dirigida por Marlon Herrera. Quiénes somos.';
 const TEXTO_WA = 'Hola Kairos, quiero conocer cómo trabajan.';
 
 const FAQ = [
-  ['¿Quién está detrás de Kairos?', 'Kairos la dirige Marlon Herrera, diseñador publicitario y estratega de marketing digital, que ejecuta personalmente el trabajo de diseño, desarrollo web, SEO y AEO de la agencia. Cuando trabajas con Kairos hablas directamente con él.'],
-  ['¿Qué significa Kairos?', 'En griego, kairós significa "el momento oportuno". Para un negocio, ese momento es el instante en que el cliente decide a quién comprarle: cuando ve una publicación, cuando busca en Google o cuando le pregunta a la IA. Kairos existe para que tu negocio esté ahí en ese momento.'],
+  ['¿Quién está detrás de Kairos?', 'Kairos la dirige Marlon Herrera, que ejecuta personalmente la implementación de CRM, el diseño, el desarrollo web, el SEO y el AEO de la agencia. Cuando trabajas con Kairos hablas directamente con él.'],
+  ['¿Qué significa Kairos?', 'En griego, kairós significa "el momento oportuno". Para un negocio, es el instante en que el cliente decide a quién comprarle o si vuelve a comprar. Kairos existe para que tu negocio esté ahí en ese momento, con el mensaje y el seguimiento correctos.'],
   ['¿Kairos es una agencia o un freelance?', 'Kairos es una agencia en crecimiento con un equipo pequeño. Ese tamaño es justamente lo que nos permite ofrecer precios accesibles y trato directo, sin intermediarios.'],
   ['¿Dónde está ubicada Kairos?', 'En Bogotá, Colombia. Atendemos emprendedores de Bogotá y de cualquier ciudad del país de forma remota, por WhatsApp, correo y videollamada.'],
   ['¿Qué certificaciones tiene el director de Kairos?', `Marlon Herrera está certificado ${CRED.certificaciones}, y tiene formación ${CRED.cursos}. En esta página están las imágenes de cada certificado, con su fecha, su vigencia y cómo verificarlo.`],
-  ['¿Qué experiencia tiene Kairos en SEO y AEO?','Su director ha ejecutado SEO on-page, SEO técnico y AEO en proyectos reales, empezando por este sitio: datos estructurados de Schema.org, sitemap, URLs canónicas, optimización de imágenes y velocidad, indexación con Google Search Console, Bing Webmaster Tools e IndexNow, preguntas frecuentes marcadas y un archivo llms.txt para herramientas de IA.'],
 ];
 
 export const meta = {
@@ -33,12 +32,12 @@ export const cuerpo = `${migasHtml([['Inicio', '/'], ['Nosotros', RUTA]])}
     <div class="contenedor hero-split__grid">
       <div>
         <p class="etiqueta">Sobre Kairos</p>
-        <h1 id="titulo-principal">Marketing digital profesional <em>al alcance de los emprendedores</em></h1>
-        <p class="entradilla">Kairos es una agencia de marketing digital de Bogotá creada para los negocios que también merecen verse profesionales y crecer en internet, aunque no tengan el presupuesto de una agencia grande. La dirige Marlon Herrera.</p>
+        <h1 id="titulo-principal">Una agencia pequeña, <em>con trato directo</em></h1>
+        <p class="entradilla">Conectamos el marketing, las ventas y los números de emprendedores y pymes. Hablas con quien hace el trabajo.</p>
         <div class="botones">
           <a href="${wa(TEXTO_WA)}" target="_blank" rel="noopener" class="btn btn--primario">Hablar con Kairos</a>
-          <a href="#director" class="btn btn--contorno">Conocer al director</a>
         </div>
+        <p class="hero-split__enlace"><a class="enlace-flecha" href="#certificaciones">Ver certificaciones</a></p>
       </div>
       <figure class="hero-split__foto">
         <picture>
@@ -58,8 +57,7 @@ export const cuerpo = `${migasHtml([['Inicio', '/'], ['Nosotros', RUTA]])}
       </div>
       <div class="respuesta revelar" data-retraso="1">
         <p class="respuesta__titulo">Respuesta corta</p>
-        <p><strong>Kairos es una agencia de marketing digital con sede en Bogotá, Colombia, para emprendedores y micronegocios, dirigida por Marlon Herrera.</strong> Hace diseño de piezas publicitarias, manejo de redes sociales, páginas web económicas, posicionamiento SEO y optimización para buscadores con IA (AEO y GEO), con precios publicados.</p>
-        <p>En griego, <em>kairós</em> es "el momento oportuno": el instante en que tu cliente decide a quién comprarle. Nuestro trabajo es que tu negocio esté ahí en ese momento.</p>
+        <p><strong>Kairos es una agencia de Bogotá, Colombia, que conecta el marketing, las ventas y los números de emprendedores y pymes alrededor de su cliente.</strong> Implementa CRM y atrae clientes con diseño, redes, páginas web, SEO y AEO, con precios publicados. La dirige Marlon Herrera.</p>
       </div>
     </div>
   </section>
@@ -71,10 +69,9 @@ export const cuerpo = `${migasHtml([['Inicio', '/'], ['Nosotros', RUTA]])}
       </figure>
       <div class="bloque-imagen__texto revelar" data-retraso="1">
         <p class="etiqueta"><span class="etiqueta__num">02</span> De dónde venimos</p>
-        <h2 class="titulo-l" id="titulo-historia">De diseñar piezas a hacer crecer negocios</h2>
-        <p>Kairos empezó con un trabajo concreto: diseñar publicidad para pequeños negocios en Bogotá. Con cada cliente apareció la misma pregunta: <strong>"¿y cómo hago para que me encuentren?"</strong>.</p>
-        <p>Una pieza bonita no basta si el negocio no aparece en Google, no tiene una página propia o no existe para la inteligencia artificial a la que hoy muchos le preguntan qué comprar. Por eso Kairos sumó redes sociales, desarrollo web, SEO y AEO al diseño.</p>
-        <p>Hoy es una agencia que crece paso a paso sin perder lo que la hace distinta: precios que un emprendedor sí puede pagar y trato directo con quien hace el trabajo.</p>
+        <h2 class="titulo-l" id="titulo-historia">De diseñar piezas <em>a diseñar sistemas</em></h2>
+        <p>Kairos empezó diseñando publicidad para pequeños negocios en Bogotá. Con cada cliente aparecía otra pregunta: <strong>"¿y cómo hago para que me encuentren y me vuelvan a comprar?"</strong></p>
+        <p>Por eso sumamos redes, páginas web, SEO, AEO y CRM: para que el marketing, las ventas y los números trabajen juntos alrededor del cliente.</p>
       </div>
     </div>
   </section>
@@ -86,13 +83,13 @@ ${seccionMarcas()}
       <div class="encabezado-seccion revelar">
         <p class="etiqueta"><span class="etiqueta__num">03</span> Director</p>
         <h2 class="titulo-l" id="titulo-director">Marlon Herrera, <em>director de Kairos</em></h2>
-        <p class="entradilla">Diseñador publicitario y estratega de marketing digital, certificado ${CRED.certificaciones}. Dirige Kairos y ejecuta personalmente su trabajo técnico, aplicando cada técnica primero en sus propios proyectos.</p>
+        <p class="entradilla">Certificado ${CRED.certificaciones}. Ejecuta personalmente el trabajo técnico de Kairos.</p>
       </div>
       <div class="rejilla rejilla--2">
-        <article class="tarjeta revelar"><span class="tarjeta__num" aria-hidden="true">SEO</span><h3 class="titulo-m">SEO on-page</h3><p>Títulos y descripciones por intención de búsqueda, un solo H1 por página, enlazado interno entre servicios y guías, y URLs limpias.</p></article>
-        <article class="tarjeta revelar" data-retraso="1"><span class="tarjeta__num" aria-hidden="true">Téc.</span><h3 class="titulo-m">SEO técnico</h3><p>URLs canónicas y redirecciones 301, sitemap con imágenes, robots.txt, imágenes WebP adaptables, fuentes propias precargadas, caché y seguridad.</p></article>
-        <article class="tarjeta revelar"><span class="tarjeta__num" aria-hidden="true">IA</span><h3 class="titulo-m">AEO y GEO</h3><p>Grafo de entidad con Schema.org (organización, persona, servicios, ofertas, artículos y preguntas frecuentes), respuestas cortas citables y archivo llms.txt.</p></article>
-        <article class="tarjeta revelar" data-retraso="1"><span class="tarjeta__num" aria-hidden="true">Web</span><h3 class="titulo-m">Diseño y desarrollo</h3><p>Piezas publicitarias y páginas web programadas con HTML, CSS y JavaScript, publicadas en Cloudflare Pages con Search Console, Bing e IndexNow.</p></article>
+        <article class="tarjeta revelar"><span class="tarjeta__num" aria-hidden="true">CRM</span><h3 class="titulo-m">CRM y ventas</h3><p>HubSpot CRM configurado con embudo de ventas, contactos y tareas de seguimiento.</p></article>
+        <article class="tarjeta revelar" data-retraso="1"><span class="tarjeta__num" aria-hidden="true">SEO</span><h3 class="titulo-m">SEO on-page y técnico</h3><p>Títulos por intención de búsqueda, datos estructurados, sitemap, redirecciones y velocidad.</p></article>
+        <article class="tarjeta revelar"><span class="tarjeta__num" aria-hidden="true">IA</span><h3 class="titulo-m">AEO y GEO</h3><p>Respuestas cortas citables, preguntas frecuentes marcadas y archivo llms.txt.</p></article>
+        <article class="tarjeta revelar" data-retraso="1"><span class="tarjeta__num" aria-hidden="true">Web</span><h3 class="titulo-m">Diseño y desarrollo</h3><p>Piezas publicitarias y páginas web programadas con HTML, CSS y JavaScript.</p></article>
       </div>
       <p class="nota-precios mt-l">Todo lo anterior está aplicado en el sitio que estás leyendo y se puede verificar en su código.</p>
       <div class="enlaces-seccion">
@@ -130,7 +127,7 @@ ${seccionCredenciales('04')}
         <table class="tabla">
           <tbody>
             <tr><th scope="row">Nombre</th><td>Kairos (Kairos Publicistas)</td></tr>
-            <tr><th scope="row">Qué hace</th><td>Agencia de marketing digital para emprendedores y micronegocios</td></tr>
+            <tr><th scope="row">Qué hace</th><td>Conecta marketing, ventas y números de emprendedores y pymes: implementación de CRM, RevOps y marketing digital</td></tr>
             <tr><th scope="row">Director</th><td>Marlon Herrera</td></tr>
             <tr><th scope="row">Certificaciones</th><td>${CRED.lista} · <a href="#certificaciones">ver certificados</a></td></tr>
             <tr><th scope="row">Algunos clientes</th><td>${nombresMarcas()}</td></tr>
@@ -156,5 +153,5 @@ ${faqHtml('faq-nosotros', FAQ)}
       </div>
     </div>
   </section>
-${ctaFinal({ etiqueta: 'Hablas directo con quien hace el trabajo', titulo: '¿Trabajamos <em>juntos</em>?', texto: 'Cuéntanos qué vendes y qué necesitas. Te respondemos con una propuesta clara, con precio y fecha de entrega.', textoWa: 'Hola Kairos, quiero trabajar con ustedes.', segundo: ['/servicios', 'Ver servicios'] })}
+${ctaFinal({ etiqueta: 'Hablas directo con quien hace el trabajo', titulo: '¿Trabajamos <em>juntos</em>?', texto: 'Cuéntanos qué vendes y qué necesitas. Te respondemos con una propuesta clara, con precio y fecha de entrega.', textoWa: 'Hola Kairos, quiero trabajar con ustedes.', segundo: ['/revops', 'Ver cómo trabajamos'] })}
 `;

@@ -9,7 +9,7 @@ const g = {
   descripcion: 'Cuánto cobra un community manager en Colombia en 2026: salario en nómina, tarifas por paquete, qué incluye el servicio y qué opción le conviene a tu negocio.',
   h1: '¿Cuánto cobra un community manager <em>en Colombia</em>?',
   tipo: 'Precios 2026',
-  entradilla: 'Salario en nómina, tarifas de freelance y de agencia, qué hace realmente un community manager y cómo decidir qué opción le conviene a un emprendimiento sin pagar de más.',
+  entradilla: 'Salario en nómina, tarifas de freelance y de agencia, y qué opción le conviene a un emprendimiento.',
   publicada: '2026-10-28',
   lectura: 7,
   imagen: 'creacion-de-contenido-redes',
@@ -18,8 +18,7 @@ const g = {
   ctaTitulo: '¿Quieres tus redes <em>activas sin un sueldo fijo</em>?',
   ctaTexto: `El manejo de redes de Kairos cuesta desde ${pesos(R[0].precio)} al mes, sin permanencia. Cuéntanos de tu negocio y te decimos qué plan te conviene.`,
   ctaWa: 'Hola Kairos, leí la guía del community manager y quiero cotizar el manejo de mis redes.',
-  respuesta: `<p><strong>En Colombia, un community manager en nómina gana en promedio $3.640.000 al mes, según Magneto, a lo que se suman las prestaciones de ley.</strong> Si en cambio contratas el servicio por paquete a un freelance o una agencia, pagas por entregables (publicaciones, historias, reportes).</p>
-            <p>En Kairos el manejo de redes sociales cuesta ${pesos(R[0].precio)} al mes por 8 publicaciones y ${pesos(R[1].precio)} al mes por 12 publicaciones y 8 historias, sin permanencia.</p>`,
+  respuesta: `<p><strong>En Colombia, un community manager en nómina gana en promedio $3.640.000 al mes, según Magneto, más las prestaciones de ley.</strong> Con un freelance o una agencia pagas por entregables. En Kairos el manejo de redes cuesta ${pesos(R[0].precio)} al mes (8 publicaciones) o ${pesos(R[1].precio)} (12 publicaciones y 8 historias).</p>`,
   toc: [
     ['modalidades', 'Nómina, freelance o agencia'],
     ['que-hace', 'Qué hace un community manager'],
@@ -65,7 +64,8 @@ const g = {
           </ol>
 
           <h2 id="cuanto-necesitas">¿Cuánto contenido necesita un emprendimiento?</h2>
-          <p>Más importante que la cantidad es la constancia. Una referencia razonable para un negocio pequeño es publicar dos a tres veces por semana en su red principal y acompañar con historias los días de más movimiento. Eso equivale a unas 8 a 12 publicaciones al mes, que es justo lo que cubren los planes <a href="/manejo-de-redes-sociales">Redes Básico y Redes Plus</a> de Kairos.</p>
+          <p>Más importante que la cantidad es la constancia. Una referencia razonable para un negocio pequeño es publicar dos a tres veces por semana en su red principal y acompañar con historias los días de más movimiento.</p>
+          <p>Eso equivale a unas 8 a 12 publicaciones al mes, que es justo lo que cubren los planes <a href="/manejo-de-redes-sociales">Redes Básico y Redes Plus</a> de Kairos.</p>
           <p>Si tu negocio apenas está empezando y todavía no quieres un plan mensual, puedes arrancar con un <a href="/diseno-de-piezas-publicitarias">paquete de piezas</a> y publicarlas tú mismo.</p>
 
           <h2 id="antes-de-contratar">Qué preguntar antes de contratar a un community manager</h2>

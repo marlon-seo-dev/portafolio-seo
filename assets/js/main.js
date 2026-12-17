@@ -2,8 +2,8 @@
    KAIROS — JS COMPARTIDO
    Mejora progresiva: todo el contenido funciona sin JavaScript. Aquí solo
    viven las interacciones: menú móvil, sombra de cabecera, aparición al
-   hacer scroll, palabra rotativa, contadores, barra de marcas, visor de certificados, pestañas de precios,
-   "Arma tu plan", formulario de asesoría, medición de clics a WhatsApp y
+   hacer scroll, barra de marcas, visor de certificados, pestañas de precios,
+   diagnóstico de 3 preguntas, formulario de asesoría, medición de clics a WhatsApp y
    la carga diferida de HubSpot. Sin librerías externas.
    ===================================================================== */
 
@@ -78,46 +78,6 @@ var SIN_MOVIMIENTO = window.matchMedia && window.matchMedia('(prefers-reduced-mo
     });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
   elementos.forEach(function (e) { observador.observe(e); });
-})();
-
-/* ============================= PALABRA ROTATIVA (hero) ============================= */
-(function () {
-  document.querySelectorAll('.rotador').forEach(function (rotador) {
-    var palabras = rotador.querySelectorAll('span');
-    if (!palabras.length) return;
-    var i = 0;
-    palabras[0].classList.add('activa');
-    if (SIN_MOVIMIENTO || palabras.length < 2) return;
-    setInterval(function () {
-      palabras[i].classList.remove('activa');
-      i = (i + 1) % palabras.length;
-      palabras[i].classList.add('activa');
-    }, 2400);
-  });
-})();
-
-/* ============================= CONTADORES =============================
-   <span data-contar="35000" data-prefijo="$">$35.000</span>: el texto final
-   ya está en el HTML (lo ven Google y quien no tiene JS); aquí solo se anima. */
-(function () {
-  var cifras = document.querySelectorAll('[data-contar]');
-  if (!cifras.length || SIN_MOVIMIENTO || !('IntersectionObserver' in window)) return;
-  var formato = new Intl.NumberFormat('es-CO');
-  var animar = function (el) {
-    var meta = +el.getAttribute('data-contar'), prefijo = el.getAttribute('data-prefijo') || '', sufijo = el.getAttribute('data-sufijo') || '';
-    var inicio = null, duracion = 1100;
-    var paso = function (t) {
-      if (!inicio) inicio = t;
-      var avance = Math.min(1, (t - inicio) / duracion), suave = 1 - Math.pow(1 - avance, 3);
-      el.textContent = prefijo + formato.format(Math.round(meta * suave)) + sufijo;
-      if (avance < 1) requestAnimationFrame(paso);
-    };
-    requestAnimationFrame(paso);
-  };
-  var obs = new IntersectionObserver(function (entradas) {
-    entradas.forEach(function (e) { if (e.isIntersecting) { animar(e.target); obs.unobserve(e.target); } });
-  }, { threshold: 0.6 });
-  cifras.forEach(function (c) { obs.observe(c); });
 })();
 
 /* ============================= BARRA DE MARCAS =============================
@@ -206,35 +166,51 @@ var SIN_MOVIMIENTO = window.matchMedia && window.matchMedia('(prefers-reduced-mo
   activar(desdeAncla || pestanas[0]);
 })();
 
-/* ============================= ARMA TU PLAN =============================
-   Suma lo que el visitante marca y arma el mensaje de WhatsApp. */
+/* ============================= DIAGNÓSTICO DE 3 PREGUNTAS =============================
+   Cuando se responden las tres preguntas, recomienda una ruta (un paquete o un canal),
+   resalta el paquete en la página y arma el mensaje de WhatsApp con las respuestas.
+   Sin JS el formulario no se muestra (CSS) y se ven los paquetes, que están debajo. */
 (function () {
-  var armador = document.getElementById('armador');
-  if (!armador) return;
-  var casillas = armador.querySelectorAll('input[type="checkbox"]');
-  var cifra = document.getElementById('armador-total');
-  var detalle = document.getElementById('armador-detalle');
-  var boton = document.getElementById('armador-whatsapp');
-  var formato = new Intl.NumberFormat('es-CO');
-  var actualizar = function () {
-    var unico = 0, mensual = 0, elegidos = [];
-    casillas.forEach(function (c) {
-      if (!c.checked) return;
-      var precio = +c.getAttribute('data-precio');
-      if (c.getAttribute('data-periodo') === 'mes') mensual += precio; else unico += precio;
-      elegidos.push(c.getAttribute('data-nombre'));
-    });
-    cifra.textContent = '$' + formato.format(unico + mensual);
-    detalle.textContent = elegidos.length
-      ? (unico ? '$' + formato.format(unico) + ' pago único' : '') + (unico && mensual ? ' + ' : '') + (mensual ? '$' + formato.format(mensual) + ' al mes' : '')
-      : 'Marca los servicios que te interesan.';
-    var mensaje = elegidos.length
-      ? 'Hola Kairos, armé mi plan en su sitio: ' + elegidos.join(', ') + '. Total aproximado: $' + formato.format(unico + mensual) + '. Quiero empezar.'
-      : 'Hola Kairos, quiero armar un plan de marketing para mi negocio.';
-    boton.href = WHATSAPP + '?text=' + encodeURIComponent(mensaje);
+  var formulario = document.getElementById('diagnostico');
+  var salida = document.getElementById('diagnostico-resultado');
+  if (!formulario || !salida) return;
+  var RUTAS = {
+    atraer: { nombre: 'Un canal para atraer + Ordena', destino: '/servicios', enlace: 'Ver los canales', porque: 'Te faltan clientes nuevos: empieza por el canal donde te buscan y recibe a cada cliente en un CRM desde el primer día.' },
+    ordena: { nombre: 'Paquete Ordena', destino: '#paquete-ordena', enlace: 'Ver qué incluye', porque: 'Primero, todos tus clientes en un CRM con su etapa de venta. Es la base para hacer seguimiento y medir.' },
+    conecta: { nombre: 'Paquete Conecta', destino: '#paquete-conecta', enlace: 'Ver qué incluye', porque: 'Varias personas o varios canales necesitan llegar al mismo lugar, con seguimiento en cada etapa y tus números en un tablero.' },
+    escala: { nombre: 'Paquete Escala', destino: '#paquete-escala', enlace: 'Ver qué incluye', porque: 'Ya tienes a tus clientes ordenados: ahora toca medir cada mes y traerlos de vuelta con campañas de recompra.' }
   };
-  casillas.forEach(function (c) { c.addEventListener('change', actualizar); });
-  actualizar();
+  function recomendar(r) {
+    if (r.dolor === 'nuevos') return 'atraer';
+    if (r.donde === 'crm') return r.dolor === 'seguimiento' && r.quien !== 'solo' ? 'conecta' : 'escala';
+    if (r.quien !== 'solo') return 'conecta';
+    if (r.dolor === 'recompra' || r.dolor === 'numeros') return r.donde === 'excel' ? 'conecta' : 'ordena';
+    return 'ordena';
+  }
+  function textoDe(nombre) {
+    var marcada = formulario.querySelector('input[name="' + nombre + '"]:checked');
+    return marcada ? marcada.parentNode.textContent.trim() : '';
+  }
+  formulario.addEventListener('submit', function (evento) { evento.preventDefault(); });
+  formulario.addEventListener('change', function () {
+    var r = { donde: '', dolor: '', quien: '' };
+    Object.keys(r).forEach(function (k) { var m = formulario.querySelector('input[name="' + k + '"]:checked'); r[k] = m ? m.value : ''; });
+    if (!r.donde || !r.dolor || !r.quien) return;
+    var clave = recomendar(r), ruta = RUTAS[clave];
+    var destino = ruta.destino.charAt(0) === '#' && !document.querySelector(ruta.destino) ? '/precios' + ruta.destino : ruta.destino;
+    var mensaje = 'Hola Kairos, hice el diagnóstico en su sitio. Mis clientes están: ' + textoDe('donde') + '. Me preocupa: ' + textoDe('dolor') +
+      '. Quién vende: ' + textoDe('quien') + '. Me recomendó: ' + ruta.nombre + '. Quiero cotizar.';
+    salida.innerHTML = '<p class="diagnostico__ruta">Tu ruta recomendada</p>' +
+      '<p class="diagnostico__recomendacion">' + escaparHTML(ruta.nombre) + '</p>' +
+      '<p class="diagnostico__porque">' + escaparHTML(ruta.porque) + '</p>' +
+      '<div class="botones"><a class="btn btn--claro" target="_blank" rel="noopener" href="' + WHATSAPP + '?text=' + encodeURIComponent(mensaje) + '">Cotizar esta ruta por WhatsApp</a>' +
+      '<a class="enlace-flecha" href="' + destino + '">' + escaparHTML(ruta.enlace) + '</a></div>';
+    document.querySelectorAll('.plan--recomendado').forEach(function (p) { p.classList.remove('plan--recomendado'); });
+    var paquete = ruta.destino.charAt(0) === '#' ? document.querySelector(ruta.destino) : null;
+    if (paquete) paquete.classList.add('plan--recomendado');
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: 'diagnostico_completado', ruta: clave, pagina: window.location.pathname });
+  });
 })();
 
 /* ============================= FORMULARIO DE ASESORÍA GRATUITA (solo asesoria-gratuita) =============================
