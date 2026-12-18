@@ -1191,9 +1191,9 @@ html:not(.js) .diagnostico{ display:none; }
 /* ---------- Carrusel del héroe: 3 imágenes con fundido cruzado y zoom lento ----------
    Sin JS (o con "reducir movimiento") se ve solo la primera imagen, fija. main.js agrega
    .carrusel--activo cuando la imagen 2 ya está descargada; el llenado del paso activo
-   (6 s) marca el ritmo: al terminar, pasa a la siguiente. */
+   (4 s) marca el ritmo: al terminar, pasa a la siguiente. */
 .carrusel{ position:absolute; inset:0; z-index:-2; overflow:hidden; background:var(--oscuro); }
-.carrusel__img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity 1.2s ease; will-change:opacity, transform; }
+.carrusel__img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .8s ease; will-change:opacity, transform; }
 .carrusel__img.activa{ opacity:1; }
 .carrusel__img--estrategia{ object-position:72% 40%; --mx:-1.5%; --my:-1%; }
 .carrusel__img--sistema{ object-position:55% 35%; --mx:1.5%; --my:-1%; }
@@ -1205,7 +1205,7 @@ html:not(.js) .diagnostico{ display:none; }
 }
 @keyframes acercar{ from{ transform:scale(1) translate(0,0); } to{ transform:scale(1.08) translate(var(--mx),var(--my)); } }
 @keyframes llenar{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
-.carrusel--activo .carrusel__img.activa{ animation:acercar 7.2s linear forwards; }
+.carrusel--activo .carrusel__img.activa{ animation:acercar 4.8s linear forwards; }
 .carrusel--activo .carrusel__img.saliendo{ transform:scale(1.08) translate(var(--mx),var(--my)); }
 .hero-foto.en-pausa .carrusel .carrusel__img,.hero-foto.en-pausa .carrusel-paso .carrusel-paso__barra span{ animation-play-state:paused; }
 
@@ -1219,7 +1219,7 @@ html:not(.js) .diagnostico{ display:none; }
 .carrusel-paso__barra span{ display:block; height:100%; background:#fff; transform:scaleX(0); transform-origin:left center; }
 .carrusel-paso.hecho .carrusel-paso__barra span{ transform:scaleX(1); }
 .carrusel-paso.actual{ color:#fff; }
-.carrusel-paso.actual .carrusel-paso__barra span{ animation:llenar 6s linear forwards; }
+.carrusel-paso.actual .carrusel-paso__barra span{ animation:llenar 4s linear forwards; }
 .carrusel-boton{ flex:none; display:grid; place-items:center; width:36px; height:36px; padding:0; border:1px solid rgba(255,255,255,.45); border-radius:50%; background:rgba(4,18,56,.35); color:#fff; cursor:pointer; }
 .carrusel-boton:hover{ border-color:#fff; background:rgba(4,18,56,.6); }
 .carrusel-boton:focus-visible{ outline-color:#fff; }
