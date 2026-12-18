@@ -400,3 +400,80 @@ document.addEventListener('click', function (evento) {
     if (!pendiente) { pendiente = true; window.requestAnimationFrame(mover); }
   }, { passive: true });
 })();
+
+/* ============================= CARRUSEL DEL HÉROE (inicio) =============================
+   3 imágenes: estrategia → sistema → relación. La 1 ya viene en el HTML (imagen principal);
+   la 2 y la 3 se descargan después del evento load y el carrusel arranca cuando la 2 está
+   lista. El llenado del paso activo (animación CSS de 6 s) marca el ritmo: al terminar,
+   pasa a la siguiente. Se pausa con su botón, con la pestaña oculta o con el héroe fuera de
+   pantalla. Con "reducir movimiento" no arranca: queda fija la primera imagen. */
+(function () {
+  var carrusel = document.querySelector('[data-carrusel]');
+  if (!carrusel || !window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var heroe = carrusel.closest('.hero-foto');
+  var imagenes = carrusel.querySelectorAll('.carrusel__img');
+  var control = heroe.querySelector('.carrusel-control');
+  var pasos = heroe.querySelectorAll('.carrusel-paso');
+  var boton = heroe.querySelector('.carrusel-boton');
+  if (imagenes.length < 2 || !control || !boton) return;
+  var actual = 0, pausaUsuario = false, oculta = false, fuera = false;
+
+  function cargar(img) {
+    return new Promise(function (listo) {
+      if (!img.getAttribute('data-src')) { listo(); return; }
+      img.addEventListener('load', function () { listo(); }, { once: true });
+      img.addEventListener('error', function () { listo(); }, { once: true });
+      img.srcset = img.getAttribute('data-srcset');
+      img.src = img.getAttribute('data-src');
+      img.removeAttribute('data-src'); img.removeAttribute('data-srcset');
+    });
+  }
+  function aplicarPausa() {
+    var pausa = pausaUsuario || oculta || fuera;
+    heroe.classList.toggle('en-pausa', pausa);
+    heroe.classList.toggle('en-pausa-usuario', pausaUsuario);
+    boton.setAttribute('aria-label', pausaUsuario ? 'Reanudar el carrusel' : 'Pausar el carrusel');
+  }
+  function marcarPasos() {
+    for (var i = 0; i < pasos.length; i++) {
+      pasos[i].classList.toggle('actual', i === actual);
+      pasos[i].classList.toggle('hecho', i < actual);
+      if (i === actual) pasos[i].setAttribute('aria-current', 'step'); else pasos[i].removeAttribute('aria-current');
+    }
+  }
+  function siguiente() {
+    var antes = imagenes[actual];
+    actual = (actual + 1) % imagenes.length;
+    var ahora = imagenes[actual];
+    for (var i = 0; i < imagenes.length; i++) imagenes[i].classList.remove('saliendo');
+    antes.classList.remove('activa'); antes.classList.add('saliendo');
+    ahora.classList.add('activa');
+    // reinicia el llenado del paso aunque sea el mismo nodo
+    var barra = pasos[actual] && pasos[actual].querySelector('.carrusel-paso__barra span');
+    if (barra) { barra.style.animation = 'none'; void barra.offsetWidth; barra.style.animation = ''; }
+    marcarPasos();
+  }
+  function arrancar() {
+    carrusel.classList.add('carrusel--activo');
+    heroe.classList.add('carrusel-visible');
+    control.hidden = false;
+    marcarPasos();
+    heroe.addEventListener('animationend', function (e) {
+      if (e.animationName === 'llenar') siguiente();
+    });
+    boton.addEventListener('click', function () { pausaUsuario = !pausaUsuario; aplicarPausa(); });
+    document.addEventListener('visibilitychange', function () { oculta = document.hidden; aplicarPausa(); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entradas) { fuera = !entradas[0].isIntersecting; aplicarPausa(); }).observe(heroe);
+    }
+    aplicarPausa();
+  }
+  function iniciar() {
+    cargar(imagenes[1]).then(function () {
+      arrancar();
+      for (var i = 2; i < imagenes.length; i++) cargar(imagenes[i]);
+    });
+  }
+  if (document.readyState === 'complete') iniciar();
+  else window.addEventListener('load', iniciar);
+})();

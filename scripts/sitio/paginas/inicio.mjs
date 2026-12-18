@@ -16,7 +16,7 @@ export const meta = {
   ogTitulo: 'Kairos — Tu marketing, ventas y números en un solo sistema',
   ogDescripcion: 'CRM, RevOps y marketing digital para emprendedores y pymes, alrededor de tu cliente.',
   textoWa: TEXTO_WA,
-  preload: precargaFoto('emprendedora-atiende-cliente', '100vw', true, true),
+  preload: precargaFoto('kairos-hero-estrategia', '100vw', true, true),
   graph: [
     ...entidad(),
     { '@type': 'WebPage', '@id': `${B}/#webpage`, url: `${B}/`, name: TITULO, description: DESC, isPartOf: { '@id': ID.web }, about: { '@id': ID.org }, primaryImageOfPage: `${B}/assets/images/kairos-og.jpg`, author: { '@id': ID.org }, datePublished: '2026-07-16', dateModified: HOY, inLanguage: 'es-CO' },
@@ -25,6 +25,15 @@ export const meta = {
   ],
 };
 
+// Héroe: 3 imágenes que cuentan el sistema (estrategia → sistema → relación). La 1 es la imagen
+// principal (LCP); la 2 y la 3 se descargan después del evento load (main.js). PIXEL: imagen vacía
+// válida mientras tanto. [id del archivo kairos-hero-<id>-<ancho>.webp, alt, nombre del paso]
+const PIXEL = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+const CARRUSEL = [
+  ['estrategia', 'Equipo de trabajo dibujando un embudo de ventas en una pared de vidrio durante una sesión de estrategia', 'Estrategia'],
+  ['sistema', 'Emprendedor organizando sus clientes en un tablero de CRM en una pantalla grande', 'Sistema'],
+  ['relacion', 'Emprendedora entregando con una sonrisa una compra a una clienta que vuelve a su tienda', 'Relación'],
+];
 // Para quién trabajamos: bloques a todo el ancho. tono: oscuro | rojo | gris | foto (foto con capa de color).
 const SECTORES = [
   ['Servicios profesionales', 'Cotizaciones con seguimiento hasta cerrar.', 'oscuro'],
@@ -41,7 +50,15 @@ const FOTO_DIRECTOR = null;
 export const cuerpo = `
   <!-- ============================= HERO: foto real a todo el ancho ============================= -->
   <section class="hero-foto" id="inicio" aria-labelledby="titulo-principal">
-    <img class="hero-foto__img" src="/assets/images/fotos/emprendedora-atiende-cliente-1200.webp" srcset="/assets/images/fotos/emprendedora-atiende-cliente-800.webp 800w, /assets/images/fotos/emprendedora-atiende-cliente-1200.webp 1200w, /assets/images/fotos/emprendedora-atiende-cliente-1600.webp 1600w, /assets/images/fotos/emprendedora-atiende-cliente-1920.webp 1920w" sizes="100vw" width="1920" height="1080" fetchpriority="high" alt="Emprendedora atendiendo con una sonrisa a una clienta en el mostrador de su negocio">
+    <div class="carrusel" data-carrusel>
+      ${CARRUSEL.map(([id, alt], i) => {
+        const set = [800, 1200, 1600, 1920].map((w) => `/assets/images/fotos/kairos-hero-${id}-${w}.webp ${w}w`).join(', ');
+        const src = `/assets/images/fotos/kairos-hero-${id}-1200.webp`;
+        return i === 0
+          ? `<img class="carrusel__img carrusel__img--${id} activa" src="${src}" srcset="${set}" sizes="100vw" width="1920" height="1080" fetchpriority="high" alt="${alt}">`
+          : `<img class="carrusel__img carrusel__img--${id}" src="${PIXEL}" data-src="${src}" data-srcset="${set}" sizes="100vw" width="1920" height="1080" decoding="async" alt="${alt}">`;
+      }).join('\n      ')}
+    </div>
     <div class="contenedor hero-foto__contenido">
       <p class="etiqueta">RevOps para emprendedores y pymes</p>
       <h1 id="titulo-principal">Tu marketing, ventas y números <em>en ${resaltado('un solo sistema')}</em></h1>
@@ -55,6 +72,12 @@ export const cuerpo = `
         <li>${icono('reloj')}Diagnóstico gratis en menos de 24 h hábiles</li>
         <li>${icono('ubicacion')}Atención directa desde Bogotá</li>
       </ul>
+    </div>
+    <div class="carrusel-control contenedor" hidden>
+      <ol class="carrusel-pasos" aria-label="El sistema Kairos en tres pasos">
+        ${CARRUSEL.map(([, , nombre], i) => `<li class="carrusel-paso"><span class="carrusel-paso__barra"><span></span></span><span class="carrusel-paso__nombre"><b>0${i + 1}</b> ${nombre}</span></li>`).join('')}
+      </ol>
+      <button type="button" class="carrusel-boton" aria-label="Pausar el carrusel"><span class="carrusel-boton__icono" aria-hidden="true"></span></button>
     </div>
     <a class="hero-foto__bajar" href="#vitrina" aria-label="Bajar a la siguiente sección"><span aria-hidden="true"></span></a>
   </section>

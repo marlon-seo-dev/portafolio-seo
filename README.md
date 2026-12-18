@@ -100,6 +100,7 @@ En Git Bash, las rutas que empiezan con `/` se dañan: escribe `MSYS_NO_PATHCONV
 | Mockup del embudo de ventas del héroe (inicio y /revops; texto de ejemplo con `aria-hidden`) | `mockupProducto()` y `MOCKUP_COLUMNAS` en `comun.mjs` |
 | Íconos de trazo (24 px, grosor 1.75) | `TRAZOS` e `icono(nombre)` en `comun.mjs` |
 | Palabra gigante de fondo de cada héroe | `palabraFondo('TEXTO')` en el héroe de cada página; en los canales, el campo `palabra` |
+| Carrusel de fotos del héroe del inicio (3 imágenes, textos alternativos y nombres del indicador) | `CARRUSEL` en `paginas/inicio.mjs`; movimiento y pausas en `assets/js/main.js` (bloque CARRUSEL DEL HÉROE); encuadre por imagen en `style.css` (`.carrusel__img--…`). Si cambias las fotos, actualiza también su lista en `generar.mjs` (sitemap de imágenes) |
 | Subrayado a mano del titular | automático en el `<em>` del H1 (`resaltarH1` en `comun.mjs`); a mano con `resaltado('texto')` |
 | Barra roja de anuncio | `cabecera()` en `comun.mjs`; se cierra con `main.js` (preferencia en `localStorage`) |
 | Bloques de "Para quién trabajamos" | `SECTORES` en `paginas/inicio.mjs` |
