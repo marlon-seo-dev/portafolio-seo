@@ -8,7 +8,7 @@
 > páginas web, posicionamiento SEO y AEO/GEO. La dirige Marlon Herrera.
 > Mensaje: "La IA automatiza. La relación con tu cliente la diseñamos contigo."
 
-Última actualización: 2026-12-17
+Última actualización: 2026-12-22
 
 ## Datos de la entidad
 
@@ -79,6 +79,7 @@
 - [Páginas web económicas](https://portafolio-seo.pages.dev/paginas-web-economicas)
 - [Posicionamiento SEO](https://portafolio-seo.pages.dev/posicionamiento-seo)
 - [AEO y GEO](https://portafolio-seo.pages.dev/aeo-geo): qué son, en qué se diferencian del SEO y qué incluye el servicio.
+- [Trabajos](https://portafolio-seo.pages.dev/trabajos): página web, SEO local y kit de logo de Arepa Mía (https://arepamiabogota.com/), y página web con catálogo de London Urus.
 - [Nosotros](https://portafolio-seo.pages.dev/nosotros): quiénes son Kairos y su director, Marlon Herrera, y sus certificaciones.
 - [Diagnóstico gratis](https://portafolio-seo.pages.dev/asesoria-gratuita)
 

@@ -25,12 +25,18 @@ export const meta = {
 
 export const cuerpo = `${migasHtml([['Inicio', '/'], ['Guías', RUTA]])}
 
-  <section class="hero-interno hero-oscuro" id="inicio" aria-labelledby="titulo-principal">
+  <section class="hero-split hero-oscuro" id="inicio" aria-labelledby="titulo-principal">
     ${palabraFondo('GUÍAS')}
-    <div class="contenedor">
+    <div class="contenedor hero-split__grid">
+      <div>
       <p class="etiqueta">Guías gratuitas</p>
-      <h1 class="titulo-xl hero-interno__titulo-ancho" id="titulo-principal">Guías de marketing digital <em>para emprendedores</em></h1>
+      <h1 id="titulo-principal">Guías de marketing digital <em>para emprendedores</em></h1>
       <p class="entradilla">Cuánto cuesta el marketing digital, cómo hacer un plan y cómo aparecer en Google Maps y ChatGPT.</p>
+      </div>
+      <figure class="hero-split__foto">
+        ${foto('emprendedor-trabajando-laptop', 'Emprendedor leyendo una guía de marketing digital en su laptop', { prioridad: true, sizes: '(min-width: 1024px) 52vw, calc(100vw - 32px)' })}
+        <figcaption class="hero-split__sello"><strong>6 guías</strong>gratis y sin registro</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -39,7 +45,7 @@ export const cuerpo = `${migasHtml([['Inicio', '/'], ['Guías', RUTA]])}
       <h2 class="solo-lectores" id="titulo-guias">Todas las guías</h2>
       <ul class="guias-grid">
         ${GUIAS.map(([r, img, tipo, t, d], i) => `<li class="guia-tarjeta revelar" data-retraso="${i}">
-          <div class="guia-tarjeta__imagen">${foto(img, t, { prioridad: i < 2, sizes: '(min-width: 1100px) 290px, (min-width: 640px) 50vw, calc(100vw - 32px)' })}</div>
+          <div class="guia-tarjeta__imagen">${foto(img, t, { sizes: '(min-width: 1100px) 395px, (min-width: 640px) 50vw, calc(100vw - 32px)' })}</div>
           <span class="guia-tarjeta__tipo">${tipo}</span>
           <h3><a href="${r}">${t}</a></h3>
           <p>${d}</p>

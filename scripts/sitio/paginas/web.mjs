@@ -1,9 +1,19 @@
 import { paginaServicio } from '../plantilla-servicio.mjs';
-import { pesos, desde, PLANES } from '../comun.mjs';
+import { pesos, desde, PLANES, TRABAJOS, trabajosHtml } from '../comun.mjs';
 
 const P = PLANES.web.planes;
 
 const extra = `
+  <section class="seccion seccion--oscura" id="ejemplos" aria-labelledby="titulo-ejemplos">
+    <div class="contenedor">
+      <div class="encabezado-seccion revelar">
+        <p class="etiqueta">Ejemplos reales</p>
+        <h2 class="titulo-l" id="titulo-ejemplos">Páginas web <em>que ya hicimos</em></h2>
+      </div>
+      ${trabajosHtml(TRABAJOS.slice(0, 2))}
+      <div class="enlaces-seccion"><a class="enlace-flecha" href="/trabajos">Ver los trabajos por dentro</a></div>
+    </div>
+  </section>
   <section class="seccion" id="comparacion" aria-labelledby="titulo-comparacion">
     <div class="contenedor">
       <div class="encabezado-seccion revelar">

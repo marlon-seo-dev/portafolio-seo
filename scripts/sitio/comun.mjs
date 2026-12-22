@@ -4,7 +4,7 @@
 // fotos responsivas y plantillas de guías. Lo usa scripts/sitio/generar.mjs.
 // =====================================================================
 export const B = 'https://portafolio-seo.pages.dev';
-export const HOY = '2026-12-17';
+export const HOY = '2026-12-22';
 export const WA = 'https://wa.me/573213457681';
 export const wa = (texto) => `${WA}?text=${encodeURIComponent(texto)}`;
 export const pesos = (n) => '$' + new Intl.NumberFormat('es-CO').format(n);
@@ -49,7 +49,7 @@ export function entidad() {
       jobTitle: 'Director de Kairos · CRM, marketing digital, SEO y AEO',
       description: 'Marlon Herrera dirige Kairos, agencia de Bogotá que conecta el marketing, las ventas y los números de emprendedores y pymes. Implementa HubSpot CRM con embudo de ventas y seguimiento de clientes, diseña piezas publicitarias, programa páginas web y ejecuta SEO on-page, SEO técnico y AEO, empezando por el sitio de Kairos.',
       url: `${B}/nosotros`,
-      image: `${B}/assets/images/marlon-herrera-crecimiento-digital-1600.webp`,
+      image: `${B}/assets/images/marlon-herrera-retrato-320.webp`,
       address: DIRECCION,
       knowsLanguage: 'es',
       worksFor: { '@id': ID.org },
@@ -215,7 +215,7 @@ const TRAZOS = {
   convertir: '<path d="M4 5h16l-6.2 7.2V18l-3.6 2v-7.8z"/>',
   seguimiento: '<path d="M6 9a6 6 0 1 1 12 0c0 6.5 2.5 8 2.5 8h-17S6 15.5 6 9"/><path d="M10.2 20.5a2 2 0 0 0 3.6 0"/>',
   fidelizar: '<path d="M17 3l3 3-3 3"/><path d="M4 12v-1.5A4.5 4.5 0 0 1 8.5 6H20"/><path d="M7 21l-3-3 3-3"/><path d="M20 12v1.5a4.5 4.5 0 0 1-4.5 4.5H4"/>',
-  medir: '<path d="M4 20h16"/><path d="M7.5 16.5v-4M12 16.5V8M16.5 16.5v-6"/>',
+  medir: '<path d="M4 20h16"/><path d="M7.5 16.5v-4"/><path d="M12 16.5V8"/><path d="M16.5 16.5v-6"/>',
   si: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
   no: '<path d="M7 7l10 10M17 7 7 17"/>',
   chat: '<path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.5z"/>',
@@ -231,6 +231,9 @@ const TRAZOS = {
   ia: '<path d="M12 3.5 13.8 9l5.7 1.5-5.7 1.6L12 17.5l-1.8-5.4-5.7-1.6L10.2 9z"/><path d="M18.5 16.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/>',
 };
 export const icono = (nombre, clase = 'icono') => `<svg class="${clase}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${TRAZOS[nombre]}</svg>`;
+// Ícono vivo: el trazo se dibuja al aparecer, el aro gira y cada ícono tiene su propio gesto
+// (la campana suena, las barras crecen...). Todo es CSS y se detiene con "reducir movimiento".
+export const iconoVivo = (nombre, clase = '') => `<span class="anillo anillo--${nombre}${clase ? ' ' + clase : ''}" aria-hidden="true"><svg class="anillo__aro" viewBox="0 0 88 88" fill="none" stroke="currentColor" focusable="false"><circle class="anillo__puntos" cx="44" cy="44" r="41" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="0 9.2"/><path class="anillo__arco" d="M44 3a41 41 0 0 1 41 41" stroke-width="3" stroke-linecap="round"/></svg>${icono(nombre)}</span>`;
 // Resaltado de la palabra clave: un trazo rojo dibujado a mano debajo (decorativo).
 export const resaltado = (texto) => `<span class="resaltado">${texto}<svg class="resaltado__trazo" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" vector-effect="non-scaling-stroke" d="M4 16c38-8 92-11 150-9s100 6 142 1"/></svg></span>`;
 // Palabra gigante de fondo del héroe (solo contorno, decorativa). factor: desplazamiento al hacer scroll.
@@ -248,48 +251,27 @@ export const ETAPAS = [
   ['fidelizar', 'Fidelizar', 'Campañas de recompra para quien ya compró.', '/implementacion-crm#paquetes'],
   ['medir', 'Medir', 'Ventas y recompra en un tablero claro.', '/revops#metricas'],
 ];
-export const etapasHtml = () => `<ol class="pasos-sistema" aria-label="Las cinco etapas del sistema">
-        ${ETAPAS.map(([id, nombre, frase, ruta], i) => `<li class="pasos-sistema__paso revelar" data-retraso="${Math.min(i, 3)}">
-          <span class="pasos-sistema__icono">${icono(id)}</span>
-          <span class="pasos-sistema__num">0${i + 1}</span>
-          <h3><a href="${ruta}">${nombre}</a></h3>
-          <p>${frase}</p>
+// Foto de cada etapa: [archivo, alt]. Las "kairos-*" se crearon con Gemini (ver marketing/creditos-imagenes.md).
+const FOTOS_ETAPA = {
+  atraer: ['emprendedora-marketing-digital', 'Emprendedora revisando en su celular los mensajes que llegan de sus redes'],
+  convertir: ['emprendedor-celular-ventas', 'Vendedor respondiendo el mensaje de un cliente en su celular'],
+  seguimiento: ['kairos-seguimiento', 'Dueño de un taller de bicicletas escribiéndole a un cliente desde su celular'],
+  fidelizar: ['sector-cafeteria-comida', 'Cliente que vuelve a pagar en la caja de una cafetería de barrio'],
+  medir: ['precios-marketing-digital-presupuesto', 'Persona haciendo las cuentas de su negocio con una calculadora'],
+};
+// Recorrido: cinco paneles con foto. En computador se abre uno a la vez (main.js los recorre
+// solos hasta que la persona interactúa); en celular se deslizan. Sin JS se ven todos abiertos.
+export const etapasHtml = () => `<ol class="recorrido" data-recorrido aria-label="Las cinco etapas del sistema">
+        ${ETAPAS.map(([id, nombre, frase, ruta], i) => `<li class="etapa${i === 0 ? ' activa' : ''}">
+          ${foto(...FOTOS_ETAPA[id], { sizes: '(min-width: 900px) 620px, 80vw' })}
+          <span class="etapa__num" aria-hidden="true">0${i + 1}</span>
+          <div class="etapa__texto">
+            ${iconoVivo(id)}
+            <h3><a href="${ruta}">${nombre}</a></h3>
+            <p>${frase}</p>
+          </div>
         </li>`).join('\n        ')}
       </ol>`;
-
-// Mockup del producto (HTML + CSS): un embudo tipo kanban, un recordatorio y una métrica.
-// Todo su texto es de EJEMPLO de la interfaz: va con aria-hidden y el contenedor lleva
-// una descripción. Se anima una sola vez al cargar (nada en bucle; respeta "reducir movimiento").
-const MOCKUP_COLUMNAS = [
-  ['Nuevo', 4, [['AP', 'marino', 'Andrés P.', 'Torta de cumpleaños', 'Instagram', 'neutra']]],
-  ['En seguimiento', 3, [['MR', 'rojo', 'Marta R.', '20 cupcakes', 'Escribir hoy', 'roja'], ['JC', 'gris', 'Julián C.', 'Ancheta', 'Cotización', 'neutra']]],
-  ['Cliente', 6, [['LG', 'verde', 'Laura G.', 'Kit de regalo', 'Volvió a comprar', 'verde']]],
-];
-export const mockupProducto = () => `<div class="mockup" role="img" aria-label="Ejemplo de la interfaz del sistema: un embudo de ventas con clientes por etapa, un recordatorio de WhatsApp y una métrica de clientes que volvieron">
-          <div class="mockup__ventana" aria-hidden="true">
-            <div class="mockup__barra"><i></i><i></i><i></i><span>Embudo de ventas</span></div>
-            <div class="mockup__kanban">
-              ${MOCKUP_COLUMNAS.map(([titulo, total, tarjetas]) => `<div class="mockup__col">
-                <p class="mockup__col-titulo">${titulo}<b>${total}</b></p>
-                ${tarjetas.map(([ini, color, nombre, producto, etiqueta, tono]) => `<div class="mockup__tarjeta">
-                  <span class="mockup__cliente"><span class="mockup__avatar mockup__avatar--${color}">${ini}</span>${nombre}</span>
-                  <span class="mockup__producto">${producto}</span>
-                  <span class="mockup__etiqueta mockup__etiqueta--${tono}">${etiqueta}</span>
-                </div>`).join('')}
-                <span class="mockup__vacia"></span>
-              </div>`).join('')}
-            </div>
-          </div>
-          <div class="mockup__aviso" aria-hidden="true">
-            <span class="mockup__aviso-icono"><svg viewBox="0 0 32 32" fill="currentColor"><path d="${WA_TRAZO}"/></svg></span>
-            <span><b>Recordatorio</b>Escribirle a Marta hoy</span>
-          </div>
-          <div class="mockup__metrica" aria-hidden="true">
-            <span class="mockup__metrica-titulo">Clientes que volvieron este mes</span>
-            <span class="mockup__metrica-fila"><b>12</b><svg viewBox="0 0 84 32" class="mockup__barras">${[10, 14, 12, 19, 17, 26].map((h, i) => `<rect x="${i * 14}" y="${32 - h}" width="9" height="${h}" rx="2"${i === 5 ? ' class="actual"' : ''}/>`).join('')}</svg></span>
-          </div>
-        </div>
-        <p class="mockup__nota">Interfaz de ejemplo: nombres y cifras ilustrativos.</p>`;
 
 // ============================= ANTES / DESPUÉS =============================
 // filas: [[antes, después], ...]; titulos: [columna izquierda, columna derecha]
@@ -304,6 +286,17 @@ export const antesDespues = (filas, titulos = ['Antes', 'Con el sistema'], neutr
           <ul>${filas.map(([, d]) => `<li>${icono('si')}${d}</li>`).join('')}</ul>
         </div>
       </div>`;
+
+// Comparador: la misma escena antes y después, con un control deslizante (input range: funciona con
+// teclado y lectores de pantalla). antes / despues: [archivo, alt, etiqueta].
+export const comparador = (antes, despues) => `<div class="comparador" data-comparador>
+          <div class="comparador__capa">${foto(despues[0], despues[1], { sizes: '(min-width: 1024px) 760px, 100vw' })}</div>
+          <div class="comparador__capa comparador__capa--antes">${foto(antes[0], antes[1], { sizes: '(min-width: 1024px) 760px, 100vw' })}</div>
+          <span class="comparador__rotulo comparador__rotulo--antes" aria-hidden="true">${antes[2]}</span>
+          <span class="comparador__rotulo comparador__rotulo--despues" aria-hidden="true">${despues[2]}</span>
+          <span class="comparador__linea" aria-hidden="true"><span></span></span>
+          <input class="comparador__control" type="range" min="0" max="100" value="50" aria-label="Compara el negocio antes y después: mueve el control">
+        </div>`;
 
 // ============================= DIAGNÓSTICO DE 3 PREGUNTAS =============================
 // Sin JS no se muestra (se ven los paquetes, que están justo debajo). Con JS, main.js
@@ -521,11 +514,12 @@ export const bandaCredenciales = ({ titulo, texto, orden }) => `
   </section>`;
 
 // ============================= NAVEGACIÓN, CABECERA Y PIE =============================
-// Menú alrededor del sistema: máximo 6 enlaces + el botón de WhatsApp.
+// Menú alrededor del sistema: máximo 7 enlaces + el botón de WhatsApp.
 const NAV = [
   ['/revops', 'Cómo funciona'],
   ['/implementacion-crm', 'CRM'],
   ['/servicios', 'Canales'],
+  ['/trabajos', 'Trabajos'],
   ['/precios', 'Precios'],
   ['/guias/', 'Guías'],
   ['/nosotros', 'Nosotros'],
@@ -602,6 +596,7 @@ export function pie(activa = '') {
           ${enlace('/guias/como-aparecer-en-google-maps', 'Aparecer en Google Maps')}
           ${enlace('/guias/como-aparecer-en-chatgpt', 'Aparecer en ChatGPT')}
           ${enlace('/guias/cuanto-cuesta-una-pagina-web-en-colombia', 'Cuánto cuesta una página web')}
+          ${enlace('/trabajos', 'Trabajos')}
           ${enlace('/nosotros', 'Sobre Kairos')}
         </ul>
       </nav>
@@ -779,7 +774,7 @@ export function grafoServicio({ ruta, titulo, descripcion, nombreServicio, tipoS
 
 // ============================= GUÍAS =============================
 export const cajaAutor = `<aside class="autor" aria-label="Sobre el autor">
-          <div class="autor__foto"><img src="/assets/images/marlon-herrera-crecimiento-digital-800.webp" width="96" height="96" loading="lazy" decoding="async" alt="Marlon Herrera, director de Kairos"></div>
+          <div class="autor__foto"><img src="/assets/images/marlon-herrera-retrato-320.webp" width="96" height="96" loading="lazy" decoding="async" alt="Marlon Herrera, director de Kairos"></div>
           <div>
             <p class="autor__nombre">Marlon Herrera</p>
             <p class="autor__rol">Director de Kairos · CRM, marketing digital, SEO y AEO</p>
@@ -829,6 +824,7 @@ export function guiaCuerpo(g) {
           <span>${g.lectura} min de lectura</span>
         </p>
       </header>
+      <figure class="articulo__portada">${foto(g.imagen, g.imagenAlt, { prioridad: true, sizes: '(min-width: 1024px) 52vw, calc(100vw - 32px)' })}</figure>
     </div>
     </div>
     <div class="contenedor">
@@ -844,7 +840,6 @@ ${toc}
         </nav>
 
         <div class="prosa">
-          <figure class="articulo__foto">${foto(g.imagen, g.imagenAlt, { prioridad: true, sizes: '(min-width: 1024px) 760px, calc(100vw - 32px)' })}</figure>
           <div class="respuesta">
             <p class="respuesta__titulo">Respuesta corta</p>
             ${g.respuesta}
@@ -862,7 +857,7 @@ ${faqHtml('faq-guia', g.faq)}
   </article>
 
   <section class="cta-final" id="contacto" aria-labelledby="titulo-contacto">
-    <span class="cta-final__palabra" aria-hidden="true">HABLEMOS</span>
+    ${fotoCta()}
     <div class="contenedor">
       <p class="etiqueta">Kairos · Marketing, ventas y números</p>
       <h2 class="titulo-l" id="titulo-contacto">${g.ctaTitulo}</h2>
@@ -877,10 +872,12 @@ ${faqHtml('faq-guia', g.faq)}
 `;
 }
 
-// Bloque CTA final reutilizable.
-export const ctaFinal = ({ etiqueta, titulo, texto, textoWa, segundo = ['/precios', 'Ver planes y precios'] }) => `
+// Bloque CTA final reutilizable. imagen: [archivo, alt] de la foto que acompaña el bloque rojo.
+const FOTO_CTA = ['kairos-asesoria', 'Emprendedora explicando su negocio a un asesor en una cafetería'];
+export const fotoCta = (imagen = FOTO_CTA) => `<div class="cta-final__foto">${foto(imagen[0], imagen[1], { sizes: '(min-width: 1024px) 50vw, 100vw' })}</div>`;
+export const ctaFinal = ({ etiqueta, titulo, texto, textoWa, segundo = ['/precios', 'Ver planes y precios'], imagen }) => `
   <section class="cta-final" id="contacto" aria-labelledby="titulo-contacto">
-    <span class="cta-final__palabra" aria-hidden="true">HABLEMOS</span>
+    ${fotoCta(imagen)}
     <div class="contenedor">
       <p class="etiqueta">${etiqueta}</p>
       <h2 class="titulo-l" id="titulo-contacto">${titulo}</h2>
@@ -891,3 +888,41 @@ export const ctaFinal = ({ etiqueta, titulo, texto, textoWa, segundo = ['/precio
       </div>
     </div>
   </section>`;
+
+// Firma del director: retrato pequeño + nombre y cargo (nunca como foto grande)
+export const firmaDirector = () => `<div class="firma">
+          <img src="/assets/images/marlon-herrera-retrato-160.webp" srcset="/assets/images/marlon-herrera-retrato-160.webp 160w, /assets/images/marlon-herrera-retrato-320.webp 320w" sizes="76px" width="160" height="160" loading="lazy" decoding="async" alt="Retrato de Marlon Herrera, director de Kairos">
+          <p><strong>Marlon Herrera</strong>Director de Kairos</p>
+        </div>`;
+
+// ============================= TRABAJOS =============================
+// Trabajos reales de Kairos. Solo se describe lo que se puede ver en cada pieza:
+// sin cifras de resultados. "url" únicamente si el sitio está publicado.
+export const TRABAJOS = [
+  {
+    id: 'arepa-mia', cliente: 'Arepa Mía', tipo: 'Página web, SEO local y kit de logo',
+    negocio: 'Arepas, cachapas, empanadas y tequeños en Usaquén, Bogotá.',
+    titulo: 'Una carta que se antoja <em>y se pide por WhatsApp</em>',
+    hicimos: ['Página web con toda la carta y los precios a la vista', '"Arma tu arepa": el cliente elige ingredientes, ve cómo queda y la pide', 'Pedidos por WhatsApp desde cada plato', 'SEO local para Usaquén, con preguntas frecuentes y datos estructurados', 'Kit de logo: 22 archivos con la medida de cada red'],
+    fotos: [['trabajo-arepa-mia', 'Portada de la página web de Arepa Mía, con su plato de la casa y el botón de pedido por WhatsApp'], ['trabajo-arepa-mia-carta', 'Carta de Arepa Mía por categorías, con foto y precio'], ['trabajo-arepa-mia-arma-tu-arepa', 'Herramienta Arma tu arepa: vista previa y lista de ingredientes para elegir']],
+    url: 'https://arepamiabogota.com/', urlTexto: 'Visitar arepamiabogota.com',
+    canal: ['/paginas-web-economicas', 'Páginas web'],
+  },
+  {
+    id: 'london-urus', cliente: 'London Urus', tipo: 'Página web y catálogo',
+    negocio: 'Relojes para hombre, mujer y pareja, y perfumes a la medida.',
+    titulo: 'Un catálogo con carácter: <em>fuego y hielo</em>',
+    hicimos: ['Página web a la medida, con la mascota de la marca como protagonista', 'Catálogo por categoría, con el precio de cada reloj publicado', 'Botón de pedido por WhatsApp en cada producto', 'Tabla para decidir qué reloj comprar y preguntas frecuentes'],
+    fotos: [['trabajo-london-urus', 'Portada de la página web de London Urus: relojes con fuego y hielo'], ['trabajo-london-urus-elige-tu-lado', 'Sección Elige tu lado, con la mascota de London Urus entre fuego y hielo'], ['trabajo-london-urus-catalogo', 'Catálogo de relojes de London Urus con precio y botón de pedido']],
+    canal: ['/paginas-web-economicas', 'Páginas web'],
+  },
+];
+
+// Mosaico de trabajos: el primero grande y los demás apilados a su lado.
+export const trabajosHtml = (lista = TRABAJOS) => `<ul class="trabajos trabajos--${lista.length}">
+        ${lista.map((t, i) => `<li class="trabajo revelar" data-retraso="${i}">
+          <div class="trabajo__foto">${foto(t.fotos[0][0], t.fotos[0][1], { sizes: i === 0 ? '(min-width: 900px) 760px, calc(100vw - 32px)' : '(min-width: 900px) 460px, calc(100vw - 32px)' })}</div>
+          <h3><a href="/trabajos#${t.id}">${t.cliente}</a></h3>
+          <p>${t.tipo}</p>
+        </li>`).join('\n        ')}
+      </ul>`;

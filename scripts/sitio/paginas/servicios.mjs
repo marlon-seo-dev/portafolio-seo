@@ -1,4 +1,4 @@
-import { palabraFondo, B, HOY, ID, entidad, migas, migasHtml, faqLd, faqHtml, foto, precargaFoto, pesos, desde, PLANES, OG_MARCA, ctaFinal, wa } from '../comun.mjs';
+import { iconoVivo, palabraFondo, B, HOY, ID, entidad, migas, migasHtml, faqLd, faqHtml, foto, precargaFoto, pesos, desde, PLANES, OG_MARCA, ctaFinal, wa } from '../comun.mjs';
 
 const RUTA = '/servicios';
 const TITULO = 'Servicios de Marketing Digital para Emprendedores | Kairos';
@@ -23,7 +23,7 @@ const FAQ = [
 
 export const meta = {
   ruta: RUTA, titulo: TITULO, descripcion: DESC, ...OG_MARCA, textoWa: TEXTO_WA,
-  preload: precargaFoto('estrategia-marketing-reunion', '(min-width: 1024px) 560px, calc(100vw - 32px)'),
+  preload: precargaFoto('kairos-marketing', '(min-width: 1024px) 52vw, calc(100vw - 32px)'),
   graph: [
     ...entidad(),
     { '@type': 'CollectionPage', '@id': `${B}${RUTA}#webpage`, url: `${B}${RUTA}`, name: TITULO, description: DESC, isPartOf: { '@id': ID.web }, about: { '@id': ID.org }, breadcrumb: { '@id': `${B}${RUTA}#migas` }, mainEntity: { '@type': 'ItemList', itemListElement: [['Implementación de CRM', '/implementacion-crm'], ...CANALES.map(([, t, , r]) => [t, r])].map(([t, r], i) => ({ '@type': 'ListItem', position: i + 1, name: t, url: `${B}${r}` })) }, dateModified: HOY, inLanguage: 'es-CO' },
@@ -47,7 +47,7 @@ export const cuerpo = `${migasHtml([['Inicio', '/'], ['Canales', RUTA]])}
         <p class="hero-split__enlace"><a class="enlace-flecha" href="${wa(TEXTO_WA)}" target="_blank" rel="noopener">Pregúntanos por WhatsApp</a></p>
       </div>
       <figure class="hero-split__foto">
-        ${foto('estrategia-marketing-reunion', 'Reunión de estrategia para elegir los canales de marketing digital de un negocio', { prioridad: true, sizes: '(min-width: 1024px) 560px, calc(100vw - 32px)' })}
+        ${foto('kairos-marketing', 'Artesano fotografiando un bolso de cuero con su celular para publicarlo en redes', { prioridad: true, sizes: '(min-width: 1024px) 52vw, calc(100vw - 32px)' })}
         <figcaption class="hero-split__sello"><strong>5 canales + CRM</strong>con precio publicado</figcaption>
       </figure>
     </div>
@@ -60,9 +60,9 @@ export const cuerpo = `${migasHtml([['Inicio', '/'], ['Canales', RUTA]])}
         <h2 class="titulo-l" id="titulo-sistema">Los canales atraen. <em>El CRM convierte.</em></h2>
       </div>
       <ol class="rejilla rejilla--3 revelar">
-        <li class="tarjeta"><span class="tarjeta__num" aria-hidden="true">01</span><h3 class="titulo-m">Atraer</h3><p>Estos canales traen clientes nuevos.</p></li>
-        <li class="tarjeta"><span class="tarjeta__num" aria-hidden="true">02</span><h3 class="titulo-m"><a href="/implementacion-crm">Convertir y hacer seguimiento</a></h3><p>El CRM recibe a cada cliente y te recuerda escribirle.</p></li>
-        <li class="tarjeta"><span class="tarjeta__num" aria-hidden="true">03</span><h3 class="titulo-m"><a href="/revops">Fidelizar y medir</a></h3><p>Recompra y números claros cada mes.</p></li>
+        <li class="tarjeta">${iconoVivo('atraer')}<h3 class="titulo-m">Atraer</h3><p>Estos canales traen clientes nuevos.</p></li>
+        <li class="tarjeta">${iconoVivo('seguimiento')}<h3 class="titulo-m"><a href="/implementacion-crm">Convertir y hacer seguimiento</a></h3><p>El CRM recibe a cada cliente y te recuerda escribirle.</p></li>
+        <li class="tarjeta">${iconoVivo('fidelizar')}<h3 class="titulo-m"><a href="/revops">Fidelizar y medir</a></h3><p>Recompra y números claros cada mes.</p></li>
       </ol>
     </div>
   </section>

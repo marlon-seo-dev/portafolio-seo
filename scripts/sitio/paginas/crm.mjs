@@ -1,4 +1,4 @@
-import { icono, palabraFondo, grafoServicio, migasHtml, foto, faqHtml, ctaFinal, OG_MARCA, wa, antesDespues, paquetesHtml } from '../comun.mjs';
+import { iconoVivo, precargaFoto, palabraFondo, grafoServicio, migasHtml, foto, faqHtml, ctaFinal, OG_MARCA, wa, antesDespues, paquetesHtml } from '../comun.mjs';
 
 const RUTA = '/implementacion-crm';
 const TITULO = 'Implementación de CRM para Pymes en Colombia | Kairos';
@@ -18,6 +18,7 @@ export const meta = {
   ruta: RUTA, titulo: TITULO, descripcion: DESC, ...OG_MARCA,
   ogImagen: `/assets/images/fotos/${FOTO[0]}-1200.webp`, ogAlt: FOTO[1], ogAncho: 1200, ogAlto: 800,
   textoWa: TEXTO_WA,
+  preload: precargaFoto('kairos-con-sistema', '(min-width: 1024px) 52vw, calc(100vw - 32px)'),
   graph: grafoServicio({
     ruta: RUTA, titulo: TITULO, descripcion: DESC, miga: 'Implementación de CRM', padre: null, imagen: FOTO[0], faq: FAQ, publicada: '2026-12-17',
     nombreServicio: 'Implementación y manejo de CRM para emprendedores y pymes',
@@ -43,13 +44,6 @@ const CANALES = [
   ['/diseno-de-piezas-publicitarias', 'Piezas publicitarias'],
 ];
 
-// Tablero de ejemplo: solo nombres de etapa y etiquetas, sin clientes ni cifras.
-const TABLERO = [
-  ['Nuevo contacto', ['WhatsApp', 'Instagram']],
-  ['En conversación', ['Tarea: escribir hoy', 'Página web']],
-  ['Cotización enviada', ['Recordatorio: mañana']],
-  ['Cliente', ['Recompra']],
-];
 
 export const cuerpo = `${migasHtml([['Inicio', '/'], ['Implementación de CRM', RUTA]])}
 
@@ -66,10 +60,8 @@ export const cuerpo = `${migasHtml([['Inicio', '/'], ['Implementación de CRM', 
         <p class="hero-split__enlace"><a class="enlace-flecha" href="#paquetes">Ver paquetes</a></p>
         <ul class="insignias"><li class="insignia">HubSpot CRM gratis</li><li class="insignia">Embudo de ventas</li><li class="insignia">Seguimiento por WhatsApp</li></ul>
       </div>
-      <figure class="hero-split__foto hero-split__foto--visual">
-        <div class="tablero" role="img" aria-label="Ejemplo de embudo de ventas en un CRM con cuatro etapas: nuevo contacto, en conversación, cotización enviada y cliente. Cada contacto lleva su canal de origen y su tarea de seguimiento.">
-          ${TABLERO.map(([etapa, chips]) => `<div class="tablero__col"><p class="tablero__etapa">${etapa}</p>${chips.map((c) => `<div class="tablero__tarjeta"><span class="tablero__linea"></span><span class="tablero__linea tablero__linea--corta"></span><span class="tablero__chip">${c}</span></div>`).join('')}</div>`).join('\n          ')}
-        </div>
+      <figure class="hero-split__foto">
+        ${foto('kairos-con-sistema', 'Dueña de una panadería organizando sus clientes en la laptop del mostrador', { prioridad: true, sizes: '(min-width: 1024px) 52vw, calc(100vw - 32px)' })}
         <figcaption class="hero-split__sello"><strong>HubSpot CRM</strong>configurado para tu negocio</figcaption>
       </figure>
     </div>
@@ -112,7 +104,7 @@ export const cuerpo = `${migasHtml([['Inicio', '/'], ['Implementación de CRM', 
         <h2 class="titulo-l" id="titulo-hacemos">Tu CRM, listo para vender</h2>
       </div>
       <ul class="rejilla rejilla--3">
-        ${QUE_HACEMOS.map(([t, d, ic], i) => `<li class="tarjeta revelar" data-retraso="${i % 3}"><span class="tarjeta__icono">${icono(ic)}</span><h3 class="titulo-m">${t}</h3><p>${d}</p></li>`).join('\n        ')}
+        ${QUE_HACEMOS.map(([t, d, ic], i) => `<li class="tarjeta revelar" data-retraso="${i % 3}">${iconoVivo(ic)}<h3 class="titulo-m">${t}</h3><p>${d}</p></li>`).join('\n        ')}
       </ul>
     </div>
   </section>

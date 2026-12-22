@@ -63,8 +63,9 @@ var SIN_MOVIMIENTO = window.matchMedia && window.matchMedia('(prefers-reduced-mo
 })();
 
 /* ============================= APARICIÓN AL HACER SCROLL =============================
-   Los elementos .revelar entran suavemente al verse. Sin IntersectionObserver
-   (o con movimiento reducido) se muestran de inmediato. */
+   Los elementos .revelar suben unos píxeles al verse. El contenido NUNCA se oculta: si
+   alguien baja rápido o la conexión es lenta, no quedan secciones en blanco. El margen
+   superior enorme hace que todo lo que quedó arriba también cuente como visto. */
 (function () {
   var elementos = document.querySelectorAll('.revelar');
   if (!elementos.length) return;
@@ -76,7 +77,7 @@ var SIN_MOVIMIENTO = window.matchMedia && window.matchMedia('(prefers-reduced-mo
     entradas.forEach(function (entrada) {
       if (entrada.isIntersecting) { entrada.target.classList.add('visible'); observador.unobserve(entrada.target); }
     });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  }, { rootMargin: '100000px 0px -4% 0px', threshold: 0 });
   elementos.forEach(function (e) { observador.observe(e); });
 })();
 
@@ -468,4 +469,78 @@ document.addEventListener('click', function (evento) {
   }
   if (document.readyState === 'complete') iniciar();
   else window.addEventListener('load', iniciar);
+})();
+
+/* ============================= COMPARADOR ANTES / DESPUÉS =============================
+   El control es un <input type="range"> (ratón, dedo y teclado). Al verse por primera vez,
+   la línea se mueve sola una vez para mostrar que se puede arrastrar. */
+(function () {
+  document.querySelectorAll('[data-comparador]').forEach(function (caja) {
+    var control = caja.querySelector('.comparador__control');
+    var tocado = false;
+    function poner(v) { caja.style.setProperty('--pos', v + '%'); }
+    control.addEventListener('input', function () { tocado = true; poner(control.value); });
+    control.addEventListener('pointerdown', function () { tocado = true; });
+    if (SIN_MOVIMIENTO || !('IntersectionObserver' in window)) return;
+    var obs = new IntersectionObserver(function (e) {
+      if (!e[0].isIntersecting) return;
+      obs.disconnect();
+      var inicio = null;
+      function cuadro(t) {
+        if (tocado) return;
+        if (inicio === null) inicio = t;
+        var p = Math.min((t - inicio) / 3200, 1);
+        var v = 50 + Math.sin(p * Math.PI * 2) * 34 * (1 - p * 0.25);
+        control.value = v; poner(v);
+        if (p < 1) requestAnimationFrame(cuadro); else { control.value = 50; poner(50); }
+      }
+      requestAnimationFrame(cuadro);
+    }, { threshold: 0.5 });
+    obs.observe(caja);
+  });
+})();
+
+/* ============================= RECORRIDO DE 5 ETAPAS =============================
+   En computador se abre un panel a la vez: al pasar el mouse o al llegar con el teclado.
+   Mientras nadie lo toque y esté en pantalla, avanza solo cada 3 segundos. */
+(function () {
+  document.querySelectorAll('[data-recorrido]').forEach(function (lista) {
+    var etapas = Array.prototype.slice.call(lista.children);
+    var actual = 0, reloj = null, tocado = false;
+    var ancho = window.matchMedia('(min-width: 900px)');
+    function abrir(i) {
+      actual = i;
+      lista.classList.add('listo'); // las transiciones empiezan con el primer cambio, no durante la carga
+      etapas.forEach(function (e, j) { e.classList.toggle('activa', j === i); });
+    }
+    function parar() { clearInterval(reloj); reloj = null; }
+    function andar() {
+      if (reloj || tocado || SIN_MOVIMIENTO || !ancho.matches) return;
+      reloj = setInterval(function () { abrir((actual + 1) % etapas.length); }, 3000);
+    }
+    etapas.forEach(function (e, i) {
+      e.addEventListener('mouseenter', function () { tocado = true; parar(); abrir(i); });
+      e.addEventListener('focusin', function () { tocado = true; parar(); abrir(i); });
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (x) { if (x[0].isIntersecting) andar(); else parar(); }, { threshold: 0.35 }).observe(lista);
+    }
+  });
+})();
+
+/* ============================= LISTA DE CANALES =============================
+   La foto cambia al pasar por cada canal (o al llegar con el teclado). Toda la fila lleva al canal. */
+(function () {
+  document.querySelectorAll('[data-canales]').forEach(function (lista) {
+    var filas = Array.prototype.slice.call(lista.children);
+    filas.forEach(function (fila) {
+      function activar() { filas.forEach(function (f) { f.classList.toggle('activo', f === fila); }); }
+      fila.addEventListener('mouseenter', activar);
+      fila.addEventListener('focusin', activar);
+      fila.addEventListener('click', function (e) {
+        if (!e.target.closest('a')) fila.querySelector('a').click();
+      });
+      fila.style.cursor = 'pointer';
+    });
+  });
 })();

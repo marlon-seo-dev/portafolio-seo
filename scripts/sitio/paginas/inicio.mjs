@@ -1,4 +1,4 @@
-import { B, HOY, ID, entidad, faqLd, faqHtml, ofertasLd, OG_MARCA, ctaFinal, seccionMarcas, franjaCredenciales, etapasHtml, antesDespues, paquetesHtml, mockupProducto, icono, resaltado, foto, precargaFoto, pesos, desde } from '../comun.mjs';
+import { B, HOY, ID, entidad, faqLd, faqHtml, ofertasLd, OG_MARCA, ctaFinal, seccionMarcas, franjaCredenciales, firmaDirector, trabajosHtml, etapasHtml, comparador, paquetesHtml, icono, iconoVivo, resaltado, foto, precargaFoto, pesos, desde } from '../comun.mjs';
 
 const RUTA = '/';
 const TITULO = 'CRM y Marketing para Emprendedores y Pymes | Kairos';
@@ -34,18 +34,34 @@ const CARRUSEL = [
   ['sistema', 'Emprendedor organizando sus clientes en un tablero de CRM en una pantalla grande', 'Sistema'],
   ['relacion', 'Emprendedora entregando con una sonrisa una compra a una clienta que vuelve a su tienda', 'Relación'],
 ];
-// Para quién trabajamos: bloques a todo el ancho. tono: oscuro | rojo | gris | foto (foto con capa de color).
-const SECTORES = [
-  ['Servicios profesionales', 'Cotizaciones con seguimiento hasta cerrar.', 'oscuro'],
-  ['Belleza y estética', 'Citas, recordatorios y clientas que vuelven.', 'foto', 'sector-belleza-estetica', 'Estilista secando el cabello de una clienta en un salón de belleza'],
-  ['Cafeterías y comida', 'Pedidos por WhatsApp en un solo lugar.', 'rojo'],
-  ['Salud y consultorios', 'Pacientes, citas y controles con recordatorio.', 'foto', 'sector-salud-consultorio', 'Odontólogo conversando con una paciente en su consultorio'],
-  ['Educación y cursos', 'Interesados e inscripciones sin perder a nadie.', 'gris'],
-  ['Tiendas y moda', 'Clientes frecuentes y campañas de recompra.', 'foto', 'sector-tienda-moda', 'Dueña de una tienda de ropa entre percheros y estanterías'],
+// Los tres frentes que RevOps conecta: [ícono, nombre, frase, [foto, alt], enlace, texto del enlace]
+const PILARES = [
+  ['atraer', 'Marketing', 'Redes, página web, Google y la IA traen gente nueva a tu negocio.', ['kairos-marketing', 'Artesano fotografiando un bolso de cuero con su celular para publicarlo'], '/servicios', 'Ver los canales'],
+  ['chat', 'Ventas', 'Cada mensaje queda en tu CRM, con su etapa y su próximo paso.', ['kairos-ventas', 'Dueña de una floristería entregando un ramo a un cliente mientras se ríen'], '/implementacion-crm', 'Ver el CRM'],
+  ['medir', 'Números', 'Ves qué canal vende, quién vuelve y cuánto te deja cada cliente.', ['kairos-numeros', 'Dos socios de una marca de ropa revisando los números del mes en su taller'], '/revops', 'Ver cómo se mide'],
 ];
-// Foto del director recortada (PNG/WebP sin fondo). Mientras no exista, se ve solo la forma roja.
-// Formato: ['archivo en assets/images/', ancho, alto]
-const FOTO_DIRECTOR = null;
+const CAMBIOS = [
+  ['usuarios', 'Pedidos en papelitos y chats', 'Cada cliente en tu CRM'],
+  ['seguimiento', 'Seguimiento de memoria', 'Recordatorios a tiempo'],
+  ['medir', 'Ventas a ojo', 'Ventas y recompra en números claros'],
+];
+// Canales: [ruta, nombre, frase, precio, foto, alt]
+const CANALES = [
+  ['/manejo-de-redes-sociales', 'Redes sociales', 'Contenido cada mes, listo y programado', `Desde ${pesos(desde('redes'))} al mes`, 'creacion-de-contenido-redes', 'Creadora grabando contenido para las redes de un negocio'],
+  ['/paginas-web-economicas', 'Páginas web', 'Tu página propia, sin mensualidad de hosting', `Desde ${pesos(desde('web'))}`, 'diseno-pagina-web-emprendedor', 'Página web de una tienda abierta en una laptop'],
+  ['/diseno-de-piezas-publicitarias', 'Piezas publicitarias', 'Publicaciones, historias, flyers y banners', `Desde ${pesos(desde('diseno'))}`, 'diseno-piezas-publicitarias', 'Diseñador trabajando con muestras de color y tableta gráfica'],
+  ['/posicionamiento-seo', 'Google y Google Maps', 'Que te encuentren cuando te buscan', `Desde ${pesos(desde('seo'))}`, 'google-maps-negocio-celular', 'Ficha de un negocio en Google Maps en un celular'],
+  ['/aeo-geo', 'Buscadores con IA', 'ChatGPT, Gemini y Perplexity entienden tu negocio', 'Incluido en SEO + IA', 'inteligencia-artificial-marketing', 'Ilustración 3D de una mano humana y una robótica junto a las letras AI'],
+];
+// Para quién trabajamos: [nombre, frase, foto, alt]
+const SECTORES = [
+  ['Tiendas y moda', 'Clientes frecuentes y campañas de recompra.', 'sector-tienda-moda', 'Dueña de una tienda de ropa entre percheros y estanterías'],
+  ['Belleza y estética', 'Citas, recordatorios y clientas que vuelven.', 'sector-belleza-estetica', 'Estilista secando el cabello de una clienta en un salón de belleza'],
+  ['Cafeterías y comida', 'Pedidos por WhatsApp en un solo lugar.', 'emprendedora-negocio-local', 'Dueña de una cafetería con delantal frente a su barra'],
+  ['Salud y consultorios', 'Pacientes, citas y controles con recordatorio.', 'sector-salud-consultorio', 'Odontólogo conversando con una paciente en su consultorio'],
+  ['Servicios profesionales', 'Cotizaciones con seguimiento hasta cerrar.', 'sector-servicios-profesionales', 'Profesional independiente trabajando en su escritorio'],
+  ['Educación y cursos', 'Interesados e inscripciones sin perder a nadie.', 'sector-educacion-cursos', 'Profesor preparando un curso en su laptop'],
+];
 
 export const cuerpo = `
   <!-- ============================= HERO: foto real a todo el ancho ============================= -->
@@ -81,44 +97,46 @@ export const cuerpo = `
     <a class="hero-foto__bajar" href="#vitrina" aria-label="Bajar a la siguiente sección"><span aria-hidden="true"></span></a>
   </section>
 
-  <!-- ============================= VITRINA: el sistema en acción (mockup) ============================= -->
-  <section class="seccion seccion--gris vitrina" id="vitrina" aria-labelledby="titulo-vitrina">
-    <div class="contenedor vitrina__grid">
-      <div class="revelar">
-        <p class="etiqueta">El sistema en acción</p>
-        <h2 class="titulo-l" id="titulo-vitrina">Así se ve tu negocio <em>con un sistema</em></h2>
-        <p class="entradilla">Cada cliente en su etapa, el recordatorio a tiempo y tus números a la vista.</p>
-        <div class="enlaces-seccion">
-          <a class="enlace-flecha" href="/implementacion-crm">Implementación de CRM</a>
-          <a class="enlace-flecha" href="/revops">Cómo funciona</a>
-        </div>
-      </div>
-      <div class="vitrina__visual">
-        <svg class="curva-roja" viewBox="0 0 640 640" aria-hidden="true" focusable="false"><path d="M90 780C120 600 330 650 400 420S560 40 760 110"/></svg>
-        ${mockupProducto()}
-      </div>
-    </div>
-  </section>
-${seccionMarcas()}
-  <!-- ============================= ANTES / DESPUÉS ============================= -->
-  <section class="seccion seccion--gris" id="lo-que-cambia" aria-labelledby="titulo-cambia">
+  <!-- ============================= QUÉ HACEMOS: marketing + ventas + números ============================= -->
+  <section class="seccion pilares" id="vitrina" aria-labelledby="titulo-vitrina">
     <div class="contenedor">
-      <div class="encabezado-seccion encabezado-seccion--centro revelar">
-        <p class="etiqueta">Lo que cambia</p>
-        <h2 class="titulo-l" id="titulo-cambia">De clientes perdidos <em>a un sistema claro</em></h2>
+      <div class="encabezado-seccion encabezado-seccion--fila revelar">
+        <div>
+          <p class="etiqueta">Qué hacemos</p>
+          <h2 class="titulo-l" id="titulo-vitrina">Unimos lo que en tu negocio <em>anda por separado</em></h2>
+        </div>
+        <p class="entradilla">Eso es RevOps: que tu marketing, tus ventas y tus números trabajen para el mismo cliente.</p>
       </div>
-      <div class="revelar">
-      ${antesDespues([
-        ['Clientes perdidos en el WhatsApp', 'Cada cliente queda en tu CRM'],
-        ['Pedidos anotados en libretas', 'Pedidos y etapas en un solo lugar'],
-        ['El seguimiento depende de tu memoria', 'Recordatorios de seguimiento automáticos'],
-        ['No sabes cuánto vendiste', 'Ventas y recompra en números claros'],
-      ], ['Sin sistema', 'Con Kairos'])}
-      </div>
+      <ol class="pilares__grid">
+        ${PILARES.map(([ic, nombre, frase, img, ruta, texto], i) => `<li class="pilar revelar" data-retraso="${i}">
+          <div class="pilar__foto">${foto(img[0], img[1], { sizes: '(min-width: 900px) 400px, calc(100vw - 32px)' })}</div>
+          <div class="pilar__cuerpo">
+            ${iconoVivo(ic)}
+            <h3><a href="${ruta}">${nombre}</a></h3>
+            <p>${frase}</p>
+            <span class="pilar__mas" aria-hidden="true">${texto}</span>
+          </div>
+        </li>`).join('\n        ')}
+      </ol>
     </div>
   </section>
 
-  <!-- ============================= CÓMO FUNCIONA (respuesta corta + 5 pasos) ============================= -->
+  <!-- ============================= TRABAJOS: lo primero que muestra una agencia ============================= -->
+  <section class="seccion seccion--oscura" id="trabajos" aria-labelledby="titulo-trabajos">
+    <div class="contenedor">
+      <div class="encabezado-seccion encabezado-seccion--fila revelar">
+        <div>
+          <p class="etiqueta">Trabajos</p>
+          <h2 class="titulo-l" id="titulo-trabajos">Hecho para negocios <em>como el tuyo</em></h2>
+        </div>
+        <p class="entradilla">Páginas web que llevan a una sola acción: que el cliente te escriba.</p>
+      </div>
+      ${trabajosHtml()}
+      <div class="enlaces-seccion"><a class="enlace-flecha" href="/trabajos">Ver los trabajos por dentro</a></div>
+    </div>
+  </section>
+${seccionMarcas()}
+  <!-- ============================= CÓMO FUNCIONA (respuesta corta + recorrido de 5 etapas) ============================= -->
   <section class="seccion" id="como-funciona" aria-labelledby="titulo-como">
     <div class="contenedor">
       <div class="dos-columnas dos-columnas--cabecera revelar">
@@ -132,10 +150,48 @@ ${seccionMarcas()}
         </div>
       </div>
       ${etapasHtml()}
-      <div class="enlaces-seccion">
-        <a class="enlace-flecha" href="/revops">Cómo funciona el sistema</a>
-        <a class="enlace-flecha" href="/servicios">Ver los canales</a>
+    </div>
+  </section>
+  <!-- ============================= ANTES / DESPUÉS: la misma panadería con y sin sistema ============================= -->
+  <section class="seccion seccion--oscura cambio" id="lo-que-cambia" aria-labelledby="titulo-cambia">
+    <div class="contenedor cambio__grid">
+      <div class="revelar">
+        ${comparador(
+          ['kairos-sin-sistema', 'Dueña de una panadería agobiada entre un cuaderno de pedidos, recibos y una llamada', 'Sin sistema'],
+          ['kairos-con-sistema', 'La misma dueña, tranquila, con el mostrador despejado y sus clientes organizados en la laptop', 'Con sistema'])}
       </div>
+      <div class="cambio__texto">
+        <p class="etiqueta">Lo que cambia</p>
+        <h2 class="titulo-l" id="titulo-cambia">El mismo negocio, <em>con todo en su lugar</em></h2>
+        <ul class="cambio__lista">
+          ${CAMBIOS.map(([ic, antes, despues], i) => `<li class="revelar" data-retraso="${i}">${iconoVivo(ic, 'anillo--chico')}<span><s>${antes}</s><strong>${despues}</strong></span></li>`).join('\n          ')}
+        </ul>
+        <a class="enlace-flecha" href="/implementacion-crm">Cómo lo implementamos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= CANALES ============================= -->
+  <section class="seccion seccion--gris" id="canales" aria-labelledby="titulo-canales">
+    <div class="contenedor">
+      <div class="encabezado-seccion encabezado-seccion--fila revelar">
+        <div>
+          <p class="etiqueta">Canales</p>
+          <h2 class="titulo-l" id="titulo-canales">Por dónde <em>llegan tus clientes</em></h2>
+        </div>
+        <p class="entradilla">Elige uno o combina varios. Todos terminan en el mismo CRM y tienen precio publicado.</p>
+      </div>
+      <ul class="canales" data-canales>
+        ${CANALES.map(([ruta, nombre, frase, precio, img, alt], i) => `<li class="canal${i === 0 ? ' activo' : ''}">
+          <div class="canal__foto">${foto(img, alt, { sizes: '(min-width: 1024px) 520px, 120px' })}</div>
+          <div class="canal__texto">
+            <h3><a href="${ruta}">${nombre}</a></h3>
+            <p>${frase}</p>
+            <span class="canal__precio">${precio}</span>
+          </div>
+          <span class="canal__flecha" aria-hidden="true">→</span>
+        </li>`).join('\n        ')}
+      </ul>
     </div>
   </section>
 
@@ -149,9 +205,8 @@ ${seccionMarcas()}
       <p class="entradilla">Si vendes por WhatsApp y quieres que tus clientes vuelvan, el sistema es para ti.</p>
     </div>
     <ul class="sectores__grid">
-      ${SECTORES.map(([nombre, linea, tono, img, alt], i) => `<li class="sector sector--${tono}">
-        ${img ? foto(img, alt, { sizes: '(min-width: 1024px) 34vw, (min-width: 640px) 50vw, 100vw' }) : ''}
-        <span class="sector__num" aria-hidden="true">0${i + 1}</span>
+      ${SECTORES.map(([nombre, linea, img, alt]) => `<li class="sector">
+        ${foto(img, alt, { sizes: '(min-width: 1024px) 34vw, (min-width: 640px) 50vw, 100vw' })}
         <h3 class="sector__nombre">${nombre}</h3>
         <p>${linea}</p>
       </li>`).join('\n      ')}
@@ -179,15 +234,13 @@ ${seccionMarcas()}
   <!-- ============================= QUIÉN ESTÁ DETRÁS ============================= -->
   <section class="seccion seccion--oscura detras" id="quien" aria-labelledby="titulo-quien">
     <div class="contenedor detras__grid">
-      <figure class="detras__foto${FOTO_DIRECTOR ? '' : ' detras__foto--pendiente'}">
-        <span class="detras__forma" aria-hidden="true"></span>
-        ${FOTO_DIRECTOR ? `<img src="/assets/images/${FOTO_DIRECTOR[0]}" width="${FOTO_DIRECTOR[1]}" height="${FOTO_DIRECTOR[2]}" loading="lazy" decoding="async" alt="Marlon Herrera, director de Kairos">` : ''}
-      </figure>
+      <div class="detras__foto revelar">${foto('estrategia-marketing-reunion', 'Reunión de trabajo para planear la estrategia de un negocio', { sizes: '(min-width: 900px) 500px, calc(100vw - 32px)' })}</div>
       <div class="revelar">
         <p class="etiqueta">Quién está detrás</p>
         <h2 class="titulo-l" id="titulo-quien">Trato directo <em>con quien hace el trabajo</em></h2>
         <p class="entradilla">Marlon Herrera dirige Kairos y trabaja contigo en tu CRM y tus canales.</p>
         <p class="entradilla">Sin intermediarios: hablas con quien configura, diseña y mide.</p>
+        ${firmaDirector()}
         <p class="credenciales-titulo">Formación certificada</p>
         ${franjaCredenciales()}
       </div>
@@ -200,7 +253,8 @@ ${seccionMarcas()}
       <div>
         <p class="etiqueta">Preguntas frecuentes</p>
         <h2 class="titulo-l" id="titulo-preguntas">Lo que preguntan <em>antes de escribirnos</em></h2>
-        <div class="enlaces-seccion enlaces-seccion--columna">
+        <p class="entradilla mt-s">¿Tu pregunta no está aquí? Escríbenos y te respondemos directamente.</p>
+        <div class="enlaces-seccion">
           <a class="enlace-flecha" href="/nosotros">Conocer a Kairos</a>
           <a class="enlace-flecha" href="/precios">Ver precios</a>
         </div>

@@ -1,6 +1,6 @@
 // Plantilla de los canales (diseño, redes, web, SEO, AEO): misma estructura corta en todos.
 // Cada canal es la etapa "Atraer" del sistema y enlaza al sistema (/revops) y al CRM.
-import { palabraFondo, grafoServicio, migasHtml, foto, precargaFoto, planesHtml, NOTA_PRECIOS, faqHtml, ctaFinal, OG_MARCA, wa } from './comun.mjs';
+import { iconoVivo, palabraFondo, grafoServicio, migasHtml, foto, precargaFoto, planesHtml, NOTA_PRECIOS, faqHtml, ctaFinal, OG_MARCA, wa } from './comun.mjs';
 
 /* s = {
   ruta, titulo, descripcion, miga, cat, nombreServicio, tipoServicio, descripcionServicio,
@@ -16,7 +16,7 @@ export function paginaServicio(s) {
     ruta: s.ruta, titulo: s.titulo, descripcion: s.descripcion, ...OG_MARCA,
     ogImagen: `/assets/images/fotos/${s.foto[0]}-1200.webp`, ogAlt: s.foto[1], ogAncho: 1200, ogAlto: 800,
     textoWa: s.textoWa,
-    preload: precargaFoto(s.foto[0], '(min-width: 1024px) 560px, calc(100vw - 32px)'),
+    preload: precargaFoto(s.foto[0], '(min-width: 1024px) 52vw, calc(100vw - 32px)'),
     graph: grafoServicio({ ruta: s.ruta, titulo: s.titulo, descripcion: s.descripcion, nombreServicio: s.nombreServicio, tipoServicio: s.tipoServicio, descripcionServicio: s.descripcionServicio, imagen: s.foto[0], cat: s.cat, faq: s.faq, miga: s.miga, publicada: s.publicada }),
   };
 
@@ -36,7 +36,7 @@ export function paginaServicio(s) {
         <ul class="insignias">${s.insignias.map((i) => `<li class="insignia">${i}</li>`).join('')}</ul>
       </div>
       <figure class="hero-split__foto">
-        ${foto(s.foto[0], s.foto[1], { prioridad: true, sizes: '(min-width: 1024px) 560px, calc(100vw - 32px)' })}
+        ${foto(s.foto[0], s.foto[1], { prioridad: true, sizes: '(min-width: 1024px) 52vw, calc(100vw - 32px)' })}
         <figcaption class="hero-split__sello"><strong>${s.sello[0]}</strong>${s.sello[1]}</figcaption>
       </figure>
     </div>
@@ -73,9 +73,9 @@ export function paginaServicio(s) {
         <h2 class="titulo-l" id="titulo-sistema">Este canal atrae. <em>El sistema convierte.</em></h2>
       </div>
       <ol class="rejilla rejilla--3 revelar">
-        <li class="tarjeta"><span class="tarjeta__num" aria-hidden="true">01</span><h3 class="titulo-m">Atraer</h3><p>${s.sistema[0]}</p></li>
-        <li class="tarjeta"><span class="tarjeta__num" aria-hidden="true">02</span><h3 class="titulo-m">Hacer seguimiento</h3><p>${s.sistema[1]}</p></li>
-        <li class="tarjeta"><span class="tarjeta__num" aria-hidden="true">03</span><h3 class="titulo-m">Medir</h3><p>Ves cuántos clientes trae este canal y cuánto te venden.</p></li>
+        <li class="tarjeta">${iconoVivo('atraer')}<h3 class="titulo-m">Atraer</h3><p>${s.sistema[0]}</p></li>
+        <li class="tarjeta">${iconoVivo('seguimiento')}<h3 class="titulo-m">Hacer seguimiento</h3><p>${s.sistema[1]}</p></li>
+        <li class="tarjeta">${iconoVivo('medir')}<h3 class="titulo-m">Medir</h3><p>Ves cuántos clientes trae este canal y cuánto te venden.</p></li>
       </ol>
       <div class="enlaces-seccion">
         <a class="enlace-flecha" href="/implementacion-crm">Implementación de CRM</a>

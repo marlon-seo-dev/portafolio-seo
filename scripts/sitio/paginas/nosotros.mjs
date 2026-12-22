@@ -1,4 +1,4 @@
-import { icono, palabraFondo, B, HOY, ID, WA, entidad, migas, migasHtml, faqLd, faqHtml, OG_MARCA, ctaFinal, wa, seccionMarcas, nombresMarcas, seccionCredenciales, credencialesTexto } from '../comun.mjs';
+import { firmaDirector, iconoVivo, foto, palabraFondo, B, HOY, ID, WA, entidad, migas, migasHtml, faqLd, faqHtml, OG_MARCA, ctaFinal, wa, seccionMarcas, nombresMarcas, seccionCredenciales, credencialesTexto } from '../comun.mjs';
 
 const CRED = credencialesTexto();
 
@@ -20,7 +20,7 @@ export const meta = {
   ogTitulo: 'Sobre Kairos y su director, Marlon Herrera',
   graph: [
     ...entidad(),
-    { '@type': 'AboutPage', '@id': `${B}${RUTA}#webpage`, url: `${B}${RUTA}`, name: TITULO, description: DESC, isPartOf: { '@id': ID.web }, about: { '@id': ID.org }, mainEntity: { '@id': ID.org }, breadcrumb: { '@id': `${B}${RUTA}#migas` }, primaryImageOfPage: `${B}/assets/images/marlon-herrera-crecimiento-digital-1600.webp`, datePublished: '2026-10-18', dateModified: HOY, inLanguage: 'es-CO' },
+    { '@type': 'AboutPage', '@id': `${B}${RUTA}#webpage`, url: `${B}${RUTA}`, name: TITULO, description: DESC, isPartOf: { '@id': ID.web }, about: { '@id': ID.org }, mainEntity: { '@id': ID.org }, breadcrumb: { '@id': `${B}${RUTA}#migas` }, primaryImageOfPage: `${B}/assets/images/marlon-herrera-retrato-320.webp`, datePublished: '2026-10-18', dateModified: HOY, inLanguage: 'es-CO' },
     migas(RUTA, [['Inicio', '/'], ['Nosotros', RUTA]]),
     faqLd(RUTA, FAQ),
   ],
@@ -41,11 +41,8 @@ export const cuerpo = `${migasHtml([['Inicio', '/'], ['Nosotros', RUTA]])}
         <p class="hero-split__enlace"><a class="enlace-flecha" href="#certificaciones">Ver certificaciones</a></p>
       </div>
       <figure class="hero-split__foto">
-        <picture>
-          <source type="image/avif" srcset="/assets/images/marlon-herrera-crecimiento-digital-800.avif 800w, /assets/images/marlon-herrera-crecimiento-digital-1200.avif 1200w" sizes="(min-width: 1024px) 560px, calc(100vw - 32px)">
-          <img src="/assets/images/marlon-herrera-crecimiento-digital-800.webp" srcset="/assets/images/marlon-herrera-crecimiento-digital-800.webp 800w, /assets/images/marlon-herrera-crecimiento-digital-1200.webp 1200w" sizes="(min-width: 1024px) 560px, calc(100vw - 32px)" width="1600" height="893" fetchpriority="high" alt="Marlon Herrera, director de Kairos, junto al mensaje: Somos tu agencia de crecimiento digital">
-        </picture>
-        <figcaption class="hero-split__sello"><strong>Marlon Herrera</strong>Director de Kairos</figcaption>
+        ${foto('kairos-hero-relacion', 'Dueña de una tienda entregando una compra a una clienta entre sonrisas', { prioridad: true, sizes: '(min-width: 1024px) 52vw, calc(100vw - 32px)' })}
+        <figcaption class="hero-split__sello"><strong>Trato directo</strong>con emprendedores y pymes</figcaption>
       </figure>
     </div>
   </section>
@@ -66,7 +63,7 @@ export const cuerpo = `${migasHtml([['Inicio', '/'], ['Nosotros', RUTA]])}
   <section class="seccion seccion--alterna" id="historia" aria-labelledby="titulo-historia">
     <div class="contenedor bloque-imagen">
       <figure class="bloque-imagen__foto revelar">
-        <img src="/assets/images/marlon-herrera-posicionamiento-digital-800.webp" srcset="/assets/images/marlon-herrera-posicionamiento-digital-800.webp 800w, /assets/images/marlon-herrera-posicionamiento-digital-1200.webp 1200w" sizes="(min-width: 900px) 560px, calc(100vw - 32px)" width="1687" height="767" loading="lazy" decoding="async" alt="Marlon Herrera presentando el mensaje: Somos tu agencia de posicionamiento digital">
+        ${foto('disenador-grafico-escritorio', 'Diseñador trabajando en su escritorio junto a una ventana')}
       </figure>
       <div class="bloque-imagen__texto revelar" data-retraso="1">
         <p class="etiqueta"><span class="etiqueta__num">02</span> De dónde venimos</p>
@@ -85,12 +82,13 @@ ${seccionMarcas()}
         <p class="etiqueta"><span class="etiqueta__num">03</span> Director</p>
         <h2 class="titulo-l" id="titulo-director">Marlon Herrera, <em>director de Kairos</em></h2>
         <p class="entradilla">Certificado ${CRED.certificaciones}. Ejecuta personalmente el trabajo técnico de Kairos.</p>
+        ${firmaDirector()}
       </div>
       <div class="rejilla rejilla--2">
-        <article class="tarjeta revelar"><span class="tarjeta__icono">${icono('usuarios')}</span><h3 class="titulo-m">CRM y ventas</h3><p>HubSpot CRM configurado con embudo de ventas, contactos y tareas de seguimiento.</p></article>
-        <article class="tarjeta revelar" data-retraso="1"><span class="tarjeta__icono">${icono('buscar')}</span><h3 class="titulo-m">SEO on-page y técnico</h3><p>Títulos por intención de búsqueda, datos estructurados, sitemap, redirecciones y velocidad.</p></article>
-        <article class="tarjeta revelar"><span class="tarjeta__icono">${icono('ia')}</span><h3 class="titulo-m">AEO y GEO</h3><p>Respuestas cortas citables, preguntas frecuentes marcadas y archivo llms.txt.</p></article>
-        <article class="tarjeta revelar" data-retraso="1"><span class="tarjeta__icono">${icono('web')}</span><h3 class="titulo-m">Diseño y desarrollo</h3><p>Piezas publicitarias y páginas web programadas con HTML, CSS y JavaScript.</p></article>
+        <article class="tarjeta revelar">${iconoVivo('usuarios')}<h3 class="titulo-m">CRM y ventas</h3><p>HubSpot CRM configurado con embudo de ventas, contactos y tareas de seguimiento.</p></article>
+        <article class="tarjeta revelar" data-retraso="1">${iconoVivo('buscar')}<h3 class="titulo-m">SEO on-page y técnico</h3><p>Títulos por intención de búsqueda, datos estructurados, sitemap, redirecciones y velocidad.</p></article>
+        <article class="tarjeta revelar">${iconoVivo('ia')}<h3 class="titulo-m">AEO y GEO</h3><p>Respuestas cortas citables, preguntas frecuentes marcadas y archivo llms.txt.</p></article>
+        <article class="tarjeta revelar" data-retraso="1">${iconoVivo('web')}<h3 class="titulo-m">Diseño y desarrollo</h3><p>Piezas publicitarias y páginas web programadas con HTML, CSS y JavaScript.</p></article>
       </div>
       <p class="nota-precios mt-l">Todo lo anterior está aplicado en el sitio que estás leyendo y se puede verificar en su código.</p>
       <div class="enlaces-seccion">
@@ -109,10 +107,10 @@ ${seccionCredenciales('04')}
         <h2 class="titulo-l" id="titulo-principios">Cuatro principios que no negociamos</h2>
       </div>
       <div class="rejilla rejilla--4">
-        <article class="tarjeta revelar"><span class="tarjeta__num" aria-hidden="true">01</span><h3 class="titulo-m">Accesible de verdad</h3><p>Precios pensados para emprendedores, no para grandes empresas.</p></article>
-        <article class="tarjeta revelar" data-retraso="1"><span class="tarjeta__num" aria-hidden="true">02</span><h3 class="titulo-m">Precios a la vista</h3><p>Publicamos lo que cuesta cada servicio antes de que nos escribas.</p></article>
-        <article class="tarjeta revelar" data-retraso="2"><span class="tarjeta__num" aria-hidden="true">03</span><h3 class="titulo-m">Entregables claros</h3><p>Sabes qué vas a recibir, cuándo y cómo lo vamos a medir.</p></article>
-        <article class="tarjeta revelar" data-retraso="3"><span class="tarjeta__num" aria-hidden="true">04</span><h3 class="titulo-m">Primero en casa</h3><p>Cada técnica que ofrecemos la probamos antes en nuestro propio sitio.</p></article>
+        <article class="tarjeta revelar">${iconoVivo('usuarios')}<h3 class="titulo-m">Accesible de verdad</h3><p>Precios pensados para emprendedores, no para grandes empresas.</p></article>
+        <article class="tarjeta revelar" data-retraso="1">${iconoVivo('buscar')}<h3 class="titulo-m">Precios a la vista</h3><p>Publicamos lo que cuesta cada servicio antes de que nos escribas.</p></article>
+        <article class="tarjeta revelar" data-retraso="2">${iconoVivo('calendario')}<h3 class="titulo-m">Entregables claros</h3><p>Sabes qué vas a recibir, cuándo y cómo lo vamos a medir.</p></article>
+        <article class="tarjeta revelar" data-retraso="3">${iconoVivo('escudo')}<h3 class="titulo-m">Primero en casa</h3><p>Cada técnica que ofrecemos la probamos antes en nuestro propio sitio.</p></article>
       </div>
     </div>
   </section>

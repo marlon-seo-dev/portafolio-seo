@@ -1,4 +1,4 @@
-import { palabraFondo, B, HOY, ID, WA, entidad, migas, migasHtml, faqLd, faqHtml, foto, precargaFoto, OG_MARCA } from '../comun.mjs';
+import { iconoVivo, palabraFondo, B, HOY, ID, WA, entidad, migas, migasHtml, faqLd, faqHtml, foto, precargaFoto, OG_MARCA } from '../comun.mjs';
 
 const RUTA = '/asesoria-gratuita';
 const TITULO = 'Diagnóstico Gratis de Marketing y Ventas | Kairos';
@@ -17,7 +17,7 @@ const TIPOS = ['Tienda o comercio', 'Servicios profesionales', 'Belleza y estét
 export const meta = {
   ruta: RUTA, titulo: TITULO, descripcion: DESC, ...OG_MARCA,
   textoWa: 'Hola Kairos, quiero un diagnóstico de marketing y ventas para mi negocio.',
-  preload: precargaFoto('emprendedor-celular-ventas', '(min-width: 1024px) 560px, calc(100vw - 32px)'),
+  preload: precargaFoto('kairos-asesoria', '(min-width: 1024px) 52vw, calc(100vw - 32px)'),
   graph: [
     ...entidad(),
     { '@type': 'WebPage', '@id': `${B}${RUTA}#webpage`, url: `${B}${RUTA}`, name: TITULO, description: DESC, isPartOf: { '@id': ID.web }, about: { '@id': ID.org }, breadcrumb: { '@id': `${B}${RUTA}#migas` }, dateModified: HOY, inLanguage: 'es-CO' },
@@ -41,7 +41,7 @@ export const cuerpo = `${migasHtml([['Inicio', '/'], ['Diagnóstico gratis', RUT
         <p class="hero-split__enlace"><a class="enlace-flecha" href="${WA}" target="_blank" rel="noopener">Prefiero WhatsApp</a></p>
       </div>
       <figure class="hero-split__foto">
-        ${foto('emprendedor-celular-ventas', 'Emprendedor revisando en el celular cómo mejorar el marketing y las ventas de su negocio', { prioridad: true, sizes: '(min-width: 1024px) 560px, calc(100vw - 32px)' })}
+        ${foto('kairos-asesoria', 'Emprendedora explicando su negocio a un asesor que toma notas en una cafetería', { prioridad: true, sizes: '(min-width: 1024px) 52vw, calc(100vw - 32px)' })}
         <figcaption class="hero-split__sello"><strong>$0</strong>respuesta en menos de 24 h hábiles</figcaption>
       </figure>
     </div>
@@ -55,10 +55,10 @@ export const cuerpo = `${migasHtml([['Inicio', '/'], ['Diagnóstico gratis', RUT
         <p class="entradilla">No es una respuesta automática: leemos lo que escribes y respondemos pensando en tu negocio.</p>
       </div>
       <div class="rejilla rejilla--4">
-        <article class="tarjeta revelar"><span class="tarjeta__num" aria-hidden="true">01</span><h3 class="titulo-m">Tu situación actual</h3><p>Cómo llegan hoy tus clientes y cómo les haces seguimiento.</p></article>
-        <article class="tarjeta revelar" data-retraso="1"><span class="tarjeta__num" aria-hidden="true">02</span><h3 class="titulo-m">Por dónde empezar</h3><p>La prioridad para tu negocio, para que no gastes en lo que todavía no necesitas.</p></article>
-        <article class="tarjeta revelar" data-retraso="2"><span class="tarjeta__num" aria-hidden="true">03</span><h3 class="titulo-m">Canales y CRM</h3><p>Qué canal te conviene y si ya necesitas un <a href="/implementacion-crm">CRM</a>.</p></article>
-        <article class="tarjeta revelar" data-retraso="3"><span class="tarjeta__num" aria-hidden="true">04</span><h3 class="titulo-m">Presupuesto orientativo</h3><p>Con qué plan podrías empezar, con <a href="/precios">precios publicados</a> y sin presión de compra.</p></article>
+        <article class="tarjeta revelar">${iconoVivo('buscar')}<h3 class="titulo-m">Tu situación actual</h3><p>Cómo llegan hoy tus clientes y cómo les haces seguimiento.</p></article>
+        <article class="tarjeta revelar" data-retraso="1">${iconoVivo('convertir')}<h3 class="titulo-m">Por dónde empezar</h3><p>La prioridad para tu negocio, para que no gastes en lo que todavía no necesitas.</p></article>
+        <article class="tarjeta revelar" data-retraso="2">${iconoVivo('usuarios')}<h3 class="titulo-m">Canales y CRM</h3><p>Qué canal te conviene y si ya necesitas un <a href="/implementacion-crm">CRM</a>.</p></article>
+        <article class="tarjeta revelar" data-retraso="3">${iconoVivo('calendario')}<h3 class="titulo-m">Presupuesto orientativo</h3><p>Con qué plan podrías empezar, con <a href="/precios">precios publicados</a> y sin presión de compra.</p></article>
       </div>
     </div>
   </section>

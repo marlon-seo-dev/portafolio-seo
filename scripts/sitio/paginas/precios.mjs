@@ -1,4 +1,4 @@
-import { palabraFondo, B, HOY, ID, entidad, migas, migasHtml, faqLd, faqHtml, pesos, PLANES, planesHtml, ofertasLd, NOTA_PRECIOS, OG_MARCA, ctaFinal, diagnosticoHtml, paquetesHtml } from '../comun.mjs';
+import { foto, palabraFondo, B, HOY, ID, entidad, migas, migasHtml, faqLd, faqHtml, pesos, PLANES, planesHtml, ofertasLd, NOTA_PRECIOS, OG_MARCA, ctaFinal, diagnosticoHtml, paquetesHtml } from '../comun.mjs';
 
 const RUTA = '/precios';
 const TITULO = 'Precios de CRM y Marketing Digital en Colombia | Kairos';
@@ -28,16 +28,22 @@ export const meta = {
 
 export const cuerpo = `${migasHtml([['Inicio', '/'], ['Precios', RUTA]])}
 
-  <section class="hero-interno hero-oscuro" id="inicio" aria-labelledby="titulo-principal">
+  <section class="hero-split hero-oscuro" id="inicio" aria-labelledby="titulo-principal">
     ${palabraFondo('PRECIOS')}
-    <div class="contenedor">
+    <div class="contenedor hero-split__grid">
+      <div>
       <p class="etiqueta">Precios 2026 · Pesos colombianos</p>
-      <h1 class="titulo-xl hero-interno__titulo-ancho" id="titulo-principal">Precios de CRM y marketing <em>para emprendedores</em></h1>
+      <h1 id="titulo-principal">Precios de CRM y marketing <em>para emprendedores</em></h1>
       <p class="entradilla">Tres paquetes para ordenar tus ventas y todos los canales con su precio a la vista.</p>
       <div class="botones">
         <a href="#diagnostico" class="btn btn--primario">Haz el diagnóstico (1 minuto)</a>
       </div>
       <ul class="insignias"><li class="insignia">Piezas desde ${pesos(PLANES.diseno.planes[0].precio)}</li><li class="insignia">HubSpot CRM gratis</li><li class="insignia">Sin permanencia</li></ul>
+      </div>
+      <figure class="hero-split__foto">
+        ${foto('kairos-ventas', 'Dueña de una floristería entregando un ramo a un cliente mientras se ríen', { prioridad: true, sizes: '(min-width: 1024px) 52vw, calc(100vw - 32px)' })}
+        <figcaption class="hero-split__sello"><strong>Precio cerrado</strong>antes de empezar</figcaption>
+      </figure>
     </div>
   </section>
 

@@ -1,4 +1,4 @@
-import { palabraFondo, B, HOY, ID, entidad, migas, migasHtml, faqLd, faqHtml, OG_MARCA, ctaFinal, mockupProducto, etapasHtml, antesDespues } from '../comun.mjs';
+import { palabraFondo, B, HOY, ID, entidad, migas, migasHtml, faqLd, faqHtml, OG_MARCA, ctaFinal, iconoVivo, foto, precargaFoto, etapasHtml, antesDespues } from '../comun.mjs';
 
 const RUTA = '/revops';
 const TITULO = 'Qué es RevOps: Sistema Comercial para Pymes | Kairos';
@@ -15,17 +15,18 @@ const FAQ = [
 ];
 
 const METRICAS = [
-  ['Ventas del mes', 'Cuánto vendiste y por cuál canal.'],
-  ['Ticket promedio', 'Cuánto gasta cada cliente por compra.'],
-  ['Tasa de recompra', 'Qué parte de tus clientes vuelve a comprar.'],
-  ['Costo de conseguir un cliente', 'Lo que inviertes en marketing por cada cliente nuevo.'],
-  ['Rentabilidad por cliente', 'Cuánto te deja cada cliente después de costos.'],
-  ['Proyección de ingresos', 'Cuánto puedes esperar vender el próximo mes.'],
+  ['Ventas del mes', 'Cuánto vendiste y por cuál canal.', 'medir'],
+  ['Ticket promedio', 'Cuánto gasta cada cliente por compra.', 'chat'],
+  ['Tasa de recompra', 'Qué parte de tus clientes vuelve a comprar.', 'fidelizar'],
+  ['Costo de conseguir un cliente', 'Lo que inviertes en marketing por cada cliente nuevo.', 'atraer'],
+  ['Rentabilidad por cliente', 'Cuánto te deja cada cliente después de costos.', 'usuarios'],
+  ['Proyección de ingresos', 'Cuánto puedes esperar vender el próximo mes.', 'calendario'],
 ];
 
 export const meta = {
   ruta: RUTA, titulo: TITULO, descripcion: DESC, ...OG_MARCA, textoWa: TEXTO_WA,
   ogTitulo: 'RevOps para emprendedores y pymes: un solo sistema comercial',
+  preload: precargaFoto('kairos-numeros', '(min-width: 1024px) 52vw, calc(100vw - 32px)'),
   graph: [
     ...entidad(),
     { '@type': 'WebPage', '@id': `${B}${RUTA}#webpage`, url: `${B}${RUTA}`, name: TITULO, description: DESC, isPartOf: { '@id': ID.web }, about: { '@id': `${B}${RUTA}#revops` }, breadcrumb: { '@id': `${B}${RUTA}#migas` }, author: { '@id': ID.persona }, publisher: { '@id': ID.org }, datePublished: '2026-12-17', dateModified: HOY, inLanguage: 'es-CO' },
@@ -49,9 +50,10 @@ export const cuerpo = `${migasHtml([['Inicio', '/'], ['Cómo funciona', RUTA]])}
         </div>
         <p class="hero-split__enlace"><a class="enlace-flecha" href="#metricas">Qué medimos</a></p>
       </div>
-      <div class="hero-split__visual">
-        ${mockupProducto()}
-      </div>
+      <figure class="hero-split__foto">
+        ${foto('kairos-numeros', 'Dos socios de una marca de ropa revisando juntos los números del mes en su taller', { prioridad: true, sizes: '(min-width: 1024px) 52vw, calc(100vw - 32px)' })}
+        <figcaption class="hero-split__sello"><strong>Marketing + ventas + números</strong>un solo sistema para tu negocio</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -68,7 +70,7 @@ export const cuerpo = `${migasHtml([['Inicio', '/'], ['Cómo funciona', RUTA]])}
     </div>
   </section>
 
-  <section class="seccion seccion--oscura" id="etapas" aria-labelledby="titulo-etapas">
+  <section class="seccion" id="etapas" aria-labelledby="titulo-etapas">
     <div class="contenedor">
       <div class="encabezado-seccion revelar">
         <p class="etiqueta"><span class="etiqueta__num">02</span> El sistema</p>
@@ -102,7 +104,7 @@ export const cuerpo = `${migasHtml([['Inicio', '/'], ['Cómo funciona', RUTA]])}
         <h2 class="titulo-l" id="titulo-metricas">Las métricas de ventas que medimos</h2>
       </div>
       <ul class="rejilla rejilla--3">
-        ${METRICAS.map(([t, d], i) => `<li class="tarjeta revelar" data-retraso="${i % 3}"><span class="tarjeta__num" aria-hidden="true">0${i + 1}</span><h3 class="titulo-m">${t}</h3><p>${d}</p></li>`).join('\n        ')}
+        ${METRICAS.map(([t, d, ic], i) => `<li class="tarjeta revelar" data-retraso="${i % 3}">${iconoVivo(ic)}<h3 class="titulo-m">${t}</h3><p>${d}</p></li>`).join('\n        ')}
       </ul>
       <p class="aviso mt-l">Son números comerciales para decidir mejor. La contabilidad, los impuestos y las inversiones siguen con tu contador o asesor financiero.</p>
     </div>
