@@ -77,7 +77,6 @@ export const cuerpo = `
       <ol class="carrusel-pasos" aria-label="El sistema Kairos en tres pasos">
         ${CARRUSEL.map(([, , nombre], i) => `<li class="carrusel-paso"><span class="carrusel-paso__barra"><span></span></span><span class="carrusel-paso__nombre"><b>0${i + 1}</b> ${nombre}</span></li>`).join('')}
       </ol>
-      <button type="button" class="carrusel-boton" aria-label="Pausar el carrusel"><span class="carrusel-boton__icono" aria-hidden="true"></span></button>
     </div>
     <a class="hero-foto__bajar" href="#vitrina" aria-label="Bajar a la siguiente sección"><span aria-hidden="true"></span></a>
   </section>

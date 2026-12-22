@@ -403,10 +403,10 @@ document.addEventListener('click', function (evento) {
 
 /* ============================= CARRUSEL DEL HÉROE (inicio) =============================
    3 imágenes: estrategia → sistema → relación. La 1 ya viene en el HTML (imagen principal);
-   la 2 y la 3 se descargan después del evento load y el carrusel arranca cuando la 2 está
-   lista. El llenado del paso activo (animación CSS de 6 s) marca el ritmo: al terminar,
-   pasa a la siguiente. Se pausa con su botón, con la pestaña oculta o con el héroe fuera de
-   pantalla. Con "reducir movimiento" no arranca: queda fija la primera imagen. */
+   la 2 y la 3 se descargan después del evento load y el carrusel arranca cuando las dos están
+   listas. El llenado del paso activo (animación CSS de 2,5 s) marca el ritmo: al terminar,
+   pasa a la siguiente. Solo se detiene con la pestaña oculta o con el héroe fuera de pantalla.
+   Con "reducir movimiento" no arranca: queda fija la primera imagen. */
 (function () {
   var carrusel = document.querySelector('[data-carrusel]');
   if (!carrusel || !window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -414,9 +414,8 @@ document.addEventListener('click', function (evento) {
   var imagenes = carrusel.querySelectorAll('.carrusel__img');
   var control = heroe.querySelector('.carrusel-control');
   var pasos = heroe.querySelectorAll('.carrusel-paso');
-  var boton = heroe.querySelector('.carrusel-boton');
-  if (imagenes.length < 2 || !control || !boton) return;
-  var actual = 0, pausaUsuario = false, oculta = false, fuera = false;
+  if (imagenes.length < 2 || !control) return;
+  var actual = 0, oculta = false, fuera = false;
 
   function cargar(img) {
     return new Promise(function (listo) {
@@ -429,10 +428,7 @@ document.addEventListener('click', function (evento) {
     });
   }
   function aplicarPausa() {
-    var pausa = pausaUsuario || oculta || fuera;
-    heroe.classList.toggle('en-pausa', pausa);
-    heroe.classList.toggle('en-pausa-usuario', pausaUsuario);
-    boton.setAttribute('aria-label', pausaUsuario ? 'Reanudar el carrusel' : 'Pausar el carrusel');
+    heroe.classList.toggle('en-pausa', oculta || fuera);
   }
   function marcarPasos() {
     for (var i = 0; i < pasos.length; i++) {
@@ -461,7 +457,6 @@ document.addEventListener('click', function (evento) {
     heroe.addEventListener('animationend', function (e) {
       if (e.animationName === 'llenar') siguiente();
     });
-    boton.addEventListener('click', function () { pausaUsuario = !pausaUsuario; aplicarPausa(); });
     document.addEventListener('visibilitychange', function () { oculta = document.hidden; aplicarPausa(); });
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entradas) { fuera = !entradas[0].isIntersecting; aplicarPausa(); }).observe(heroe);
@@ -469,10 +464,7 @@ document.addEventListener('click', function (evento) {
     aplicarPausa();
   }
   function iniciar() {
-    cargar(imagenes[1]).then(function () {
-      arrancar();
-      for (var i = 2; i < imagenes.length; i++) cargar(imagenes[i]);
-    });
+    Promise.all(Array.prototype.slice.call(imagenes, 1).map(cargar)).then(arrancar);
   }
   if (document.readyState === 'complete') iniciar();
   else window.addEventListener('load', iniciar);
