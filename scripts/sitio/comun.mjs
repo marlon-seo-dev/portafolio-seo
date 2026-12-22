@@ -354,11 +354,9 @@ export function seccionMarcas() {
 // ============================= FORMACIÓN Y CERTIFICACIONES =============================
 // Credenciales de Marlon Herrera. Fuente única para la sección de Nosotros, las franjas del
 // inicio y de las páginas de SEO y AEO, la caja de autor de las guías, la ficha rápida, una
-// pregunta frecuente y el JSON-LD (Person.hasCredential). Imágenes en assets/images/certificaciones/:
-//   imagen: [nombre, ancho, alto] → <nombre>-640.webp (tarjeta) y <nombre>-<ancho>.webp (visor)
-//   marca:  [archivo, ancho, alto] → insignia o logo del emisor, 112 px de alto y fondo transparente
-// Publica solo imágenes, nunca el PDF original: con las firmas de terceros y los datos personales
-// (apellidos, documento, correo) difuminados y la marca de agua del sitio. Nombre nuevo si cambias una imagen.
+// pregunta frecuente y el JSON-LD (Person.hasCredential).
+//   marca: [archivo, ancho, alto] → insignia o logo del emisor, 112 px de alto y fondo transparente
+// Los certificados NO se publican ni se enlazan (decisión del 22-12-2026): solo se mencionan.
 // "tipo" es lo que dice el documento; "vence" saca la credencial de las franjas cuando expira.
 export const CREDENCIALES = [
   {
@@ -367,9 +365,7 @@ export const CREDENCIALES = [
     tipo: 'Certificación',
     emisor: 'HubSpot Academy', emisorUrl: 'https://academy.hubspot.com/',
     fecha: '2026-11-02', vence: '2028-12-01',
-    codigo: '2fbbcc79706e4e7b8afdd2c9edf17489',
     resumen: 'Estrategias para que una marca gane visibilidad en las búsquedas con IA y para que los motores de respuesta descubran, entiendan y citen su contenido.',
-    imagen: ['certificacion-aeo-hubspot-academy-v2', 1140, 880],
     marca: ['insignia-aeo-hubspot-academy.webp', 112, 112],
   },
   {
@@ -378,10 +374,7 @@ export const CREDENCIALES = [
     tipo: 'Certificación',
     emisor: 'Google', emisorDetalle: 'Google Skillshop', emisorUrl: 'https://skillshop.withgoogle.com/',
     fecha: '2026-07-15', vence: '2027-07-15',
-    codigo: '188890601',
-    verificar: 'https://skillshop.credential.net/9c8acc04-ecab-436e-bc36-6ce4f67bb316',
     resumen: 'Examen oficial de Google sobre cómo crear y optimizar campañas de búsqueda, con pujas automáticas (Smart Bidding) y audiencias.',
-    imagen: ['certificacion-google-ads-busqueda-marlon-herrera-v2', 1280, 975],
     marca: ['insignia-google-ads-busqueda.webp', 112, 112],
   },
   {
@@ -391,7 +384,6 @@ export const CREDENCIALES = [
     emisor: 'Webpositer Academy', emisorUrl: 'https://www.webpositeracademy.com/',
     fecha: '2026-10', minutos: 410,
     resumen: 'Curso dirigido por Luis M. Villanueva, con examen final de autoevaluación aprobado.',
-    imagen: ['diploma-seo-webpositer-academy-marlon-herrera-v2', 1280, 905],
     marca: ['logo-webpositer-academy.webp', 188, 112],
   },
   {
@@ -401,19 +393,13 @@ export const CREDENCIALES = [
     emisor: 'BIG school', emisorUrl: 'https://thebigschool.com/',
     fecha: '2026-11-02', minutos: 360,
     resumen: 'Jornadas con BIGSEO sobre cómo generar tráfico cualificado, negocio y visibilidad en Google y en las búsquedas con IA.',
-    imagen: ['certificado-seo-ia-big-school-marlon-herrera-v2', 1280, 989],
     marca: ['logo-big-school.webp', 291, 112],
   },
 ];
 
 const RUTA_CERT = '/assets/images/certificaciones/';
-const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
-const fechaCred = (iso) => { const [a, m, d] = iso.split('-').map(Number); return d ? `${d} de ${MESES[m - 1]} de ${a}` : `${MESES[m - 1]} de ${a}`; };
-const duracion = (min) => (min % 60 ? `${Math.floor(min / 60)} h ${min % 60} min` : `${min / 60} horas`);
 const vigente = (c) => !c.vence || c.vence >= HOY;
 const emisorDe = (c) => c.emisorDetalle || c.emisor;
-const imagenGrande = (c) => `${RUTA_CERT}${c.imagen[0]}-${c.imagen[1]}.webp`;
-const altCert = (c) => `${c.nombre.startsWith(c.tipo) ? c.nombre : `${c.tipo} «${c.nombre}»`} de Marlon Herrera, ${c.tipo === 'Certificación' ? 'emitida' : 'emitido'} por ${emisorDe(c)}`;
 
 // Frases para la caja de autor y las preguntas frecuentes.
 export function credencialesTexto() {
@@ -435,58 +421,7 @@ export const credencialesLd = () => CREDENCIALES.map((c) => ({
   dateCreated: c.fecha,
   ...(c.vence && { expires: c.vence }),
   ...(c.minutos && { timeRequired: `PT${c.minutos}M` }),
-  ...(c.codigo && { identifier: c.codigo }),
-  url: c.verificar || `${B}/nosotros#certificaciones`,
-  image: `${B}${imagenGrande(c)}`,
 }));
-
-// Tarjetas con la imagen del certificado (Nosotros). El enlace abre la imagen grande;
-// con JS, main.js la muestra en un visor (<dialog>) sin salir de la página.
-export function seccionCredenciales(numero) {
-  const tarjeta = (c, i) => {
-    const visor = `href="${imagenGrande(c)}" data-visor data-ancho="${c.imagen[1]}" data-alto="${c.imagen[2]}" data-titulo="${c.nombre} · ${emisorDe(c)}"`;
-    const dato = (dt, dd) => `<div><dt>${dt}</dt><dd>${dd}</dd></div>`;
-    return `
-        <li class="credencial revelar" data-retraso="${i}">
-          <a class="credencial__imagen" ${visor} tabindex="-1" aria-hidden="true">
-            <img src="${RUTA_CERT}${c.imagen[0]}-640.webp" srcset="${RUTA_CERT}${c.imagen[0]}-640.webp 640w, ${imagenGrande(c)} ${c.imagen[1]}w" sizes="(min-width: 1100px) 270px, (min-width: 640px) calc(50vw - 44px), calc(100vw - 32px)" width="${c.imagen[1]}" height="${c.imagen[2]}" loading="lazy" decoding="async" alt="${altCert(c)}">
-            <span class="credencial__lupa">Ampliar</span>
-          </a>
-          <div class="credencial__cuerpo">
-            <p class="credencial__emisor">${emisorDe(c)}${c.verificar ? '<span class="credencial__sello">Verificable</span>' : ''}</p>
-            <h3 class="credencial__titulo">${c.nombre}</h3>
-            <p class="credencial__resumen">${c.resumen}</p>
-            <dl class="credencial__datos">
-              ${dato('Tipo', c.tipo)}
-              ${dato('Fecha', `<time datetime="${c.fecha}">${fechaCred(c.fecha)}</time>`)}
-              ${c.vence ? dato(vigente(c) ? 'Vigente hasta' : 'Venció el', `<time datetime="${c.vence}">${fechaCred(c.vence)}</time>`) : ''}
-              ${c.minutos ? dato('Duración', duracion(c.minutos)) : ''}
-              ${c.codigo ? dato(c.verificar ? 'ID' : 'Código', `<span class="credencial__codigo">${c.codigo}</span>`) : ''}
-            </dl>
-            <p class="credencial__acciones">
-              ${c.verificar ? `<a class="enlace-flecha" href="${c.verificar}" target="_blank" rel="noopener">Verificar en ${emisorDe(c)}</a>` : ''}
-              <a class="credencial__ver" ${visor}>Ver certificado</a>
-            </p>
-          </div>
-        </li>`;
-  };
-  return `
-  <!-- ============================= FORMACIÓN Y CERTIFICACIONES ============================= -->
-  <section class="seccion seccion--alterna" id="certificaciones" aria-labelledby="titulo-certificaciones">
-    <div class="contenedor">
-      <div class="encabezado-seccion encabezado-seccion--fila revelar">
-        <div>
-          <p class="etiqueta"><span class="etiqueta__num">${numero}</span> Formación</p>
-          <h2 class="titulo-l" id="titulo-certificaciones">Certificaciones y cursos <em>del director</em></h2>
-        </div>
-        <p class="entradilla">Marlon Herrera se forma con ${unir([...new Set(CREDENCIALES.map((c) => c.emisor))])}, y aplica lo que aprende primero en este sitio. Cada credencial dice quién la emite, cuándo y cómo comprobarla.</p>
-      </div>
-      <ul class="credenciales">${CREDENCIALES.map(tarjeta).join('')}
-      </ul>
-      <p class="nota-precios">Por seguridad, las firmas y algunos datos personales aparecen difuminados. Las certificaciones de Google y de HubSpot vencen y se renuevan con un nuevo examen; por eso mostramos su vigencia.</p>
-    </div>
-  </section>`;
-}
 
 // Franja compacta con la insignia o el logo de cada emisor (solo credenciales vigentes).
 export function franjaCredenciales(orden) {
@@ -494,17 +429,16 @@ export function franjaCredenciales(orden) {
   const item = (c) => `<li><span class="credenciales-franja__marca"><img src="${RUTA_CERT}${c.marca[0]}" width="${c.marca[1]}" height="${c.marca[2]}" loading="lazy" decoding="async" alt="${c.marca[0].startsWith('logo-') ? `Logo de ${c.emisor}` : `Insignia de ${c.nombre}`}"></span><span class="credenciales-franja__texto"><strong>${c.corto}</strong>${c.tipo.split(' ')[0]} · ${c.emisor}</span></li>`;
   return `<div class="credenciales-franja">
           <ul class="credenciales-franja__lista">${lista.map(item).join('')}</ul>
-          <a class="enlace-flecha" href="/nosotros#certificaciones">Ver los certificados y cómo verificarlos</a>
         </div>`;
 }
 
-// Bloque "Quién lo hace" para las páginas de servicio.
-export const bandaCredenciales = ({ titulo, texto, orden }) => `
-  <section class="seccion seccion--compacta seccion--borde" id="formacion" aria-labelledby="titulo-formacion">
+// Bloque "Quién lo hace" (páginas de servicio) o "Formación" (Nosotros).
+export const bandaCredenciales = ({ titulo, texto, orden, id = 'formacion', etiqueta = 'Quién lo hace' }) => `
+  <section class="seccion seccion--compacta seccion--borde" id="${id}" aria-labelledby="titulo-${id}">
     <div class="contenedor dos-columnas">
       <div class="revelar">
-        <p class="etiqueta">Quién lo hace</p>
-        <h2 class="titulo-l" id="titulo-formacion">${titulo}</h2>
+        <p class="etiqueta">${etiqueta}</p>
+        <h2 class="titulo-l" id="titulo-${id}">${titulo}</h2>
         <p class="entradilla mt-s">${texto}</p>
       </div>
       <div class="revelar" data-retraso="1">
@@ -781,7 +715,6 @@ export const cajaAutor = `<aside class="autor" aria-label="Sobre el autor">
             <p>Implementa CRM, diseña publicidad, programa páginas web y ejecuta SEO y AEO para emprendedores y pymes. Lo que explica en estas guías lo aplica primero en el sitio de Kairos.</p>
             <p class="autor__credenciales">Certificado ${credencialesTexto().certificaciones}. Formación ${credencialesTexto().cursos}.</p>
             <div class="enlaces-seccion">
-              <a class="enlace-flecha" href="/nosotros#certificaciones">Ver sus certificaciones</a>
               <a class="enlace-flecha" href="/nosotros">Conoce a Kairos y a su director</a>
             </div>
           </div>
@@ -906,6 +839,15 @@ export const TRABAJOS = [
     hicimos: ['Página web con toda la carta y los precios a la vista', '"Arma tu arepa": el cliente elige ingredientes, ve cómo queda y la pide', 'Pedidos por WhatsApp desde cada plato', 'SEO local para Usaquén, con preguntas frecuentes y datos estructurados', 'Kit de logo: 22 archivos con la medida de cada red'],
     fotos: [['trabajo-arepa-mia', 'Portada de la página web de Arepa Mía, con su plato de la casa y el botón de pedido por WhatsApp'], ['trabajo-arepa-mia-carta', 'Carta de Arepa Mía por categorías, con foto y precio'], ['trabajo-arepa-mia-arma-tu-arepa', 'Herramienta Arma tu arepa: vista previa y lista de ingredientes para elegir']],
     url: 'https://arepamiabogota.com/', urlTexto: 'Visitar arepamiabogota.com',
+    canal: ['/paginas-web-economicas', 'Páginas web'],
+  },
+  {
+    id: 'club-taller', cliente: 'Club Taller Homeschool', tipo: 'Página web e inscripción en línea',
+    negocio: 'Educación en casa bilingüe para niños de 2 a 12 años, en Colombia.',
+    titulo: 'Del primer clic <em>a la inscripción</em>',
+    hicimos: ['Página web con secciones propias: nosotros, metodología, programa, testimonios y preguntas', 'Tres estaciones por edad, para que cada familia encuentre la suya', 'Inscripción en línea en dos pasos', 'E-book gratuito para las familias que dejan sus datos', 'Botón de WhatsApp siempre a la mano', 'Datos estructurados para que Google entienda el programa'],
+    fotos: [['trabajo-club-taller', 'Portada de la página web de Club Taller Homeschool: educación en casa bilingüe para niños de 2 a 12 años'], ['trabajo-club-taller-estaciones', 'Estación Creativo, para niños de 9 a 12 años, con su botón de inscripción'], ['trabajo-club-taller-inscripcion', 'Formulario de inscripción en dos pasos de Club Taller Homeschool, con el e-book gratuito']],
+    url: 'https://clubtallerhomeschool.com/', urlTexto: 'Visitar clubtallerhomeschool.com',
     canal: ['/paginas-web-economicas', 'Páginas web'],
   },
   {

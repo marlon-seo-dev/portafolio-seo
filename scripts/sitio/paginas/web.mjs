@@ -1,5 +1,5 @@
 import { paginaServicio } from '../plantilla-servicio.mjs';
-import { pesos, desde, PLANES, TRABAJOS, trabajosHtml } from '../comun.mjs';
+import { pesos, desde, PLANES, trabajosHtml } from '../comun.mjs';
 
 const P = PLANES.web.planes;
 
@@ -10,7 +10,7 @@ const extra = `
         <p class="etiqueta">Ejemplos reales</p>
         <h2 class="titulo-l" id="titulo-ejemplos">Páginas web <em>que ya hicimos</em></h2>
       </div>
-      ${trabajosHtml(TRABAJOS.slice(0, 2))}
+      ${trabajosHtml()}
       <div class="enlaces-seccion"><a class="enlace-flecha" href="/trabajos">Ver los trabajos por dentro</a></div>
     </div>
   </section>

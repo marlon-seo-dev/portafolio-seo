@@ -2,8 +2,8 @@
 import { palabraFondo, B, HOY, ID, entidad, migas, migasHtml, foto, OG_MARCA, ctaFinal, seccionMarcas, TRABAJOS } from '../comun.mjs';
 
 const RUTA = '/trabajos';
-const TITULO = 'Trabajos: Páginas Web para Negocios de Bogotá | Kairos';
-const DESC = 'Trabajos reales de Kairos para negocios de Bogotá: la página web, el SEO local y el kit de logo de Arepa Mía, y la página web con catálogo de London Urus.';
+const TITULO = 'Trabajos: Páginas Web para Emprendedores | Kairos';
+const DESC = 'Trabajos reales de Kairos: las páginas web de Arepa Mía, Club Taller Homeschool y London Urus, con sus capturas y lo que hicimos en cada una.';
 
 export const meta = {
   ruta: RUTA, titulo: TITULO, descripcion: DESC, ...OG_MARCA,

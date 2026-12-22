@@ -1,4 +1,4 @@
-import { firmaDirector, iconoVivo, foto, palabraFondo, B, HOY, ID, WA, entidad, migas, migasHtml, faqLd, faqHtml, OG_MARCA, ctaFinal, wa, seccionMarcas, nombresMarcas, seccionCredenciales, credencialesTexto } from '../comun.mjs';
+import { firmaDirector, iconoVivo, foto, palabraFondo, B, HOY, ID, WA, entidad, migas, migasHtml, faqLd, faqHtml, OG_MARCA, ctaFinal, wa, seccionMarcas, nombresMarcas, bandaCredenciales, credencialesTexto } from '../comun.mjs';
 
 const CRED = credencialesTexto();
 
@@ -12,7 +12,7 @@ const FAQ = [
   ['¿Qué significa Kairos?', 'En griego, kairós significa "el momento oportuno". Para un negocio, es el instante en que el cliente decide a quién comprarle o si vuelve a comprar. Kairos existe para que tu negocio esté ahí en ese momento, con el mensaje y el seguimiento correctos.'],
   ['¿Kairos es una agencia o un freelance?', 'Kairos es una agencia en crecimiento con un equipo pequeño. Ese tamaño es justamente lo que nos permite ofrecer precios accesibles y trato directo, sin intermediarios.'],
   ['¿Dónde está ubicada Kairos?', 'En Bogotá, Colombia. Atendemos emprendedores de Bogotá y de cualquier ciudad del país de forma remota, por WhatsApp, correo y videollamada.'],
-  ['¿Qué certificaciones tiene el director de Kairos?', `Marlon Herrera está certificado ${CRED.certificaciones}, y tiene formación ${CRED.cursos}. En esta página están las imágenes de cada certificado, con su fecha, su vigencia y cómo verificarlo.`],
+  ['¿Qué certificaciones tiene el director de Kairos?', `Marlon Herrera está certificado ${CRED.certificaciones}, y tiene formación ${CRED.cursos}.`],
 ];
 
 export const meta = {
@@ -38,7 +38,7 @@ export const cuerpo = `${migasHtml([['Inicio', '/'], ['Nosotros', RUTA]])}
         <div class="botones">
           <a href="${wa(TEXTO_WA)}" target="_blank" rel="noopener" class="btn btn--primario">Hablar con Kairos</a>
         </div>
-        <p class="hero-split__enlace"><a class="enlace-flecha" href="#certificaciones">Ver certificaciones</a></p>
+        <p class="hero-split__enlace"><a class="enlace-flecha" href="/trabajos">Ver trabajos</a></p>
       </div>
       <figure class="hero-split__foto">
         ${foto('kairos-hero-relacion', 'Dueña de una tienda entregando una compra a una clienta entre sonrisas', { prioridad: true, sizes: '(min-width: 1024px) 52vw, calc(100vw - 32px)' })}
@@ -92,13 +92,17 @@ ${seccionMarcas()}
       </div>
       <p class="nota-precios mt-l">Todo lo anterior está aplicado en el sitio que estás leyendo y se puede verificar en su código.</p>
       <div class="enlaces-seccion">
-        <a class="enlace-flecha" href="#certificaciones">Ver sus certificaciones</a>
+        <a class="enlace-flecha" href="/trabajos">Ver los trabajos de Kairos</a>
         <a class="enlace-flecha" href="https://www.fiverr.com/s/m580G09" target="_blank" rel="noopener">Perfil de Marlon Herrera en Fiverr</a>
-        <a class="enlace-flecha" href="https://www.instagram.com/kairos_publicistas" target="_blank" rel="noopener">Trabajos de Kairos en Instagram</a>
+        <a class="enlace-flecha" href="https://www.instagram.com/kairos_publicistas" target="_blank" rel="noopener">Kairos en Instagram</a>
       </div>
     </div>
   </section>
-${seccionCredenciales('04')}
+${bandaCredenciales({
+    id: 'certificaciones', etiqueta: '<span class="etiqueta__num">04</span> Formación',
+    titulo: 'Formación <em>al día</em>',
+    texto: 'Marlon Herrera se forma con HubSpot Academy, Google, Webpositer Academy y BIG school, y aplica lo que aprende primero en este sitio.',
+  })}
 
   <section class="seccion seccion--oscura" id="principios" aria-labelledby="titulo-principios">
     <div class="contenedor">
@@ -128,7 +132,7 @@ ${seccionCredenciales('04')}
             <tr><th scope="row">Nombre</th><td>Kairos (Kairos Publicistas)</td></tr>
             <tr><th scope="row">Qué hace</th><td>Conecta marketing, ventas y números de emprendedores y pymes: implementación de CRM, RevOps y marketing digital</td></tr>
             <tr><th scope="row">Director</th><td>Marlon Herrera</td></tr>
-            <tr><th scope="row">Certificaciones</th><td>${CRED.lista} · <a href="#certificaciones">ver certificados</a></td></tr>
+            <tr><th scope="row">Certificaciones</th><td>${CRED.lista}</td></tr>
             <tr><th scope="row">Algunos clientes</th><td>${nombresMarcas()}</td></tr>
             <tr><th scope="row">Ubicación</th><td>Bogotá, Colombia · atención remota en todo el país</td></tr>
             <tr><th scope="row">WhatsApp</th><td><a href="${WA}" target="_blank" rel="noopener">+57 321 345 7681</a></td></tr>
